@@ -838,24 +838,21 @@
             <p class="prov" id="loop-prov" data-state="static">
               <span class="prov__dot" aria-hidden="true"></span>
               <span class="prov__txt">Unlike the section above, these figures are transcribed rather than read
-                from the repository as the page loads — but every one of them is now checkable. They come from
+                from the repository as the page loads — but every one of them is checkable. They come from
                 <span class="id">results/summary.json</span> and <span class="id">results_chain/summary.json</span>
-                of a single live sweep, both committed, and the traces in fold <span class="num">4</span> are
-                quoted from <span class="id">results/runs.json</span> unedited. The one exception is the
-                grounded-EM table in fold <span class="num">7</span>, which is derived from
-                <span class="id">runs.json</span> by the rule stated beside it — the harness does not score
-                grounding yet. Clone it and the numbers on this page are in the clone.</span></p>
-            <p><span class="marker">What a clone gets, and what it does not.</span> Python, MIT licensed. The
-              committed results are deliberate — <span class="id">runs.json</span> and
-              <span class="id">summary.json</span> for both sweeps are in the repository so the dashboard in
-              fold <span class="num">7</span> works on a fresh clone, while the timestamped raw sweeps behind
-              them are not. The corpus is the one thing not vendored: HotpotQA is fetched on demand with
-              <span class="id">python -m harness.dataset download</span>, into its own directory and treated as
-              untrusted input.</p>
-            <p><span class="marker">What runs offline.</span> The harness ships a deterministic mock backend and
-              <span class="num">33</span> tests that need no network and no credentials, so the control flow, the
-              fault injection and the token accounting can be verified without a key. The mock's
-              <em>answers</em> are stubs — it proves the mechanics, not the results.</p>
+                of a single live sweep, the traces in fold <span class="num">4</span> are quoted from
+                <span class="id">results/runs.json</span> unedited, and the grounded-EM table in fold
+                <span class="num">7</span> is what <span class="id">python -m harness.grounding</span> prints.
+                Clone it and the numbers on this page are in the clone.</span></p>
+            <p><span class="marker">What a clone gets.</span> Python, MIT licensed, with both sweeps'
+              <span class="id">runs.json</span> and <span class="id">summary.json</span> committed so the
+              dashboard in fold <span class="num">7</span> works without a run of your own. HotpotQA is the one
+              thing not vendored: it is fetched with
+              <span class="id">python -m harness.dataset download</span> and treated as untrusted input. A
+              deterministic mock backend and <span class="num">33</span> tests need no network and no
+              credentials, so the control flow, the fault injection and the token accounting can be verified
+              without a key — the mock's <em>answers</em> are stubs, so it proves the mechanics, not the
+              results.</p>
           </div>
         </details>
 
@@ -979,9 +976,8 @@
               <dt>Who chooses the next step</dt>
               <dd>You do, at design time. The graph is written before the request arrives.</dd>
               <dt>LLM calls per request</dt>
-              <dd>A constant. <span class="num">2</span> here, every time, measured
-                p95 — the <span class="num">95</span>th percentile, the value only one run in twenty exceeds —
-                of <span class="num">2</span>, and max <span class="num">2</span>, over
+              <dd>A constant. <span class="num">2</span> here, every time, measured p95
+                <span class="num">2</span> and max <span class="num">2</span>, over
                 <span class="num">100</span> runs.</dd>
               <dt>Reacting to what it reads</dt>
               <dd>It cannot. Both retrieval queries are written by the one
@@ -994,9 +990,8 @@
               <dd>The quiet one: answering confidently from a paragraph it had no way to know was wrong.
                 It always terminates — <span class="num">100%</span> clean here.</dd>
               <dt>Cost distribution</dt>
-              <dd>Nearly a point mass. CV — the coefficient of variation, the spread of cost over its own
-                mean, so a unitless number comparable between arms — is <span class="num">0.31</span>, and p95
-                only <span class="num">1.8×</span> the mean. You can put it in a capacity plan.</dd>
+              <dd>Nearly a point mass. CV <span class="num">0.31</span>, and p95 only
+                <span class="num">1.8×</span> the mean. You can put it in a capacity plan.</dd>
             </dl>
           </div>
           <div class="ba__pane ba__pane--soft">
@@ -1028,9 +1023,8 @@
               <span class="num">10</span>M requests a day.</p>
             <p class="diag diag--tight"><span class="marker">A third arm, so it is not a strawman.</span> A
               <span class="id">hybrid</span> — a classifier in front of a bounded loop — is what most production
-              systems actually converge on, so it is measured alongside. It is also the only arm that can lose to
-              <em>both</em> others, because a misroute means paying for the classification and then running the
-              wrong plan.</p>
+              systems actually converge on, so it is measured alongside, and it is the only arm that can
+              lose to <em>both</em> others.</p>
           </div>
         </details>
 
@@ -1068,153 +1062,48 @@
         </table>
         <div class="sub__body">
           <p><span class="marker">What the sweep actually draws.</span> <span class="num">20</span> questions
-            per condition, all at HotpotQA's <span class="id">hard</span> level, and the same
-            <span class="num">20</span> put to all three arms. Four of the five conditions draw
-            <span class="num">20</span> bridge questions. <span class="id">hop_mismatch</span> is the exception,
-            and that is the whole of its point: <span class="num">10</span> bridge and
+            per condition, the same <span class="num">20</span> put to all three arms. Four of the five
+            conditions draw <span class="num">20</span> bridge questions; <span class="id">hop_mismatch</span>
+            is the exception, and that is its point: <span class="num">10</span> bridge and
             <span class="num">10</span> comparison, so half its questions do not have the shape the fixed graph
             is built around.</p>
         </div>
-        <h4 class="worked__head">One question of each shape, as the harness received it</h4>
-        <p class="diag diag--tight">Quoted from <span class="id">results/runs.json</span> and
-          <span class="id">results_chain/runs.json</span>. The two HotpotQA questions carry the dataset's own
-          spelling and grammar, reproduced here unaltered — the arms were given them exactly this way.</p>
-        <div class="ba ba--spec">
-          <div class="ba__pane ba__pane--out">
-            <p class="ba__label">HotpotQA bridge — the shape the workflow is built for</p>
-            <dl class="spec">
-              <dt>Question</dt>
-              <dd>“What podcast was the cheif executive officer of Nerdist Industries a guest on?”</dd>
-              <dt>The bridge</dt>
-              <dd><span class="id">Nerdist Industries</span> → its chief executive,
-                <span class="id">Chris Hardwick</span> → the podcast he appeared on. Hop
-                <span class="num">2</span> is unanswerable until hop <span class="num">1</span> returns a name.</dd>
-              <dt>Gold paragraphs</dt>
-              <dd><span class="id">Chris Hardwick</span>, <span class="id">Comedy Film Nerds</span></dd>
-              <dt>The other eight</dt>
-              <dd>Distractors, and not gentle ones: <span class="id">The Nerdist Podcast</span>,
-                <span class="id">Nerdist News</span>, <span class="id">Nerdist Industries</span> all match the
-                question's wording better than the paragraph that answers it.</dd>
-              <dt>Gold answer</dt>
-              <dd><span class="id">Comedy Film Nerds</span></dd>
-            </dl>
-          </div>
-          <div class="ba__pane ba__pane--soft">
-            <p class="ba__label">HotpotQA comparison — the shape it is not</p>
-            <dl class="spec">
-              <dt>Question</dt>
-              <dd>“Where Ken Kwapis and John Woo both working on films in the 1980's?”</dd>
-              <dt>The structure</dt>
-              <dd>Two independent lookups and no bridge at all. Nothing in the first answer tells you what to ask
-                second, so the <em>second</em> query could have been written up front — which is the one case
-                where writing both queries blind costs nothing.</dd>
-              <dt>Gold paragraphs</dt>
-              <dd><span class="id">Ken Kwapis</span>, <span class="id">John Woo</span></dd>
-              <dt>Gold answer</dt>
-              <dd><span class="id">yes</span></dd>
-              <dt>Why it is a condition</dt>
-              <dd>These are mixed in at <span class="num">50</span>/<span class="num">50</span> under
-                <span class="id">hop_mismatch</span>, to see what a fixed <span class="num">2</span>-hop graph
-                does when the question is not <span class="num">2</span>-hop. Fold
-                <span class="num">7</span> has the answer, and it was not the predicted one.</dd>
-            </dl>
-          </div>
-        </div>
+        <h4 class="worked__head">One question, as the harness received it</h4>
+        <p class="diag diag--tight">Quoted from <span class="id">results/runs.json</span>, carrying the
+          dataset's own spelling and grammar, reproduced here unaltered — the arms were given it exactly this
+          way. Fold <span class="num">8</span> describes the synthetic chains.</p>
         <div class="ba__pane ba__pane--out ba__pane--solo">
-          <p class="ba__label">Successor chain, depth <span class="num">3</span> — invented, so memory cannot help</p>
+          <p class="ba__label">HotpotQA bridge — the shape the workflow is built for</p>
           <dl class="spec">
             <dt>Question</dt>
-            <dd>“Starting from the station <span class="id">Vexmidor</span> and following each designated
-              successor in turn until you reach the terminal station, what is that terminal station's catalogue
-              code?”</dd>
-            <dt>The corpus, verbatim</dt>
-            <dd>“<ins class="docvar__add">Vexmidor is an orbital research station in the Tessaly register. The
-              designated successor of Vexmidor is Kesmira.</ins>” → “…the designated successor of
-              <span class="id">Kesmira</span> is <span class="id">Ogakerwen</span>” → “…the designated successor
-              of <span class="id">Ogakerwen</span> is <span class="id">Norzenor</span>” →
-              “<ins class="docvar__add">The catalogue code of Norzenor is VL-3200.</ins>”</dd>
+            <dd>“What podcast was the cheif executive officer of Nerdist Industries a guest on?”</dd>
+            <dt>The bridge</dt>
+            <dd><span class="id">Nerdist Industries</span> → its chief executive,
+              <span class="id">Chris Hardwick</span> → the podcast he appeared on. Hop
+              <span class="num">2</span> is unanswerable until hop <span class="num">1</span> returns a name.</dd>
+            <dt>Gold paragraphs</dt>
+            <dd><span class="id">Chris Hardwick</span>, <span class="id">Comedy Film Nerds</span></dd>
+            <dt>The other eight</dt>
+            <dd>Distractors, and not gentle ones: <span class="id">The Nerdist Podcast</span>,
+              <span class="id">Nerdist News</span>, <span class="id">Nerdist Industries</span> all match the
+              question's wording better than the paragraph that answers it.</dd>
             <dt>Gold answer</dt>
-            <dd><span class="id">VL-3200</span>, four retrievals from the station the question names</dd>
-            <dt>Why it separates the arms</dt>
-            <dd>The depth is not in the question and cannot be inferred from it. Two retrievals reach
-              <span class="id">Ogakerwen</span> and stop, one link short, with no signal that anything is
-              missing. Every station's paragraph also trails a similar-results list of decoy stations, so the
-              end of the chain does not look different from the middle of one.</dd>
+            <dd><span class="id">Comedy Film Nerds</span></dd>
           </dl>
         </div>
         </details>
 
         <details class="sub">
           <summary class="sub__sum">
-            <span class="sub__label"><span class="sub__num num">4</span><span class="sub__name">Three traces, same tools, same model</span></span>
+            <span class="sub__label"><span class="sub__num num">4</span><span class="sub__name">Two traces, same tools, same model</span></span>
             <span class="fold__mark" aria-hidden="true"></span>
           </summary>
-        <p class="signals__intro">All three examples below are quoted from the run logs, not reconstructed. Each
+        <p class="signals__intro">Both examples below are quoted from the run logs, not reconstructed. Each
           is one question answered by both arms, with the same seed and the same retriever — the pairing is
           enforced in the runner, so these are literally the same question put to two control flows. Each was
           also checked for <em>grounding</em>: the gold string had to be present in the paragraph text that arm
           actually retrieved. A correct answer the model could have recalled says nothing about control flow, so
           every answer called correct below was read, not remembered.</p>
-        <h4 class="worked__head">Case A — a bridge both arms land. The cheaper arm wins.</h4>
-        <p class="diag diag--tight"><span class="marker">Question.</span> “What American horror film directed by
-          Sidney J. Furie was based off an alleged haunting which occurred in <span class="num">1974</span> at
-          Culver City, California?” <span class="marker">Gold.</span> <span class="id">The Entity</span>. Both
-          arms answered correctly, and both had the answer in front of them in a paragraph they had retrieved.</p>
-        <p class="diag diag--tight"><span class="marker">Where the answer is.</span> Either gold paragraph will
-          do. <span class="id">Doris Bither case</span> describes “an alleged haunting which occurred in 1974 at
-          Culver City, California” and then names the film:
-          “<ins class="docvar__add">The case inspired Frank De Felitta's 1978 book “The Entity” which was made
-          into a 1982 film of the same name</ins>.” The paragraph titled <span class="id">The Entity</span> is
-          the one that confirms the director — “a 1982 American horror film directed by Sidney J. Furie”. One
-          retrieval on the question's own wording reaches both.</p>
-        <div class="ba ba--spec">
-          <div class="ba__pane ba__pane--out">
-            <p class="ba__label">Workflow — 2 LLM calls, 483 tokens, correct</p>
-            <dl class="spec">
-              <dt>decompose</dt>
-              <dd>Both queries come back as paraphrases of the question. There is no bridge entity to write into
-                hop <span class="num">2</span>, so the model restates hop <span class="num">1</span>.</dd>
-              <dt>retrieve hop 1</dt>
-              <dd>→ <span class="id">Doris Bither case</span>, <span class="id">The Entity</span></dd>
-              <dt>retrieve hop 2</dt>
-              <dd>→ the same two paragraphs; the duplicate is dropped</dd>
-              <dt>what synthesize was given</dt>
-              <dd>Both gold paragraphs. The answer string and the sentence naming Sidney J. Furie are both in
-                the context.</dd>
-              <dt>synthesize</dt>
-              <dd><span class="id">The Entity</span> ✓ — grounded, with the director corroborated</dd>
-            </dl>
-          </div>
-          <div class="ba__pane ba__pane--soft">
-            <p class="ba__label">Agent loop — 2 LLM calls, 697 tokens, correct</p>
-            <dl class="spec">
-              <dt>search</dt>
-              <dd>“Sidney J. Furie alleged haunting 1974 Culver City California film” →
-                <span class="id">Doris Bither case</span>, whose snippet ends on
-                <ins class="docvar__add">“…made into a 1982 film of the same name”</ins></dd>
-              <dt>finish</dt>
-              <dd><span class="id">The Entity</span> ✓ — grounded, one search, no second hop taken</dd>
-            </dl>
-          </div>
-        </div>
-        <div class="sub__body">
-          <p>Same answer, both grounded, and the fixed pipeline got there on <span class="num">483</span> tokens
-            against the loop's <span class="num">697</span>. Two things in that pair are worth more than the
-            ratio.</p>
-          <p class="diag diag--tight"><span class="marker">The question is only two-hop on paper.</span> Its own
-            wording retrieves the gold paragraph, so there is no second hop for either arm to take — the loop's
-            ability to write a query from what it just read had nothing to act on. The DAG's standing bet, that
-            every question is a <span class="num">2</span>-hop bridge, costs nothing when the bet is irrelevant:
-            it paid for one redundant retrieval and no decision. Most of HotpotQA's distractor split looks like
-            this, which is why the workflow's EM in fold <span class="num">7</span> is competitive at all, and
-            why Case C had to be built from invented entities to find a task that separates the arms.</p>
-          <p class="diag"><span class="marker">The loop was right on less evidence.</span> It stopped after one
-            search, having matched the haunting to a film of the same name, and never read the sentence naming
-            the director. The workflow, which always fills four paragraph slots whether or not it needs them,
-            had that sentence and did not use it. Cheaper <em>and</em> better evidenced — the opposite of the
-            intuitive ordering, and the shape of the <span class="num">2.2×</span> the loop spends on clean
-            <span class="num">2</span>-hop questions in fold <span class="num">7</span>.</p>
-        </div>
         <h4 class="worked__head">Case B — a bridge whose second hop depends on the first. The loop's case.</h4>
         <p class="diag diag--tight"><span class="marker">Question.</span> “Who was the base where the
           <span class="num">413</span>th Flight Test Group is stationed named after?”
@@ -1225,8 +1114,8 @@
           order between them is the whole task. <span class="id">413th Flight Test Group</span> says “It is
           stationed at Robins Air Force Base, Georgia as a tenant unit.” <span class="id">Robins Air Force
           Base</span> says “<ins class="docvar__add">The base is named in honor of Brig Gen Augustine Warner
-          Robins</ins>, the Air Force's ‘father of logistics’.” The second query cannot be written until the
-          first has come back, because the base's name is the only way to ask it.</p>
+          Robins</ins>.” The second query cannot be written until the first comes back, because the base's name
+          is the only way to ask it.</p>
         <div class="ba ba--spec">
           <div class="ba__pane ba__pane--out">
             <p class="ba__label">Workflow — 2 LLM calls, 594 tokens, wrong</p>
@@ -1267,47 +1156,41 @@
           </div>
         </div>
         <div class="sub__body">
-          <p>Four tool calls, and the entire argument is in them. Hop <span class="num">2</span>'s query is a
-            function of hop <span class="num">1</span>'s result; the DAG emits both from one
-            <span class="id">decompose</span> call, so that function cannot be computed. What makes it the
-            characteristic failure rather than merely a wrong answer is how it looks from outside: a clean
-            <span class="num">4</span>-node trace, a plausible answer, a <span class="num">594</span>-token bill,
-            and nothing anywhere recording that the evidence was never retrieved.</p>
-          <p class="diag diag--tight"><span class="marker">Notice which arm the model's knowledge hurt.</span>
-            The empty slot in hop <span class="num">2</span> was filled from the model's prior — Edwards is the
-            famous flight-test base — and the retriever returned Edwards paragraphs for it, one of which names
-            the 413th. Recall did not rescue the pipeline; it furnished it with a self-consistent wrong trail.
-            This is also why the comparison cannot be run on answers the model could have produced from memory:
-            prior knowledge does not fail neutrally across the two architectures.</p>
+          <p>Hop <span class="num">2</span>'s query is a function of hop <span class="num">1</span>'s result,
+            and the DAG emits both from one <span class="id">decompose</span> call, so that function cannot be
+            computed. What makes it the characteristic failure rather than merely a wrong answer is how it looks
+            from outside: a clean <span class="num">4</span>-node trace, a plausible answer, a
+            <span class="num">594</span>-token bill, and nothing recording that the evidence was never
+            retrieved. The empty slot was filled from the model's prior — Edwards is the famous flight-test
+            base — and the retriever returned Edwards paragraphs for it, one of which really does name the
+            413th. Recall did not rescue the pipeline; it furnished it with a self-consistent wrong trail, which
+            is why the comparison cannot be run on answers the model could have produced from memory: prior
+            knowledge does not fail neutrally across architectures.</p>
           <p class="diag"><span class="marker">What the loop paid.</span>
             <span class="num">594</span> → <span class="num">1,162</span> tokens and
             <span class="num">2</span> → <span class="num">3</span> LLM calls, for the one edge the DAG does not
-            have. Case A is that same premium spent on a question that did not need it. And the honest bound on
-            this case: a <span class="id">retrieve → extract bridge entity → retrieve</span> pipeline would
-            answer it for one more LLM call and stay fully deterministic — read Case B as what a one-shot
+            have. The honest bound: a <span class="id">retrieve → extract bridge entity → retrieve</span>
+            pipeline would answer it for one more call and stay deterministic — read Case B as what a one-shot
             decomposition cannot do, not as what no fixed graph can do.</p>
         </div>
         <h4 class="worked__head">What EM does not record</h4>
-        <p class="diag diag--tight">Both cases above were chosen from the subset where the winning answer was
+        <p class="diag diag--tight">Case B above was chosen from the subset where the winning answer was
           grounded, because on this benchmark a correct answer and a retrieved one come apart more often than an
           accuracy column suggests. Of the answers each arm got right on the <span class="id">clean</span>
           condition, the gold string was actually present in retrieved paragraph text for
           <span class="num">9</span> of <span class="num">10</span> (workflow),
           <span class="num">6</span> of <span class="num">10</span> (loop) and <span class="num">9</span> of
-          <span class="num">11</span> (hybrid). Fold <span class="num">7</span> carries the same score over all
-          five conditions. The rest were answered from a paragraph title glimpsed in a
-          <span class="id">(Similar results: …)</span> trailer, or from nothing retrieved at all.</p>
-        <p class="diag">The loop is <em>more</em> exposed than the DAG here, which is the opposite of the
-          intuitive reading: it chooses when to stop — its prompt says “call <span class="id">finish</span> as
-          soon as you can answer; do not keep searching to confirm an answer you already have” — while the DAG
-          always puts four paragraphs in front of <span class="id">synthesize</span>. The worst pair in the set
-          is question <span class="id">5a8756f2</span>, gold <span class="id">7.63×25mm Mauser</span>: the
-          workflow's second query went after the wrong pistol and it answered correctly anyway, out of the
-          model's knowledge of the C96; the loop saw the gold paragraph ranked first in a similar-results
-          trailer and finished without opening it. Both scored EM <span class="num">1.0</span> and neither read
-          the sentence. That pair is why fold <span class="num">7</span>'s HotpotQA accuracies should be read as
-          upper bounds on retrieval-grounded answering, and why the invented-entity chains in fold
-          <span class="num">8</span> — and Case C below — are the arm comparison memorisation cannot reach.</p>
+          <span class="num">11</span> (hybrid); the rest came from a paragraph title glimpsed in a
+          <span class="id">(Similar results: …)</span> trailer, or from nothing retrieved at all. Fold
+          <span class="num">7</span> carries the same score over all five conditions and why the loop is the
+          arm most exposed.</p>
+        <p class="diag">The worst pair is question <span class="id">5a8756f2</span>, gold
+          <span class="id">7.63×25mm Mauser</span>: the workflow's second query went after the wrong pistol and
+          it answered correctly anyway, out of the model's knowledge of the C96; the loop saw the gold paragraph
+          ranked first in a similar-results trailer and finished without opening it. Both scored EM
+          <span class="num">1.0</span> and neither read the sentence — which is why these accuracies are upper
+          bounds on retrieval-grounded answering, and why the invented-entity chains in Case C and fold
+          <span class="num">8</span> are the comparison memorisation cannot reach.</p>
         <h4 class="worked__head">Case C — a chain of unknown depth. The capability case.</h4>
         <p class="diag diag--tight"><span class="marker">Question.</span> “Starting from the station
           <span class="id">Mirmidel</span> and following each designated successor in turn until you reach the
@@ -1444,9 +1327,6 @@
               Add the back edge where you can name the task that needs it — unknown depth is the clearest such
               task, and the only one here that produced a significant result. “The model might do something
               clever” is not a named task.</p>
-            <p class="diag diag--tight">Two of these rows are negative results against the hypotheses written
-              before the run, which is the format working rather than failing. The pre-registered expectation was
-              that flaky tools and misleading retrieval would both favour the loop. Neither did.</p>
           </div>
         </details>
 
@@ -1475,50 +1355,8 @@
               almost nothing — both architectures land in the same place. Each condition perturbs the environment
               in a way the two should answer differently, and each one's hypothesis is written down in
               <span class="id">conditions.py</span> <em>before</em> the run, so the result is allowed to
-              contradict it.</p>
+              contradict it. Fold <span class="num">7</span> carries each one with its result.</p>
           </div>
-        <table class="sig sig--meas">
-          <thead><tr><th scope="col">Condition</th><th scope="col">Perturbation</th><th scope="col">What it probes</th></tr></thead>
-          <tbody>
-            <tr>
-              <th scope="row" class="sig__name">clean</th>
-              <td class="sig__def">none</td>
-              <td class="sig__def">The workflow's best case — graph shape matches task shape.</td>
-            </tr>
-            <tr>
-              <th scope="row" class="sig__name">flaky_tools</th>
-              <td class="sig__def"><span class="num">30%</span> of tool calls return a transient
-                <span class="num">503</span></td>
-              <td class="sig__def">Retry is free in a loop and absent in a DAG.</td>
-            </tr>
-            <tr>
-              <th scope="row" class="sig__name">hop_mismatch</th>
-              <td class="sig__def">comparison questions mixed in <span class="num">50</span>/<span class="num">50</span></td>
-              <td class="sig__def">The fixed <span class="num">2</span>-hop bet is the wrong bet.</td>
-            </tr>
-            <tr>
-              <th scope="row" class="sig__name">distractor_heavy</th>
-              <td class="sig__def">first retrieval forced to a distractor</td>
-              <td class="sig__def">Retrieval <em>looks</em> fine but isn't.</td>
-            </tr>
-            <tr>
-              <th scope="row" class="sig__name">budget_cap</th>
-              <td class="sig__def">hard ceiling of <span class="num">3</span> LLM calls</td>
-              <td class="sig__def">The loop's long tail gets truncated.</td>
-            </tr>
-            <tr>
-              <th scope="row" class="sig__name">chain_shallow</th>
-              <td class="sig__def">synthetic depth-<span class="num">1</span> successor chains</td>
-              <td class="sig__def">The control for <span class="id">chain_deep</span>.</td>
-            </tr>
-            <tr class="sig__row--won">
-              <th scope="row" class="sig__name">chain_deep</th>
-              <td class="sig__def">synthetic depth-<span class="num">3</span>-to-<span class="num">5</span> chains</td>
-              <td class="sig__def">The structural case — <span class="num">2</span> retrievals cannot traverse
-                <span class="num">4</span> links.</td>
-            </tr>
-          </tbody>
-        </table>
         <h4 class="worked__head">Fairness invariants</h4>
         <p class="diag diag--tight">The comparison is worthless if these break, so they are enforced in the
           runner rather than left to convention.</p>
@@ -1536,15 +1374,11 @@
           <li><span class="next__t">A model-capability detail must never read as an architecture result.</span>
             <span class="id">gpt-5.4-nano</span> rejects <span class="id">stop</span> with a
             <span class="num">400</span>. Only the loop sends one, so that single rejection would have zeroed the
-            agent arm while the workflow arm ran fine. The client parses the rejected parameter out of the error,
-            drops it and retries.</li>
+            agent arm while the workflow arm ran fine; the client parses the rejected parameter out of the
+            error, drops it and retries. Without <span class="id">stop</span> the model can run on and write its
+            own <span class="id">Observation:</span> line, so the loop truncates generations there — it can
+            never hallucinate evidence and “answer” without calling a tool.</li>
         </ul>
-          <div class="sub__body">
-            <p class="diag">Dropping <span class="id">stop</span> has a consequence the loop has to handle:
-              without it the model can run on and write its own <span class="id">Observation:</span> line. The
-              loop truncates generations there, so it can never hallucinate evidence and “answer” without calling
-              a tool.</p>
-          </div>
         </details>
 
         <details class="sub">
@@ -1555,15 +1389,12 @@
         <p class="signals__intro"><span class="id">gpt-5.4-nano</span>, <span class="num">300</span> runs
           (<span class="num">20</span> questions × <span class="num">5</span> conditions ×
           <span class="num">3</span> arms), <span class="num">58</span> minutes wall clock. Rolled up across all
-          five conditions. <span class="marker">EM</span> and <span class="marker">F1</span> are HotpotQA's own
-          two scores, each read against the same gold answer once both strings have been lowercased and
-          stripped of punctuation and articles. EM is exact match, and it is all-or-nothing: for Case B in
-          fold <span class="num">4</span>, <span class="id">Brig Gen Augustine Warner Robins</span> scores and
-          <span class="id">Augustine Robins</span> does not. F1 is the token overlap between the two,
-          so a near miss earns part of a point; the pair read together separates an arm that is wrong from one
-          that is merely wordy. <span class="marker">tail</span> is tokens p95 ÷ mean — how far the expensive
-          runs sit from the typical one. <span class="marker">CV</span> is the coefficient of variation of
-          cost; lower is more forecastable.</p>
+          five conditions. <span class="marker">EM</span> is HotpotQA's exact match, all-or-nothing:
+          <span class="id">Brig Gen Augustine Warner Robins</span> scores and
+          <span class="id">Augustine Robins</span> does not. <span class="marker">F1</span> is the token
+          overlap, so a near miss earns part of a point. <span class="marker">tail</span> is tokens p95 ÷ mean;
+          <span class="marker">CV</span> is the coefficient of variation of cost, lower being more
+          forecastable.</p>
         <table class="sig sig--meas">
           <thead><tr><th scope="col">Arm</th><th scope="col">EM</th><th scope="col">F1</th><th scope="col">calls</th><th scope="col">calls p95</th><th scope="col">tokens</th><th scope="col">tail</th><th scope="col">CV</th><th scope="col">clean end</th></tr></thead>
           <tbody>
@@ -1648,12 +1479,12 @@
           </tbody>
         </table>
         <div class="sub__body">
-          <p><span class="marker">How to read it.</span> The EM column differs from the one above only by those
-            two dropped questions; the runs are identical. The tie survives that column and does not survive the
-            next. All three arms answer about the same number of questions correctly, and the loop reaches a
-            quarter fewer of them through its own retrieval — <span class="num">35</span> grounded answers
-            against the workflow's <span class="num">47</span>. Put the other way: <span class="num">15</span>
-            of the loop's <span class="num">50</span> correct answers came from a paragraph title glimpsed in a
+          <p><span class="marker">How to read it.</span> The runs are identical; the EM column differs from
+            the one above only by those two dropped questions. The tie survives that column and not the next.
+            All three arms answer about the same number correctly, and the loop reaches a quarter fewer through
+            its own retrieval — <span class="num">35</span> grounded answers against the workflow's
+            <span class="num">47</span>. Put the other way: <span class="num">15</span> of the loop's
+            <span class="num">50</span> correct answers came from a title glimpsed in a
             <span class="id">(Similar results: …)</span> trailer or from the model's prior, against
             <span class="num">3</span> of the workflow's.</p>
           <p class="diag diag--tight"><span class="marker">Why the loop loses the column it looks like it
@@ -1664,26 +1495,23 @@
             four paragraphs in front of <span class="id">synthesize</span>, so when it is right it is usually
             right for the recorded reason. That makes this partly a prompt choice wearing an architecture's
             clothes — and it is the one number on this page where the two are genuinely hard to separate.</p>
-          <p class="diag"><span class="marker">What this is not.</span> It is not a significant result per
-            condition. On grounded correctness every per-condition exact-McNemar p is ≥
-            <span class="num">0.22</span> — the same verdict the plain-EM tests returned, so the count of
-            non-significant paired tests is now <span class="num">30</span> of <span class="num">30</span>.
-            Pooled over all five conditions the workflow is grounded-correct where the loop is not
-            <span class="num">21</span> times against <span class="num">9</span>, p =
-            <span class="num">0.043</span>, but those <span class="num">100</span> cells reuse only
-            <span class="num">30</span> distinct questions across five perturbations, so they are not
-            independent and that p-value is not a licence. What is worth taking is the direction, which holds in
-            four of the five conditions and ties in the fifth, and the size of the gap between EM and grounded
-            EM — the reason to distrust an accuracy tie on a benchmark built from facts a model may already
-            know. The invented-entity chains in fold <span class="num">8</span> are the arm comparison that
-            needs none of this caveat.</p>
+          <p class="diag"><span class="marker">What this is not.</span> It is not significant per condition:
+            every per-condition exact-McNemar p is ≥ <span class="num">0.22</span>, the same verdict the
+            plain-EM tests returned, so the count of non-significant paired tests is now
+            <span class="num">30</span> of <span class="num">30</span>. Pooled, the workflow is
+            grounded-correct where the loop is not <span class="num">21</span> times against
+            <span class="num">9</span> (p = <span class="num">0.043</span>), but those
+            <span class="num">100</span> cells reuse only <span class="num">30</span> distinct questions, so
+            they are not independent and that p-value is not a licence. Take the direction, which holds in four
+            of five conditions, and the size of the gap between the two columns — the reason to distrust an
+            accuracy tie on a benchmark built from facts a model may already know.</p>
         </div>
         <p class="signals__intro">The same exact-match score as the <span class="marker">EM</span> column above,
           split by condition rather than rolled up: every cell is one arm's EM over that condition's
-          <span class="num">20</span> questions, so <span class="num">0.500</span> is ten of twenty answered
-          exactly and <span class="num">0.050</span> between two arms is one question. What each condition does
-          to the environment is restated under its name; fold <span class="num">6</span> defines them in full
-          and carries the pre-registered hypothesis for each. Two of the five were falsified.</p>
+          <span class="num">20</span> questions, so <span class="num">0.500</span> is ten of twenty and
+          <span class="num">0.050</span> between two arms is one question. Each condition's perturbation is
+          restated under its name, and fold <span class="num">6</span> carries its pre-registered
+          hypothesis.</p>
         <table class="sig sig--meas">
           <thead><tr><th scope="col">Condition</th><th scope="col">workflow</th><th scope="col">react</th><th scope="col">hybrid</th><th scope="col">Hypothesis</th></tr></thead>
           <tbody>
@@ -1734,52 +1562,30 @@
         </table>
         <div class="sub__body">
           <p class="diag"><span class="marker">Two of the five were falsified, and that is the format
-            working.</span> <span class="id">flaky_tools</span> was supposed to favour the loop — retry is free
-            inside a loop and absent from a fixed graph — and it barely did.
-            <span class="id">distractor_heavy</span> was supposed to favour it as well, and the loop came out
-            <em>worse</em>: noticing that a plausible paragraph is the <em>wrong</em> paragraph is a capability
-            this model mostly lacks, so the extra calls bought further chances to be confidently misled rather
-            than a correction. Neither is a disappointment to be explained away. Each condition's hypothesis is
-            written into <span class="id">conditions.py</span> before the sweep runs, and that is the whole
-            reason a falsification is visible here at all, instead of being quietly rewritten into whatever the
-            numbers turned out to support.</p>
+            working.</span> Both were expected to favour the loop. <span class="id">flaky_tools</span> barely
+            did; under <span class="id">distractor_heavy</span> it came out <em>worse</em>, because noticing
+            that a plausible paragraph is the <em>wrong</em> paragraph is a capability this model mostly lacks,
+            so the extra calls bought further chances to be confidently misled rather than a correction.</p>
           <p class="diag"><span class="marker">The biggest available win was in neither architecture.</span>
             <span class="num">39%</span> of all wrong answers — <span class="num">55</span> of
             <span class="num">142</span> — score a token-overlap F1 of <span class="num">0.5</span> or better
-            while scoring zero on exact match. That pairing has one reading: the arm found the right entity and
-            drew the wrong boundary around it. <span class="id">TD Bank</span> where the gold string is
+            while scoring zero on exact match: the arm found the right entity and drew the wrong boundary
+            around it. <span class="id">TD Bank</span> where the gold string is
             <span class="id">TD Bank, N.A.</span>; <span class="id">1,467</span> where it is
-            <span class="id">1,467 rooms</span>. Retrieval was right, the reasoning was right, and the answer
-            was marked wrong on its edges. All three arms do it at about the same rate, which is exactly what
-            makes it the cheap win: it is not a property of the control flow, so choosing between the three
-            cannot fix it, and one better answer-span instruction in the prompt they share would move the
-            accuracy column further than the architecture question this page spends its length on.</p>
-          <p class="diag"><span class="marker">Latency is gateway tail, not architecture.</span> Over
-            <span class="num">872</span> live calls, per-call p50 was <span class="num">1.05</span>s and p90
-            <span class="num">1.41</span>s, but p99 was <span class="num">48.0</span>s —
-            <span class="num">6.7%</span> of calls hit a cliff, and it hits every arm equally. The workflow arm
-            shows a per-call p95 of <span class="num">47.3</span>s while making exactly
-            <span class="num">2</span> calls. The architecture-attributable part of latency is the number of
-            calls, nothing else; read <span class="id">llm_calls_mean</span> and reason from there.</p>
-          <p class="diag diag--tight"><span class="marker">Dollars are placeholders.</span> The gateway does not
-            publish per-token pricing, so every currency figure derives from a placeholder rate file. Token counts
-            are metered and real. Read the token columns.</p>
+            <span class="id">1,467 rooms</span>. All three arms do it at about the same rate, which is what
+            makes it the cheap win — it is not a property of the control flow, so one better answer-span
+            instruction in the prompt they share would move the accuracy column further than the architecture
+            question this page spends its length on.</p>
         </div>
         <h4 class="worked__head">Replaying the runs</h4>
-        <p class="diag diag--tight">Everything above is a roll-up, and the traces underneath it are the
-          interesting part. The harness ships a dependency-free dashboard that replays them: twelve panels,
-          including the cost–accuracy frontier, how runs ended, a head-to-head on identical questions, and a
-          trace explorer that steps through any single run the way fold <span class="num">4</span> does by hand.
-          Both sweeps' results are committed, so a fresh clone has everything it replays and no run of your own
-          is needed. It fetches <span class="id">results/*.json</span>, which a browser blocks from a
-          <span class="id">file://</span> origin, so it does have to be served:</p>
+        <p class="diag diag--tight">Everything above is a roll-up. The harness ships a dependency-free
+          dashboard that replays the traces underneath it — twelve panels and a trace explorer that steps
+          through any single run the way fold <span class="num">4</span> does by hand. Both sweeps' results are
+          committed, so a fresh clone replays without a run of your own. It fetches
+          <span class="id">results/*.json</span>, which a browser blocks from a
+          <span class="id">file://</span> origin, so it has to be served:</p>
         <p class="repo__link"><span class="id">.venv/bin/python serve.py</span> &rarr;
           <span class="id">http://localhost:8077/viewer/</span></p>
-        <div class="sub__body">
-          <p class="diag">That address is local to whoever runs it. The dashboard belongs to the harness, not to
-            this site, and there is nothing at it until the server is up — it is printed here because it is the
-            only way to read the per-run detail these tables average away.</p>
-        </div>
         </details>
 
         <details class="sub">
@@ -1794,11 +1600,9 @@
           invisible from the question. Entity names are invented so no arm can shortcut through memorised
           knowledge, and <span class="num">4</span> decoy chains make the end paragraphs indistinguishable, so
           blind guessing floors at about <span class="num">20%</span>. Case C in fold
-          <span class="num">4</span> is one of these questions. The two accuracy columns are exact match again,
-          each over the <span class="num">15</span> paired questions of that set; <span class="marker">calls
-          (deep)</span> and <span class="marker">tokens (deep)</span> are per-run means on the deep set alone —
-          <span class="id">llm_calls_mean</span> and metered tokens — so what the loop's win costs is read
-          beside the win.</p>
+          <span class="num">4</span> is one of these questions. Both accuracy columns are exact match over
+          the <span class="num">15</span> paired questions of that set; the call and token columns are per-run
+          means on the deep set alone, so what the loop's win costs is read beside the win.</p>
         <table class="sig sig--meas">
           <thead><tr><th scope="col">Arm</th><th scope="col">chain_shallow (depth 1)</th><th scope="col">chain_deep (depth 3–5)</th><th scope="col">calls (deep)</th><th scope="col">tokens (deep)</th></tr></thead>
           <tbody>
@@ -1876,41 +1680,10 @@
 
         <details class="sub">
           <summary class="sub__sum">
-            <span class="sub__label"><span class="sub__num num">9</span><span class="sub__name">Five insights, and what would change the answer</span></span>
+            <span class="sub__label"><span class="sub__num num">9</span><span class="sub__name">What this does not settle</span></span>
             <span class="fold__mark" aria-hidden="true"></span>
           </summary>
           <div class="sub__body">
-            <ul class="next">
-              <li><span class="next__t">Accuracy was the wrong column to look at.</span> Three architectures,
-                <span class="num">15</span> paired comparisons, not one significant. Had the experiment reported
-                EM alone it would have concluded “no difference” and been useless. The decision lives in cost
-                <em>variance</em>: CV <span class="num">0.31</span> against <span class="num">0.81</span>. One is
-                a point mass you can put in an SLA, a service-level agreement; the other has a tail the model
-                chooses at run time. The column was also generous: rescored for retrieved evidence, the loop
-                falls from <span class="num">0.510</span> to <span class="num">0.357</span> while the workflow
-                holds <span class="num">0.480</span>, because <span class="num">15</span> of the loop's
-                <span class="num">50</span> correct answers were never retrieved at all.</li>
-              <li><span class="next__t">Adaptivity is a tax until you can name the task that needs it.</span>
-                On clean <span class="num">2</span>-hop questions the loop spent <span class="num">2.2×</span> the
-                tokens to rediscover a shape that was already written down. Case A in fold
-                <span class="num">4</span> shows the shape of that waste: a question the first retrieval
-                already answered, where the loop's extra tokens bought no evidence the workflow did not
-                already have.</li>
-              <li><span class="next__t">But when the task needs it, nothing substitutes.</span>
-                <span class="num">13</span>–<span class="num">0</span>, p = <span class="num">0.0002</span>. Two
-                retrievals cannot traverse four links, and no prompt or model upgrade changes that. The useful
-                question is never “loop or graph” in the abstract — it is whether the shape of the work is known
-                before the request arrives.</li>
-              <li><span class="next__t">Two of five pre-registered hypotheses were falsified, and that is the
-                format working.</span> Flaky tools were supposed to favour the loop and barely did; misleading
-                retrieval was supposed to favour it and it did <em>worse</em>, because noticing a plausible wrong
-                paragraph is a capability the model mostly lacks. Writing the hypothesis down before the run is
-                what makes a falsification visible instead of quietly rewritten.</li>
-              <li><span class="next__t">The biggest available win was in neither architecture.</span>
-                <span class="num">39%</span> of errors are the right entity with a mis-scoped span. A better
-                answer-span instruction, shared by all three arms, would move more than the architecture choice
-                being argued about.</li>
-            </ul>
             <p class="diag"><span class="marker">The honest limitation.</span> The workflow arm emits both
               retrieval queries from one <span class="id">decompose</span> call, so hop <span class="num">2</span>
               is written before hop <span class="num">1</span> is read. That is a fixed DAG in its purest form,
