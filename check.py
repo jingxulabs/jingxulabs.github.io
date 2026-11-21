@@ -89,16 +89,11 @@ def run(pages, manifest, moved, root):
             if stamped.get(asset) != v:
                 fail(f'{name}: {asset}?v={stamped.get(asset)} but the file hashes to {v}')
 
-    # 5. Exactly one page carries the widget, and it is the one with the hero.
-    with_player = [n for n, t in pages.items() if 'id="player"' in t]
-    with_api = [n for n, t in pages.items() if 'open.spotify.com/embed/iframe-api' in t]
+    # 5. Exactly one page carries the full hero.
     with_hero = [n for n, t in pages.items() if 'class="sky"' in t]
-    for label, got in (('id="player"', with_player), ('the Spotify API script', with_api),
-                       ('the full hero', with_hero)):
-        if len(got) != 1:
-            fail(f'{label} appears on {len(got)} pages ({got}), expected exactly 1')
-    if with_player and with_api and with_hero and not (with_player == with_api == with_hero):
-        fail(f'player {with_player}, API {with_api} and hero {with_hero} are not the same page')
+    if len(with_hero) != 1:
+        fail(f'the full hero appears on {len(with_hero)} pages ({with_hero}), '
+             'expected exactly 1')
 
     # 6. One <h1> per page, and night at the foot of every one.
     for name, text in pages.items():

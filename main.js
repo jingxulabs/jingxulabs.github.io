@@ -41,36 +41,22 @@
   const HEAD  = '255, 246, 224';
   const SPARK = '255, 212, 106';   // the ochre accent, pushed toward yellow
 
-  // The card's own answer: cold where the horizon's is warm, so the two
-  // kinds of impact are told apart by colour alone.
-  const BLUE      = '126, 182, 255';
-  const BLUE_DEEP = '58, 118, 232';
-  const BLUE_HOT  = '228, 241, 255';
-
   // A burst is the most expensive thing on the page, so it is rationed:
   // one full one at a time, a token one for hits that land during the hold.
   const BURST_HOLD = 620;    // ms before another full burst is allowed
   const SPARK_CAP  = 340;    // live particles, a hard ceiling for slow devices
   const GRAVITY    = 0.00012;
 
-  /* The two impacts a meteor can have. The horizon's is a flattened
-     fountain thrown upward off the curve; the card's is round, faster and
-     blue — a firework rather than a splash. The card's is also allowed to
-     jump the queue: it is a scheduled event, rare by construction, and the
-     whole point of aiming a meteor at the widget is that you see it land. */
+  /* The impact a meteor has: a flattened fountain thrown upward off the
+     curve. Kept as a named kind so the sparks and the flash they throw are
+     described in one place. */
   const FOUNTAIN = {
     tones: [HEAD, SPARK, TRAIL], flash: [HEAD, SPARK],
     flatten: 0.72, lift: -0.05, speed: 1, flashLife: 300, flashSize: 1
   };
-  const FIREWORK = {
-    tones: [BLUE_HOT, BLUE, BLUE_DEEP], flash: [BLUE_HOT, BLUE],
-    flatten: 1, lift: -0.02, speed: 1.2, flashLife: 420, flashSize: 0.85,
-    priority: true
-  };
 
   let W = 0, H = 0, stars = [], meteors = [], sparks = [], flashes = [];
   let raf = null, last = 0, nextSpawn = 700, onScreen = true, burstHold = 0;
-  let nextCardHit = 2000;   // literal: rand() is not initialised yet here
   let ground = null, glow = null;   // both in px, so both are built on resize
   let glowCy = 0, glowR = 0;
 
@@ -134,7 +120,6 @@
     buildGround();
     seedStars();
     measureHorizon();
-    measureCard();
     if (reduced.matches) drawStatic();
   }
 
@@ -183,55 +168,6 @@
     return toCanvasY(CURVE[CURVE.length - 1].y);
   }
 
-  /* ─── The 'Yellow' card as a second obstacle ───
-     Measured from the DOM rather than restated here, so moving or
-     rescaling the widget moves what the sky aims at. The embed is drawn
-     by a transform, so the iframe's own rect is already the visible card;
-     before Spotify answers, the frame box stands in for it. While the
-     widget is missing entirely (the fallback link) there is no card, and
-     the sky quietly behaves as it always did.
-
-     Nothing is ever drawn on top of the widget: the canvas sits behind it,
-     and sparks are thrown outward from the face that was struck. Spotify's
-     Widget Terms forbid obscuring it, and a burst centred inside an opaque
-     card would be invisible anyway. */
-
-  const playerEl = document.getElementById('player');
-  let card = null;
-
-  function measureCard() {
-    card = null;
-    if (!playerEl || playerEl.classList.contains('player--fallback')) return;
-    const el = playerEl.querySelector('iframe') || document.getElementById('spotifyFrame');
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    if (r.width < 8 || r.height < 8) return;
-    const h = hero.getBoundingClientRect();
-    card = { x: r.left - h.left, y: r.top - h.top, w: r.width, h: r.height };
-  }
-
-  /* Entry point of the segment (x0,y0)→(x1,y1) into the rect, with the
-     outward normal of the face it came through. Liang–Barsky, kept whole
-     because the normal is what aims the sparks. Null when it misses. */
-  function rectEntry(x0, y0, x1, y1, r) {
-    const dx = x1 - x0, dy = y1 - y0;
-    let t0 = 0, t1 = 1, nx = 0, ny = 0;
-    const edges = [
-      [-dx, x0 - r.x,              -1,  0],
-      [ dx, r.x + r.w - x0,         1,  0],
-      [-dy, y0 - r.y,               0, -1],
-      [ dy, r.y + r.h - y0,         0,  1]
-    ];
-    for (const [p, q, ex, ey] of edges) {
-      if (p === 0) { if (q < 0) return null; continue; }
-      const t = q / p;
-      if (p < 0) { if (t > t1) return null; if (t > t0) { t0 = t; nx = ex; ny = ey; } }
-      else       { if (t < t0) return null; if (t < t1) t1 = t; }
-    }
-    if (t0 > t1) return null;
-    return { x: x0 + dx * t0, y: y0 + dy * t0, nx, ny };
-  }
-
   function seedStars() {
     const target = Math.min(Math.round((W * H) / 3000), 380);
     stars = Array.from({ length: target }, () => ({
@@ -249,40 +185,13 @@
   // That is what gives the directions their variety and their coherence.
   const RADIANT = () => ({ x: W * 0.82, y: -H * 0.45 });
 
-  function spawnMeteor(aimAtCard) {
+  function spawnMeteor() {
     // Scale varies per meteor: a uniform shower reads as an effect,
     // a mixed one reads as a sky.
     const scale = rand(0.55, 1.7);
     const speed = rand(0.30, 0.58) * (0.7 + scale * 0.4);
 
     const r = RADIANT();
-
-    /* An aimed meteor is spawned on the ray that already runs from the
-       radiant through the card, so it still belongs to the fan — it is
-       simply the streak whose line happens to end at the widget. Its life
-       is derived from the distance it has to cover, so it arrives at the
-       card around two-thirds through, while the trail is still at full
-       brightness rather than fading. */
-    if (aimAtCard && card) {
-      const tx = card.x + rand(0.16, 0.84) * card.w;
-      const ty = card.y + rand(0.18, 0.82) * card.h;
-      let dx = tx - r.x, dy = ty - r.y;
-      const d = Math.hypot(dx, dy) || 1;
-      dx /= d; dy /= d;
-      const back   = d * rand(0.6, 0.85);
-      const travel = back / speed;
-      return {
-        x: tx - dx * back,
-        y: ty - dy * back,
-        vx: dx * speed,
-        vy: dy * speed,
-        len: rand(110, 260) * scale * TRAIL_LEN,
-        scale,
-        age: 0,
-        life: travel / rand(0.45, 0.62),
-        aimed: true
-      };
-    }
 
     const x = rand(-W * 0.1, W * 1.1);
     const y = rand(-H * 0.12, H * 0.85);
@@ -353,11 +262,10 @@
      bias and gravity brings them back down, so the shape is a fountain
      over the horizon and not a symmetrical ball. */
 
-  function burst(x, y, scale, kind, nx = 0, ny = 0) {
+  function burst(x, y, scale, kind) {
     // Full bursts are rate limited. A hit arriving inside the hold still
-    // registers, as a handful of sparks, so the cause stays visible. The
-    // card's firework is exempt from the hold but not from the cap.
-    const full = (kind.priority || burstHold <= 0) && sparks.length < SPARK_CAP;
+    // registers, as a handful of sparks, so the cause stays visible.
+    const full = burstHold <= 0 && sparks.length < SPARK_CAP;
     const n = full ? Math.round(rand(26, 38) * (0.7 + scale * 0.3)) : Math.round(rand(5, 9));
     if (full) {
       burstHold = BURST_HOLD;
@@ -367,18 +275,8 @@
     for (let i = 0; i < n; i++) {
       const a  = rand(0, Math.PI * 2);
       const sp = rand(0.08, 0.23) * (0.75 + scale * 0.35) * (full ? 1 : 0.65) * kind.speed;
-      let vx = Math.cos(a) * sp;
-      let vy = Math.sin(a) * sp * kind.flatten + kind.lift;
-
-      // Struck a face: fold the sparks heading into the surface back out of
-      // it, then bias the whole burst along the normal. The firework sprays
-      // off the card instead of disappearing behind it.
-      if (nx || ny) {
-        const into = vx * nx + vy * ny;
-        if (into < 0) { vx -= 2 * into * nx; vy -= 2 * into * ny; }
-        vx += nx * sp * 0.4;
-        vy += ny * sp * 0.4;
-      }
+      const vx = Math.cos(a) * sp;
+      const vy = Math.sin(a) * sp * kind.flatten + kind.lift;
 
       const t = Math.random();
       sparks.push({
@@ -448,40 +346,12 @@
       nextSpawn = rand(SPAWN_MIN, SPAWN_MAX);
     }
 
-    // One meteor every few seconds is aimed at the card, so the firework is
-    // something the sky reliably does rather than something you might catch.
-    if (card) {
-      nextCardHit -= dt;
-      if (nextCardHit <= 0 && meteors.length < MAX_METEORS) {
-        meteors.push(spawnMeteor(true));
-        nextCardHit = rand(3400, 7200);
-      }
-    }
-
     for (let i = meteors.length - 1; i >= 0; i--) {
       const m = meteors[i];
       m.age += dt;
-      const prevX = m.x, prevY = m.y;
+      const prevY = m.y;
       m.x += m.vx * dt;
       m.y += m.vy * dt;
-
-      // The card is above the horizon, so it is tested first. Any meteor
-      // crossing it bursts, not just the aimed ones.
-      if (card) {
-        const hit = rectEntry(prevX, prevY, m.x, m.y, card);
-        if (hit) {
-          // Entering from inside leaves no face to push off; the meteor's
-          // own heading, reversed, stands in for the normal.
-          let { nx, ny } = hit;
-          if (!nx && !ny) {
-            const mag = Math.hypot(m.vx, m.vy) || 1;
-            nx = -m.vx / mag; ny = -m.vy / mag;
-          }
-          burst(hit.x, hit.y, m.scale || 1, FIREWORK, nx, ny);
-          meteors.splice(i, 1);
-          continue;
-        }
-      }
 
       // Descending across the curve, from above it, within the frame: a hit.
       // Meteors that spawn below the curve never satisfy the first test.
@@ -530,15 +400,6 @@
 
   let rt;
   window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 150); });
-
-  // Spotify's iframe arrives whenever it arrives, and the fallback may swap
-  // in later still. Re-measure on either, so the sky learns where the card
-  // is without polling for it.
-  if (playerEl) {
-    new MutationObserver(measureCard)
-      .observe(playerEl, { childList: true, subtree: true, attributes: true,
-                           attributeFilter: ['class', 'style', 'width', 'height'] });
-  }
 
   resize();
   start();
@@ -686,107 +547,6 @@
     if (t) requestAnimationFrame(() => t.scrollIntoView());
   }
 })();
-
-
-
-/* ═══════════════════════════════════════════════════════════
-   Audio. Spotify's widget, displayed as supplied.
-
-   Looping, from measured behaviour rather than assumption:
-     1. At the end Spotify emits {position: duration, isPaused: false}
-        and then stops emitting. It never reports a pause.
-     2. Once a clip has genuinely ended, a programmatic resume is refused
-        under a real browser's autoplay policy.
-   So the loop PRE-EMPTS the end: it rewinds ~1.4s early, while playback
-   is still live, and the ended state never occurs. A watchdog covers the
-   case where updates simply stop without the pre-empt catching them.
-
-   The rewind then holds LOOP_GAP of silence before playing again, so the
-   track lands rather than seams straight back into itself. The pause is
-   what buys the silence; the seek is what makes the resume legal, since
-   the widget is paused mid-track and not at an ended one.
-
-   Append ?audiodebug to the URL for a live readout of what the player
-   actually reports.
-   ═══════════════════════════════════════════════════════════ */
-
-const TRACK_URI = 'spotify:track:3AJwUDP919kvQ9QcozQPxg';   // Coldplay, Yellow
-const LOOP_GAP  = 2000;   // ms of silence between the last note and the first
-
-window.onSpotifyIframeApiReady = (IFrameAPI) => {
-  const mount = document.getElementById('spotifyMount');
-  if (!mount) return;
-
-  const debug = /[?&]audiodebug/.test(location.search);
-  const panel = debug ? document.createElement('pre') : null;
-  if (panel) { panel.className = 'audio-debug'; document.body.appendChild(panel); }
-
-  IFrameAPI.createController(
-    mount,
-    { uri: TRACK_URI, width: '100%', height: 80, theme: 0 },
-    (controller) => {
-      let restarting = false;
-      let pos = 0, dur = 0, seen = 0, events = 0, loops = 0, last = '';
-
-      const show = () => {
-        if (!panel) return;
-        panel.textContent = events === 0
-          ? 'audio debug\nwaiting for you to press play'
-          : `pos    ${(pos / 1000).toFixed(1)}s / ${(dur / 1000).toFixed(1)}s\n` +
-            `events ${events}\n` +
-            `loops  ${loops}\n` +
-            `last   ${last || '-'}\n` +
-            `gap    ${restarting ? `holding ${LOOP_GAP}ms` : '-'}`;
-      };
-
-      const rewind = (why) => {
-        restarting = true;
-        loops++; last = why;
-        // Pause first so the silence starts at once, then park at zero: the
-        // widget reads 0:00 through the gap instead of showing a stalled tail.
-        try { controller.pause(); } catch (_) {}
-        controller.seek(0);
-        setTimeout(() => { try { controller.play(); } catch (_) {} }, LOOP_GAP);
-        // Pausing deliberately means the resume is a start, not a continue, so
-        // it is the one call that could be refused. If it was, the position is
-        // still at zero a second later: try once more rather than sit silent.
-        setTimeout(() => { if (pos < 600) { try { controller.play(); } catch (_) {} } }, LOOP_GAP + 1200);
-        // Held past the resume so neither the pre-empt nor the watchdog can
-        // fire into the gap, when no updates are arriving by design.
-        setTimeout(() => { restarting = false; }, LOOP_GAP + 1500);
-        show();
-      };
-
-      controller.addListener('playback_update', (e) => {
-        pos = e.data.position;
-        dur = e.data.duration || dur;
-        seen = performance.now();
-        events++;
-        show();
-        if (!dur || restarting) return;
-        if (pos >= dur - 1400) rewind('pre-empt');
-      });
-
-      setInterval(() => {
-        if (!dur || !seen || restarting) return;
-        if (performance.now() - seen > 2600 && pos > dur * 0.5) rewind('watchdog');
-      }, 1000);
-
-      show();
-    }
-  );
-};
-
-// If Spotify's API never loads, fall back to a plain link. Only the home page
-// carries the widget, so on every other page there is nothing here to fall
-// back from — and the card is asked for rather than assumed, since the two
-// elements travelling together is a property of the markup, not a guarantee.
-setTimeout(() => {
-  const frame = document.getElementById('spotifyFrame');
-  if (!frame || frame.querySelector('iframe')) return;
-  const card = document.getElementById('player');
-  if (card) card.classList.add('player--fallback');
-}, 5000);
 
 
 /* ═══════════════════════════════════════════════════════════

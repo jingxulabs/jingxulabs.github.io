@@ -30,8 +30,8 @@ fails if a committed page points at a stale hash.
 
 Run `python3 build.py --check` before committing. It proves every link
 resolves, every id is unique per page, every fragment the original single
-page answered is still answered, and exactly one page carries the Spotify
-widget.
+page answered is still answered, and exactly one page carries the full
+hero.
 
 ## Shape
 

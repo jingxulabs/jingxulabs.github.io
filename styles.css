@@ -459,8 +459,8 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
   display: flex;
   align-items: flex-end;   /* the name sits on the horizon, sky above */
   /* The hero's text column: .sky__inner is centred under --inner-max with
-     --inner-pad inside it. Declared here, not on .sky__inner, so .player
-     can read the same two numbers and land on the same left edge. */
+     --inner-pad inside it. Declared here, on .sky, so the narrow-screen
+     override has one place to set both numbers. */
   --inner-pad: 2rem;
   --inner-max: var(--page-max);
 }
@@ -494,9 +494,8 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
   width: 100%;
   max-width: var(--inner-max);
   margin-inline: auto;
-  /* Holds the hero clear of the widget. The widget is raised 5cm, so this
-     7cm over-clears it on purpose: the name and lede keep the seat they
-     were given, and the gap down to the card simply opens up. */
+  /* Seats the name and lede high in the sky rather than centring them:
+     the bottom padding is what holds them up off the horizon curve. */
   padding: 0 var(--inner-pad) calc(clamp(12rem, 28vh, 16rem) + 7cm);
 }
 .sky__name {
@@ -536,9 +535,8 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
    Every page but the home page opens on a short strip of the same night
    rather than the full hero: the starfield continues, the name is set small
    and is the way home, and the reading starts immediately under it. No
-   horizon and no player — both are the home page's, and both degrade by
-   design when absent (see main.js: an empty curve never collides, a missing
-   card is never aimed at). */
+   horizon — that is the home page's, and it degrades by design when
+   absent (see main.js: an empty curve never collides). */
 .sky--band {
   background: var(--band-grad);
   min-height: clamp(8.5rem, 18svh, 12rem);
@@ -572,78 +570,6 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
 }
 .sky__name--small a:hover { color: var(--ochre-sky); }
 .sky__name--small .sky__post { font-size: 0.42em; }
-
-/* ─── player ───
-   Spotify's widget is shown as supplied: positioned and uniformly scaled,
-   never restyled, cropped or covered. Only the hairline and the note
-   beneath it are ours. */
-.player {
-  position: absolute;
-  /* Flush with the name. .sky__inner is centred under --inner-max, so its
-     left edge is that gutter plus its own padding — the line the J sits
-     on. Re-derived rather than inherited, since .player is its sibling. */
-  left: calc(max(0px, (100% - var(--inner-max)) / 2) + var(--inner-pad));
-  /* Raised 5cm off its original 2.25rem seat — 2cm lower than it sat, which
-     spends most of the gap down to the horizon curve and leaves the rest.
-     Don't go past 5cm: the note beneath the card reaches the curve at ~6cm. */
-  bottom: calc(2.25rem + 5cm);
-  z-index: 2;
-  width: min(300px, calc(100% - 3rem));
-}
-/* Our own accent, tying the widget into the sky's language. */
-.player::before {
-  content: "";
-  display: block;
-  width: 34px;
-  height: 1px;
-  background: var(--ochre-sky);
-  opacity: 0.8;
-  /* The embed draws its cover art hard against the top of its own box, so
-     a tight gap here reads as the card touching the rule. Keep the hairline
-     clear of it. */
-  margin-bottom: 1.6rem;
-}
-/* Scaled whole rather than narrowed: below ~300px the embed stops
-   reflowing and clips its own controls. */
-.player__frame {
-  height: 54px;                  /* 80px x 0.675, box matches the scale */
-  transform: scale(0.675);
-  transform-origin: top left;
-}
-.player__frame iframe { display: block; border: 0; }
-
-.player__fallback {
-  display: none;
-  font-family: "Archivo Narrow", "Arial Narrow", sans-serif;
-  font-size: var(--t-s);
-  color: var(--ochre-sky);
-}
-.player--fallback .player__frame { display: none; }
-.player--fallback .player__fallback { display: inline-block; }
-
-.player__note {
-  font-family: "Archivo Narrow", "Arial Narrow", sans-serif;
-  font-size: var(--t-xs);
-  line-height: 1.4;
-  color: var(--graphite-sky);
-  margin: 0.85rem 0 0;
-  max-width: 32ch;
-}
-
-/* Diagnostic readout, only when ?audiodebug is in the URL. */
-.audio-debug {
-  position: fixed;
-  right: 1rem; bottom: 1rem;
-  z-index: 99;
-  margin: 0;
-  padding: 0.7rem 0.9rem;
-  background: rgba(13, 21, 38, 0.92);
-  color: var(--ochre-sky);
-  border: 1px solid rgba(224, 166, 68, 0.35);
-  font-family: "Spline Sans Mono", ui-monospace, monospace;
-  font-size: 12px;
-  line-height: 1.55;
-}
 
 /* ═══════════════ PAPER ═══════════════ */
 .thesis { padding-top: 0; padding-bottom: clamp(4rem, 10vh, 6.5rem); }
@@ -1658,7 +1584,7 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
      every narrow screen. Everything in a spread is ordered, the rail last. */
   .spread > * { order: 1; }
   .rail { order: 2; margin-top: 2rem; padding-left: 1rem; border-left: 1px solid var(--band); }
-  /* Set on .sky so .player follows the inner box in. */
+  /* Set on .sky, which is where the inner box reads them from. */
   .sky { --inner-pad: 1.5rem; --inner-max: 40rem; }
   .sky__lede br { display: none; }
 }

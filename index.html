@@ -16,7 +16,7 @@
      its own page. A fragment is never sent to the server, so this is the
      only place it can be answered. -->
 <script>(function(h){var m={agentloop:"experimentations.html",appdev:"appdev.html",cabinet:"appdev.html",contact:"contact.html",decisionmodels:"experimentations.html",gameoflife:"appdev.html",humanizedai:"appdev.html",posts:"posts.html",projects:"experimentations.html",reading:"reading.html",techjokes:"techjokes.html",toolselection:"experimentations.html"};var t=m[h.slice(1)];if(t)location.replace(t+h);})(location.hash);</script>
-<link rel="stylesheet" href="styles.css?v=d0b1d8fc">
+<link rel="stylesheet" href="styles.css?v=72b9fc09">
 </head>
 <body>
 
@@ -76,20 +76,6 @@
       and returns are possibility held to account.</p>
   </div>
 
-  <!-- Audio: Spotify's widget, shown as supplied. Their Widget Terms forbid
-       obscuring it or substituting controls, and require the cover art and
-       attribution, so we position and scale it but never restyle it.
-       Kept a sibling of .sky__inner, not a child: an out-of-flow child
-       leaves an empty strut line box in the hero, which pushes the name
-       up by a line. .player re-derives the inner's left edge in CSS. -->
-  <div class="player" id="player">
-    <div class="player__frame" id="spotifyFrame"><div id="spotifyMount"></div></div>
-    <!-- Shown only if Spotify's API never loads, so the corner is never empty. -->
-    <a class="player__fallback" href="https://open.spotify.com/track/3AJwUDP919kvQ9QcozQPxg"
-       target="_blank" rel="noopener">Yellow by Coldplay, on Spotify</a>
-    <p class="player__note">Loops. Full track if you're signed in to Spotify,
-      a 30 second preview if not.</p>
-  </div>
 </header>
 
 <main>
@@ -176,7 +162,6 @@
   </div>
 </footer>
 
-<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
-<script src="main.js?v=da90fcbd"></script>
+<script src="main.js?v=7b66a2c8"></script>
 </body>
 </html>

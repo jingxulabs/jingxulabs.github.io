@@ -192,9 +192,6 @@ def render_close(page):
 
 # ── the head redirect ──────────────────────────────────────────────────────
 
-SPOTIFY = '<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>\n'
-
-
 def render_redirect(page):
     """Only the home page answered the old fragments, so only the home page
     forwards them. Inline and before the stylesheet: main.js runs at the end of
@@ -252,7 +249,6 @@ def render(page, content, v_css, v_js):
         'hero': render_hero(page),
         'main': main,
         'close': render_close(page),
-        'spotify': SPOTIFY if page['hero'] == 'full' else '',
         'redirect': render_redirect(page),
         # The home page's canonical is the bare domain, which is the URL it is
         # actually reached at; everyone else is their own filename.
