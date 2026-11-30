@@ -48,6 +48,15 @@ hero.
   bar at ≤860px. The current page's entry is marked `aria-current="page"` at
   build time; `main.js`'s scroll-spy writes `true` within a page. CSS matches
   on the attribute's presence, so neither needs to know about the other.
+- The sheet is still: the motion budget is spent in the sky. The one
+  exception is the **deck** on the Tech jokes page (`.deck`, `#painting`),
+  which turns its plates on its own and holds on hover, on focus, off
+  screen, in a background tab, behind the open image viewer and under
+  `prefers-reduced-motion`. Its two durations live in `styles.css`
+  (`--deck-hold`, `--deck-fade`) and `main.js` reads them off the element —
+  **retune the deck there, not in the script.** The bar under it is built by
+  the script; with no script the plates cycle under `@media (scripting:
+  none)`, whose keyframes are written out for exactly two plates.
 - Output is flat at the repo root and every path is **relative with no leading
   slash**. Pretty URLs (`appdev/index.html`) would break both `media/` hrefs,
   the stylesheet, the script and every nav link.

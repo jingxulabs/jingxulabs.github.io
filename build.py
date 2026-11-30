@@ -84,8 +84,10 @@ PAGES = [
         slug='techjokes', out='techjokes.html', label='Tech jokes', id='techjokes',
         hero='band',
         title='Tech jokes — Jing Xu',
-        description='Jokes that only land if you have shipped something.',
-        subs=[],
+        description='Jokes that only land if you have shipped something, and '
+                    'two plates of one treehouse that show what a model does '
+                    'with the word painting.',
+        subs=[dict(label='Painting in AI', id='painting')],
     ),
     dict(
         slug='contact', out='contact.html', label='Contact', id='contact', hero='band',

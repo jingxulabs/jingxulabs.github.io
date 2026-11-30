@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tech jokes — Jing Xu</title>
-<meta name="description" content="Jokes that only land if you have shipped something.">
+<meta name="description" content="Jokes that only land if you have shipped something, and two plates of one treehouse that show what a model does with the word painting.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2321376F'/%3E%3Cpath d='M3 8 C12 22, 18 25, 29 25' stroke='%23E0A644' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://jingxulabs.github.io/techjokes.html">
-<link rel="stylesheet" href="styles.css?v=72b9fc09">
+<link rel="stylesheet" href="styles.css?v=d0b3ac6a">
 </head>
 <body class="page--band">
 
@@ -29,6 +29,7 @@
   <a href="posts.html">Posts</a>
   <a href="reading.html">2027 reading list</a>
   <a href="#techjokes" aria-current="page">Tech jokes</a>
+  <a href="#painting" class="nav__sub">Painting in AI</a>
   <a href="contact.html">Contact</a>
 </nav>
 
@@ -115,6 +116,100 @@
     </div>
   </div>
   </section>
+  <!-- ───────────────────────── PAINTING IN AI ───────────────────────── -->
+  <section class="sec" id="painting">
+    <div class="spread sechead">
+      <div class="rail">
+        <!-- COPY -->
+        <p class="sechead__count"><span class="num">2</span> plates</p>
+        <p class="sechead__gloss">The same treehouse, asked for twice. Neither one is a photograph of anything.</p>
+      </div>
+      <div class="col">
+        <h2 class="sechead__name">Painting in AI</h2>
+      </div>
+    </div>
+
+    <div class="spread">
+      <aside class="rail">
+        <p class="rail__note"><span class="tick"></span>Both plates generated, nothing retouched. The titles are the ones that came back with them.</p>
+        <!-- COPY -->
+        <p class="rail__note"><span class="tick"></span>The deck turns itself. Rest a cursor on it, or press Hold, to stay on a plate.</p>
+        <p class="rail__note"><span class="tick"></span>Click a plate to see it at full size.</p>
+      </aside>
+
+      <div class="col">
+        <p>Two plates of one scene, in the order they came back. The first is a wash: the house is lit, the
+          deer are shapes in the blue, and most of the forest is water doing what water does on paper. The
+          second is the same evening with everything found — every mushroom cap, every daisy, the Milky Way,
+          each separate leaf.</p>
+        <p>Nothing in between was asked for. The word was <em>painting</em> both times.</p>
+      </div>
+    </div>
+
+    <!-- The deck. Two plates in one frame, turning on their own.
+         Page-width rather than column-width: these are plates, not figures
+         in an argument, and they are the one thing on this sheet that wants
+         the whole type block. The bar under them is built by main.js — with
+         no script there is nothing for it to control, and the plates turn
+         themselves on a CSS cycle instead. -->
+    <div class="deck" role="group" aria-roledescription="plate deck" aria-label="Painting in AI: two plates">
+      <div class="deck__stage">
+        <figure class="deck__plate" data-current>
+          <a class="shot__view" href="media/painting-treehouse-wash.webp">
+            <img class="deck__shot" src="media/painting-treehouse-wash.webp"
+                 width="1536" height="1024" decoding="async"
+                 alt="A loose watercolour. A lantern-lit treehouse stands in a great tree on the left, a ladder
+                      against its trunk; a woman in red sits on the deck beside a white rabbit, under a hanging
+                      lantern. A shooting star crosses a blue and violet sky. Three deer are suggested in a few
+                      strokes on the far bank of a pale stream, and rabbits and a red mushroom sit in the grass
+                      below. Most of the forest is unpainted wash.">
+          </a>
+          <figcaption>
+            <span class="deck__plateno num">Plate I</span>
+            <span class="deck__title">Dreamy Treehouse Beneath Shooting Stars</span>
+            <span class="deck__note">Water, paper, and about nine decisions. Each deer is three strokes.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="deck__plate">
+          <a class="shot__view" href="media/painting-treehouse-detail.webp">
+            <img class="deck__shot" src="media/painting-treehouse-detail.webp"
+                 width="1536" height="1024" loading="lazy" decoding="async"
+                 alt="The same scene painted in full detail. Wisteria hangs over the treehouse; through its
+                      windows are books, a lamp and a drawn curtain. The woman, in a cable sweater under a plaid
+                      blanket, looks up with a cat asleep beside her and a mug at her feet. Fireflies hang in the
+                      grass. Three spotted deer stand by a rocky stream with a small waterfall, and fly-agaric
+                      mushrooms, daisies and foxgloves fill the foreground. The Milky Way and a shooting star
+                      stand over a forest of separately drawn trees.">
+          </a>
+          <figcaption>
+            <span class="deck__plateno num">Plate II</span>
+            <span class="deck__title">Starlit Treehouse Forest Retreat</span>
+            <span class="deck__note">Every leaf found. The sky has a galaxy in it now, and the grass has fireflies.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="spread jokes-section">
+      <aside class="rail">
+        <!-- COPY -->
+        <p class="rail__note"><span class="tick"></span>Dated nowhere. This one happened in private.</p>
+      </aside>
+
+      <div class="col">
+        <article class="joke">
+          <p class="joke__aside">On asking for a watercolour.</p>
+          <div class="joke__line"><span class="joke__who">Human</span><p>Loose. Wet on wet. Don&#x27;t overwork it — leave the paper some room to breathe.</p></div>
+          <div class="joke__line"><span class="joke__who">Model</span><p>Understood. Nothing fussy.</p></div>
+          <p class="joke__aside">(one plate later…)</p>
+          <div class="joke__line"><span class="joke__who">Human</span><p>You painted every leaf on the tree.</p></div>
+          <div class="joke__line"><span class="joke__who">Model</span><p>Loosely.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
 
 </div><!-- /.measured -->
 </main>
@@ -155,6 +250,6 @@
   </div>
 </footer>
 
-<script src="main.js?v=7b66a2c8"></script>
+<script src="main.js?v=522e2451"></script>
 </body>
 </html>

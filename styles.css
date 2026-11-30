@@ -1420,6 +1420,221 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
   max-width: 54ch;
 }
 
+/* ─── the deck ───
+   Two paintings of one scene, in one frame, turning on their own. The site
+   spends its motion budget in the sky and keeps the sheet still; this is the
+   one exception on it, so the exception is fenced: the deck holds while a
+   cursor is on it, while it is off screen, while the tab is in the
+   background, and entirely under prefers-reduced-motion, where it becomes a
+   plate the reader turns by hand.
+
+   Two durations, named here and read back by main.js with
+   getComputedStyle — the same arrangement the starfield has with the four
+   night stops, and for the same reason: retune the deck here, in one place,
+   and the script follows. The progress tick IS the clock. main.js animates
+   it over --deck-hold + --deck-fade and turns the plate when that animation
+   finishes, so the bar cannot drift out of step with the thing it reports. */
+.deck {
+  --deck-hold: 6200ms;   /* a plate is up and still for this long   */
+  --deck-fade: 1100ms;   /* and this is the turn itself             */
+  max-width: var(--page-max);
+  /* The jokes section under it opens on zero padding, so the air between
+     the plate and the dialogue below is all held here. */
+  margin: 2.6rem auto 3.4rem;
+  padding-inline: 2rem;
+}
+
+/* The mount. One frame, held by the stage, so it stays put while the plates
+   change behind it; a grid with a single cell, which stacks the plates
+   without taking them out of flow — the frame is then as tall as the tallest
+   plate, captions included, and nothing has to be measured in script. */
+.deck__stage {
+  display: grid;
+  padding: clamp(0.65rem, 1.5vw, 1.15rem);
+  background:
+    linear-gradient(to bottom,
+      color-mix(in srgb, var(--bond) 92%, #fff) 0%,
+      var(--bond) 100%);
+  border: 1px solid color-mix(in srgb, var(--ink) 15%, var(--bond));
+  box-shadow: 0 22px 50px -34px color-mix(in srgb, var(--night) 72%, transparent);
+}
+
+.deck__plate {
+  grid-area: 1 / 1;
+  margin: 0;
+  min-width: 0;
+  opacity: 0;
+  /* Hidden, not merely transparent: a plate at zero opacity is still a link
+     under the cursor and still a stop for the keyboard. Visibility is
+     switched with a delay rather than a duration, so it waits out the fade
+     on the way down and arrives at once on the way up. */
+  visibility: hidden;
+  transition: opacity var(--deck-fade) ease,
+              visibility 0s linear var(--deck-fade);
+}
+.deck__plate[data-current] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--deck-fade) ease, visibility 0s;
+}
+
+/* The turn. The plate settles into the frame instead of drifting across it:
+   a painting is at rest for the whole of its hold, uncropped, with the
+   motion spent only on the arrival. Ken Burns was the first draft and the
+   wrong one here — the loose plate is painted with a deckled edge, and a
+   drift wide enough to read would have cropped the edge off the artwork. */
+.deck__plate .shot__view { overflow: hidden; }
+.deck__shot {
+  transform: scale(1.018) translateY(0.55%);
+  transition: transform calc(var(--deck-fade) * 1.7) cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+.deck__plate:nth-child(even) .deck__shot { transform: scale(1.018) translateY(-0.55%); }
+.deck__plate[data-current] .deck__shot,
+.deck__plate:nth-child(even)[data-current] .deck__shot { transform: none; }
+
+.deck__plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--bond);
+}
+
+/* The placard. Number, title, then one line on what the plate is — set on
+   the mount under the painting, the way a plate is captioned in a book. */
+.deck__plate figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.85rem;
+  row-gap: 0.25rem;
+  padding: 0.95rem 0.15rem 0.3rem;
+  max-width: 68ch;
+}
+.deck__plateno {
+  font-size: var(--t-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ochre);
+}
+.deck__title {
+  font-size: var(--t-base);
+  font-style: italic;
+  color: var(--ink);
+}
+.deck__note {
+  flex: 1 0 100%;
+  font-family: "Archivo Narrow", "Arial Narrow", sans-serif;
+  font-size: var(--t-s);
+  line-height: 1.45;
+  color: var(--graphite);
+  text-wrap: pretty;
+}
+
+/* ── the bar ──
+   Built by main.js on first run, so there is no inert control in the
+   document for a deck that may never turn. A graduation per plate, filling
+   as its plate is held; the count on the left, the hold on the right. */
+.deck__bar {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.85rem 0.15rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--ochre) 24%, transparent);
+  margin-top: 0.9rem;
+}
+.deck__count {
+  font-size: var(--t-xs);
+  color: var(--graphite);
+  margin: 0;
+}
+.deck__ticks {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-right: auto;
+}
+/* The tick is the margin rail's own mark, 18px of ochre, made into a gauge:
+   the track is that mark at a fifth strength and the fill is it at full. */
+.deck__tick {
+  display: block;
+  width: 34px;
+  padding: 0.5rem 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.deck__track {
+  display: block;
+  height: 2px;
+  background: color-mix(in srgb, var(--ochre) 22%, transparent);
+  overflow: hidden;
+}
+.deck__fill {
+  display: block;
+  height: 100%;
+  background: var(--ochre);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.deck__tick:hover .deck__track,
+.deck__tick:focus-visible .deck__track {
+  background: color-mix(in srgb, var(--ochre) 45%, transparent);
+}
+/* Which plate is up has to be legible at the moment its gauge reads zero,
+   so the track behind the live one is lifted rather than left to the fill
+   alone — otherwise a deck held at the start of a turn shows no mark at
+   all against any of its plates. */
+.deck__tick[data-current] .deck__track {
+  background: color-mix(in srgb, var(--ochre) 40%, transparent);
+}
+.deck__hold {
+  font-family: "Archivo Narrow", "Arial Narrow", sans-serif;
+  font-size: var(--t-xs);
+  letter-spacing: 0.04em;
+  color: var(--graphite);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 0.15rem 0;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+.deck__hold:hover,
+.deck__hold:focus-visible { color: var(--ink); border-bottom-color: var(--ochre); }
+.deck__hold[data-held] { color: var(--ink); border-bottom-color: var(--ochre); }
+
+/* With no script nothing turns the plate and the second painting would never
+   be seen at all, so the two of them cycle in CSS instead. Written out for
+   exactly two plates: the live deck counts them in the DOM, a keyframe
+   cannot, and the percentages below are hold and fade expressed against a
+   cycle of 2 × (hold + fade) = 14.6s. Retuning the two durations above
+   without re-deriving these will put the no-script cycle out of step — it
+   is the fallback, so it is allowed to be the thing that needs saying. */
+@media (scripting: none) and (prefers-reduced-motion: no-preference) {
+  .deck__plate {
+    animation: deck-turn 14600ms linear infinite;
+    animation-delay: 0s;
+  }
+  .deck__plate:nth-child(2) { animation-delay: 7300ms; }
+}
+@keyframes deck-turn {
+  0%            { opacity: 0; visibility: visible; }
+  7.5%, 50%     { opacity: 1; visibility: visible; }
+  57.5%         { opacity: 0; visibility: visible; }
+  57.6%, 100%   { opacity: 0; visibility: hidden; }
+}
+
+/* The settle is motion, and under reduced motion the plate simply is where
+   it is. Stated with the same specificity as the rule it answers, because
+   the global reduced-motion block below collapses durations and does not
+   touch a transform. */
+@media (prefers-reduced-motion: reduce) {
+  .deck__shot,
+  .deck__plate:nth-child(even) .deck__shot { transform: none; }
+}
+
 /* ═══════════════ THE CLOSE ═══════════════
    The page returns to night. It opens on an estimate a long way from its
    asymptote and closes on one that has very nearly arrived and still has
@@ -1575,6 +1790,14 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
   .book { column-gap: 1.15rem; }
   .joke__line { grid-template-columns: minmax(0, 1fr); }
   .joke__who { padding-top: 0; margin-bottom: 0.1rem; }
+
+  /* The deck keeps the page's own padding, which is now the column's: there
+     is no rail beside it to span. The bar's graduations drop to their own
+     line rather than squeezing the count and the hold against them. */
+  .deck { padding-inline: 1.5rem; margin-top: 1.9rem; }
+  .deck__bar { flex-wrap: wrap; row-gap: 0.55rem; }
+  .deck__count { margin-right: auto; }
+  .deck__ticks { order: 3; flex-basis: 100%; margin-right: 0; }
   .post__date { padding-top: 0; margin-bottom: 0.2rem; display: block; }
 
   /* The rail folds under its column. Ordering the rail and the column alone

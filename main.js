@@ -918,6 +918,12 @@
     cap.textContent = caption ? caption.textContent.replace(/\s+/g, ' ').trim() : '';
     box.hidden = false;
     document.documentElement.style.overflow = 'hidden';
+    /* Said out loud, because the page behind this dialog may have something
+       running on it that should not be. The deck is the one that does: the
+       focus it loses to the dialog's close button is, to the deck, a reader
+       who has looked away, and it would start turning plates behind a
+       reader who is in fact looking at one of them full size. */
+    document.dispatchEvent(new CustomEvent('viewer:open'));
 
     const start = () => { fit = fitScale(); scale = fit; apply(); };
     if (img.getAttribute('src') === src && img.complete) start();
@@ -928,6 +934,7 @@
   function close() {
     box.hidden = true;
     document.documentElement.style.overflow = '';
+    document.dispatchEvent(new CustomEvent('viewer:close'));
     if (opener) opener.focus();
     opener = null;
   }
@@ -952,4 +959,233 @@
     e.preventDefault();
     open(link);
   }));
+})();
+
+
+/* ═══════════════════════════════════════════════════════════
+   The deck. Two paintings of one scene in one frame, turning
+   on their own.
+
+   The sheet is otherwise still — the motion budget is spent in
+   the sky — so this one exception is fenced on every side. The
+   deck holds while a cursor rests on it, while the keyboard is
+   inside it, while it is off screen, while the tab is in the
+   background, and from the first frame under reduced motion,
+   where it becomes a plate the reader turns by hand.
+
+   Three things worth saying about how it is wired:
+
+     1. The durations are not written here. --deck-hold and
+        --deck-fade live in styles.css, beside the transition
+        they also drive, and are read back off the element —
+        the same arrangement the starfield has with the four
+        night stops. Retune the deck in one place.
+
+     2. A plate's turn is timed on a clock this module keeps
+        itself, and the gauge under it is a separate animation
+        started, paused and resumed in step. The obvious tidier
+        design — animate the gauge and turn the plate on its
+        finish event — was written first and taken out: an
+        animation is driven by the frame loop, which is the one
+        part of a browser a page cannot count on. Throttled in
+        a background tab, suspended in a headless render, it
+        leaves an animation with no start time, reporting a
+        currentTime of zero forever, and a deck that never
+        turns. The gauge may stall; the deck does not depend on
+        it, and the two are only ever started together.
+
+     3. The bar is built here rather than shipped in the
+        markup: a deck that never turns should not leave
+        controls for it lying in the document. With no script
+        at all the two plates cycle on a CSS animation instead
+        — see @media (scripting: none) in styles.css.
+   ═══════════════════════════════════════════════════════════ */
+
+(() => {
+  const decks = Array.from(document.querySelectorAll('.deck'));
+  if (!decks.length || !Element.prototype.animate) return;
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* A CSS time, in milliseconds, whatever unit it was written in. */
+  const ms = (el, prop, fallback) => {
+    const v = getComputedStyle(el).getPropertyValue(prop).trim();
+    const n = parseFloat(v);
+    if (!isFinite(n)) return fallback;
+    return v.endsWith('ms') ? n : v.endsWith('s') ? n * 1000 : fallback;
+  };
+
+  const pad = (n) => String(n).padStart(2, '0');
+
+  decks.forEach((deck) => {
+    const plates = Array.from(deck.querySelectorAll('.deck__plate'));
+    if (plates.length < 2) return;
+
+    const TURN = ms(deck, '--deck-hold', 6200) + ms(deck, '--deck-fade', 1100);
+
+    let at = plates.findIndex((p) => p.hasAttribute('data-current'));
+    if (at < 0) { at = 0; plates[0].setAttribute('data-current', ''); }
+
+    let timer = 0;        // the turn, pending
+    let gauge = null;     // the tick drawing it
+    let since = 0;        // when this plate's time was last running
+    let spent = 0;        // and how much of it had already gone by then
+    let held  = false;    // the reader asked it to stay
+
+    /* Everything other than Hold that stops it, by name, because there is
+       more than one and they overlap: a pointer resting on a deck that has
+       also scrolled out of view must not start it again when only one of the
+       two ends. It begins suspended — the observer below says when the deck
+       is on screen, and a deck three screens down should never have been
+       running. */
+    const away = new Set(['offscreen']);
+    const live = () => !held && away.size === 0;
+
+    // ── the bar ──
+    const bar = document.createElement('div');
+    bar.className = 'deck__bar';
+
+    const count = document.createElement('p');
+    count.className = 'deck__count num';
+    count.setAttribute('aria-atomic', 'true');
+
+    const ticks = document.createElement('div');
+    ticks.className = 'deck__ticks';
+
+    const buttons = [];
+    const fills = plates.map((plate, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'deck__tick';
+      const title = plate.querySelector('.deck__title');
+      b.setAttribute('aria-label',
+        `Plate ${i + 1}${title ? ': ' + title.textContent.trim() : ''}`);
+      const track = document.createElement('span');
+      track.className = 'deck__track';
+      const fill = document.createElement('span');
+      fill.className = 'deck__fill';
+      track.appendChild(fill);
+      b.appendChild(track);
+      ticks.appendChild(b);
+      buttons.push(b);
+      // Asking for a particular plate is asking to look at it. Turning it
+      // away again a few seconds later would be answering a different
+      // question, so a jump holds the deck where it was sent.
+      b.addEventListener('click', () => { hold(true); show(i); });
+      return fill;
+    });
+
+    const holdBtn = document.createElement('button');
+    holdBtn.type = 'button';
+    holdBtn.className = 'deck__hold';
+    holdBtn.addEventListener('click', () => hold(!held));
+
+    bar.append(count, ticks, holdBtn);
+    deck.appendChild(bar);
+
+    // ── turning ──
+    const run = () => {
+      if (gauge) gauge.play();
+      else {
+        gauge = fills[at].animate(
+          [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+          { duration: TURN, easing: 'linear', fill: 'forwards' }
+        );
+      }
+      since = performance.now();
+      clearTimeout(timer);
+      // What is left of this plate, not another whole turn: coming back
+      // from a hold owes the reader the remainder of what they stopped.
+      timer = setTimeout(() => show(at + 1), Math.max(0, TURN - spent));
+    };
+
+    const freeze = () => {
+      clearTimeout(timer);
+      timer = 0;
+      if (since) { spent += performance.now() - since; since = 0; }
+      if (gauge) gauge.pause();
+    };
+
+    const reset = () => {
+      clearTimeout(timer);
+      timer = 0; since = 0; spent = 0; gauge = null;
+      fills.forEach((f) => f.getAnimations().forEach((a) => a.cancel()));
+    };
+
+    const mark = () => {
+      count.textContent = `${pad(at + 1)} / ${pad(plates.length)}`;
+      buttons.forEach((b, i) => b.toggleAttribute('data-current', i === at));
+    };
+
+    function show(i) {
+      reset();
+      plates[at].removeAttribute('data-current');
+      at = (i + plates.length) % plates.length;
+      plates[at].setAttribute('data-current', '');
+      mark();
+      if (live()) run();
+    }
+
+    function hold(on) {
+      held = on;
+      holdBtn.textContent = on ? 'Play' : 'Hold';
+      holdBtn.toggleAttribute('data-held', on);
+      /* The count is announced to a screen reader only while the deck is
+         standing still. A plate turning itself every seven seconds is not
+         news worth interrupting a reader with; a plate the reader turned
+         is. */
+      count.setAttribute('aria-live', on ? 'polite' : 'off');
+      if (on) { freeze(); return; }
+      /* Pressing Play is an instruction, not a preference. A reader with
+         the cursor on the button, or the keyboard in the bar, is asking
+         for the deck to run even though hovering and focusing are two of
+         the things that stop it — so the holds that the asking itself put
+         on it are lifted along with the one they just released. Without
+         this, Play does nothing until the pointer is moved off the deck,
+         which reads as a dead button. The two suspensions that are not the
+         reader's doing — off screen, background tab — are left alone. */
+      away.delete('pointer');
+      away.delete('focus');
+      if (live()) run();
+    }
+
+    const pause = (why) => { away.add(why); freeze(); };
+    /* Only a suspension that was actually standing is worth lifting.
+       pointerleave fires on a deck that was never paused by a pointer —
+       after the viewer was closed over it, say — and run() on an already
+       running deck would push the turn back by however long the plate had
+       been up, every time. */
+    const resume = (why) => { if (away.delete(why) && live()) run(); };
+
+    deck.addEventListener('pointerenter', () => pause('pointer'));
+    deck.addEventListener('pointerleave', () => resume('pointer'));
+    deck.addEventListener('focusin',  () => pause('focus'));
+    deck.addEventListener('focusout', () => resume('focus'));
+
+    deck.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      hold(true);
+      show(at + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+
+    document.addEventListener('visibilitychange',
+      () => (document.hidden ? pause('tab') : resume('tab')));
+
+    // A plate being read full size in the viewer is a plate that must still
+    // be there when the viewer closes.
+    document.addEventListener('viewer:open',  () => pause('viewer'));
+    document.addEventListener('viewer:close', () => resume('viewer'));
+
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) resume('offscreen'); else pause('offscreen');
+    }, { threshold: 0.25 }).observe(deck);
+
+    // A reader who has asked for less motion gets a still plate and the
+    // means to turn it. If they ask mid-visit the deck stops; if they stop
+    // asking it stays stopped, because by then the Play button is theirs.
+    mark();
+    hold(reduced.matches);
+    reduced.addEventListener('change', (e) => { if (e.matches) hold(true); });
+  });
 })();
