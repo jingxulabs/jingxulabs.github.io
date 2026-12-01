@@ -1663,25 +1663,30 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
 .deck__hold:focus-visible { color: var(--ink); border-bottom-color: var(--ochre); }
 .deck__hold[data-held] { color: var(--ink); border-bottom-color: var(--ochre); }
 
-/* With no script nothing turns the plate and the second painting would never
-   be seen at all, so the two of them cycle in CSS instead. Written out for
-   exactly two plates: the live deck counts them in the DOM, a keyframe
-   cannot, and the percentages below are hold and fade expressed against a
-   cycle of 2 × (hold + fade) = 14.6s. Retuning the two durations above
-   without re-deriving these will put the no-script cycle out of step — it
-   is the fallback, so it is allowed to be the thing that needs saying. */
+/* With no script nothing turns the plate and only the first painting would
+   ever be seen, so they cycle in CSS instead. This has to be written out for
+   the exact number of plates: the live deck counts them in the DOM, a
+   keyframe cannot, and a percentage cannot be held in a custom property.
+   Adding or removing a plate means re-deriving all of it, and so does
+   retuning the two durations above.
+
+     cycle = n × (hold + fade)       3 × 7300ms = 21900ms
+     in    = fade  / cycle           1100 / 21900 =  5.02%
+     up    = (hold + fade) / cycle   7300 / 21900 = 33.33%
+     out   = up + in                               38.36%
+     delay = i × (hold + fade)       0, 7300ms, 14600ms
+
+   It is the fallback, so it is allowed to be the thing that needs saying. */
 @media (scripting: none) and (prefers-reduced-motion: no-preference) {
-  .deck__plate {
-    animation: deck-turn 14600ms linear infinite;
-    animation-delay: 0s;
-  }
-  .deck__plate:nth-child(2) { animation-delay: 7300ms; }
+  .deck__plate { animation: deck-turn 21900ms linear infinite; }
+  .deck__plate:nth-child(2) { animation-delay:  7300ms; }
+  .deck__plate:nth-child(3) { animation-delay: 14600ms; }
 }
 @keyframes deck-turn {
-  0%            { opacity: 0; visibility: visible; }
-  7.5%, 50%     { opacity: 1; visibility: visible; }
-  57.5%         { opacity: 0; visibility: visible; }
-  57.6%, 100%   { opacity: 0; visibility: hidden; }
+  0%             { opacity: 0; visibility: visible; }
+  5.02%, 33.33%  { opacity: 1; visibility: visible; }
+  38.36%         { opacity: 0; visibility: visible; }
+  38.46%, 100%   { opacity: 0; visibility: hidden; }
 }
 
 /* The settle is motion, and under reduced motion the plate simply is where

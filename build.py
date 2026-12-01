@@ -93,8 +93,9 @@ PAGES = [
         id='painting', hero='band',
         title='Painting in AI — Jing Xu',
         description='Music is the poem of sound and painting is the poem of the '
-                    'visual. Two generated plates of one treehouse: the wash that '
-                    'leaves the forest unpainted, and the one that finds every leaf.',
+                    'visual. Three generated plates of one treehouse: the wash '
+                    'that leaves the forest unpainted, the one that finds every '
+                    'leaf, and the one drawn in coloured pencil.',
         subs=[],
     ),
     dict(

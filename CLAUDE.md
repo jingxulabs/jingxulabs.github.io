@@ -56,7 +56,8 @@ hero.
   (`--deck-hold`, `--deck-fade`) and `main.js` reads them off the element —
   **retune the deck there, not in the script.** The bar under it is built by
   the script; with no script the plates cycle under `@media (scripting:
-  none)`, whose keyframes are written out for exactly two plates.
+  none)`, whose keyframes must be re-derived whenever a plate is added or a
+  duration changes — the derivation is written beside them.
 - Output is flat at the repo root and every path is **relative with no leading
   slash**. Pretty URLs (`appdev/index.html`) would break both `media/` hrefs,
   the stylesheet, the script and every nav link.
