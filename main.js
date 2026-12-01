@@ -956,19 +956,19 @@
 
 
 /* ═══════════════════════════════════════════════════════════
-   The deck. Eight paintings in one frame.
+   The deck. Twelve paintings in one frame, one a month.
 
    It plays by itself, and the whole of the work here is making
    that happen without the reader ever waiting on it.
 
    Two kinds of waiting had to go.
 
-   The first is the page. Eight plates are about 2.3MB, and
-   they are stacked in one frame, so all eight are in the
+   The first is the page. Twelve plates are about 3.6MB, and
+   they are stacked in one frame, so all twelve are in the
    viewport and loading="lazy" defers none of them — the page
-   opened on two megabytes before it opened on a painting.
-   Only the first plate carries a src now. The other seven
-   carry data-src and are fetched from here, two ahead of
+   opened on three and a half megabytes before it opened on a
+   painting. Only the first plate carries a src now. The other
+   eleven carry data-src and are fetched from here, two ahead of
    wherever the reader is, which at five seconds a plate is a
    ten-second head start on a file that takes well under one.
 
@@ -994,7 +994,7 @@
 
    It also stands down while off screen or in a background tab,
    neither of which a reader can see, so that a deck nobody is
-   looking at is not quietly running through eight plates.
+   looking at is not quietly running through the whole year.
    ═══════════════════════════════════════════════════════════ */
 
 (() => {
@@ -1067,9 +1067,15 @@
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'deck__tick';
+      /* The graduation is named by whatever the placard calls the plate —
+         a month here — and falls back to its position if a plate has no
+         number on it. */
+      const no    = plate.querySelector('.deck__plateno');
       const title = plate.querySelector('.deck__title');
+      const name  = no && no.textContent.trim() ? no.textContent.trim()
+                                                : `Plate ${i + 1}`;
       b.setAttribute('aria-label',
-        `Plate ${i + 1}${title ? ': ' + title.textContent.trim() : ''}`);
+        `${name}${title ? ': ' + title.textContent.trim() : ''}`);
       const track = document.createElement('span');
       track.className = 'deck__track';
       b.appendChild(track);

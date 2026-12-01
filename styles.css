@@ -1479,7 +1479,8 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
 .poem p:last-child { margin-bottom: 0; }
 
 /* ─── the deck ───
-   Eight paintings in one frame, turning on their own until the reader takes
+   Twelve paintings in one frame, one for each month of the year, turning on
+   their own until the reader takes
    them over. The site spends its motion budget in the sky and keeps the
    sheet still; this is the one exception on it, and it stands down the
    moment anyone presses Previous, Next, a graduation or an arrow key, as
@@ -1523,8 +1524,9 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
   grid-area: 1 / 1;
   margin: 0;
   min-width: 0;
-  /* The plates are not all one shape — the treehouse three are 3:2 and the
-     sea is 2:1 — and the frame is as tall as the tallest of them, so a
+  /* The plates are not all one shape — most are 16:9, three are 3:2, the
+     aurora is 4:3 and the two sea plates are 2:1 — and the frame is as tall
+     as the tallest of them, so a
      shorter plate has slack to put somewhere. It goes above and below the
      painting and not under the placard: the row for the painting takes
      whatever is left and centres it, and the placard stays on the same line
@@ -1562,8 +1564,8 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
   transition-delay: 0s;
 }
 /* A plate leaves the way the reader is going, which is the whole point:
-   three of these are the same composition and four more are two repeated
-   horizons, so a plate that only dissolved into the next read as one
+   most of these are a composition that appears twice — the same window, the
+   same water, the same valley — so a plate that only dissolved into the next read as one
    picture slowly changing its mind rather than as a new picture arriving.
    The direction is what says a turn happened — and pressing Previous has
    to run it backwards, or the control is a lie. main.js puts the heading
@@ -1686,9 +1688,9 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
 .deck__pause[data-on] { color: var(--ink); border-bottom-color: var(--ochre); }
 
 /* With no script there is no bar to turn the plates with, and — since only
-   the first plate carries a src — nothing in the other six to show even if
-   there were. So the deck is its first plate, whole and captioned, and the
-   rest are not rendered as six empty frames stacked behind it.
+   the first plate carries a src — nothing in the other eleven to show even if
+   there were. So the deck is January alone, whole and captioned, and the
+   rest are not rendered as eleven empty frames stacked behind it.
 
    This replaces a CSS cycle that used to turn all of them unaided. It went
    when the deck stopped turning itself: keeping it would have meant a page
@@ -1705,7 +1707,7 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
    the global reduced-motion block below collapses durations and does not
    touch a transform. */
 /* A reader who has asked for less motion still gets the plates — the deck
-   is the page, and stopping it would leave them one painting out of eight
+   is the page, and stopping it would leave them one painting out of twelve
    — but it cuts between them instead of sliding. The global reduced-motion
    block below collapses the durations; this takes away the travel, which
    that block does not touch. */

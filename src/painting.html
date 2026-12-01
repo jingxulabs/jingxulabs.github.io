@@ -3,8 +3,8 @@
     <div class="spread sechead">
       <div class="rail">
         <!-- COPY -->
-        <p class="sechead__count"><span class="num">10</span> plates</p>
-        <p class="sechead__gloss">Four scenes, asked for several ways each. None of them is a photograph of anything.</p>
+        <p class="sechead__count"><span class="num">12</span> plates</p>
+        <p class="sechead__gloss">One plate a month. Six scenes, most of them asked for more than one way, and none of them a photograph of anything.</p>
       </div>
       <div class="col">
         <h2 class="sechead__name">Painting in AI</h2>
@@ -13,8 +13,9 @@
 
     <div class="spread">
       <aside class="rail">
-        <p class="rail__note"><span class="tick"></span>All ten plates generated, nothing retouched. The titles, and one signature, are the ones that came back with them.</p>
+        <p class="rail__note"><span class="tick"></span>All twelve plates generated, nothing retouched. The titles, and one signature, are the ones that came back with them.</p>
         <!-- COPY -->
+        <p class="rail__note"><span class="tick"></span>A calendar, January to December. Nothing was painted to a month: each month was given the plate that already belonged to it, which is why two of the fourteen are not here.</p>
         <p class="rail__note"><span class="tick"></span>The deck plays by itself. Pause stops it, and so does asking for a plate: Previous, Next, a graduation or an arrow key. Pause again to let it run.</p>
         <p class="rail__note"><span class="tick"></span>Click a plate to see it at full size.</p>
       </aside>
@@ -46,23 +47,146 @@
       </div>
     </div>
 
-    <!-- The deck. Ten plates in one frame, playing until the reader takes over.
-         Page-width rather than column-width: these are plates, not figures
-         in an argument, and they are the one thing on this sheet that wants
-         the whole type block.
+    <!-- The deck. Twelve plates in one frame, one for each month, playing
+         until the reader takes over. Page-width rather than column-width:
+         these are plates, not figures in an argument, and they are the one
+         thing on this sheet that wants the whole type block.
 
-         Only the first plate carries a src. The other seven carry data-src
+         Only the first plate carries a src. The other eleven carry data-src
          and are fetched two ahead of wherever the deck is, which is why the
-         page opens on one painting rather than on 3MB of them. The cost
-         is that a reader with no script has no way to fetch the other nine
-         and nothing to ask with, so for them the deck is its first plate;
+         page opens on one painting rather than on 4MB of them. The cost
+         is that a reader with no script has no way to fetch the other eleven
+         and nothing to ask with, so for them the deck is January alone;
          see @media (scripting: none) in styles.css. -->
-    <div class="deck" role="group" aria-roledescription="plate deck" aria-label="Painting in AI: ten plates">
+    <div class="deck" role="group" aria-roledescription="plate deck" aria-label="Painting in AI: twelve plates, one for each month">
       <div class="deck__stage">
         <figure class="deck__plate" data-current>
+          <a class="shot__view" href="media/painting-penguin-ice.webp">
+            <img class="deck__shot" src="media/painting-penguin-ice.webp"
+                 width="1672" height="941" decoding="async" fetchpriority="high"
+                 alt="A watercolour of an Antarctic sunset, seen out from under the arch of an ice cave. Lit
+                      icicles hang across the top of the picture and walls of blue and turquoise ice stand at
+                      the left. One emperor penguin stands on a snow ledge below them, looking out over flat
+                      still water strewn with pale floes. Snow-covered ranges cross the far shore, the sun sits
+                      low between them, and a path of gold runs back across the water from it under a sky of
+                      pink and apricot cloud.">
+          </a>
+          <figcaption>
+            <span class="deck__plateno num">January</span>
+            <span class="deck__title">Emperor Penguin Beneath the Antarctic Sunset</span>
+            <span class="deck__note">The year opens on ice, and on the one warm thing in it. Everything here is either white or lit by that sun.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="deck__plate">
+          <a class="shot__view" href="media/painting-aurora-fjord.webp">
+            <img class="deck__shot" data-src="media/painting-aurora-fjord.webp"
+                 width="1448" height="1086" decoding="async"
+                 alt="An aurora over a fjord, in thick impasto oils and the only upright-ish plate here. Green,
+                      turquoise, violet and magenta light sweeps across the whole sky in broad curved
+                      knife-strokes. Below it stand snow-capped peaks in blue and white, and along the right
+                      shore a row of small red cabins with lit windows. The still water takes the whole of it
+                      back: the aurora in green and violet, the cabin lights in long orange streaks.">
+          </a>
+          <figcaption>
+            <span class="deck__plateno num">February</span>
+            <span class="deck__title">Vibrant Impasto Aurora Over Snowy Peaks</span>
+            <span class="deck__note">The deepest northern winter, and the furthest of these from a wash. There is no paper left anywhere in it.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="deck__plate">
+          <a class="shot__view" href="media/painting-sea-sunset.webp">
+            <img class="deck__shot" data-src="media/painting-sea-sunset.webp"
+                 width="1774" height="887" decoding="async"
+                 alt="A watercolour of open sea at sunset, in a wider format than the other plates. Banded
+                      washes of blue run across the top of the sky and break into apricot and peach cloud
+                      along the horizon, where the sun sits just above the water. A path of pale gold light
+                      runs from it down the middle of the picture, over flat bands of blue and turquoise sea.
+                      There is no land, no figure and no object in it.">
+          </a>
+          <figcaption>
+            <span class="deck__plateno num">March</span>
+            <span class="deck__title">Watercolor Sunset Over Tranquil Seas</span>
+            <span class="deck__note">Flat washes, a horizon, and a path of light. The only plate here with nothing in it to count.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="deck__plate">
+          <a class="shot__view" href="media/painting-rain-window.webp">
+            <img class="deck__shot" data-src="media/painting-rain-window.webp"
+                 width="1672" height="941" decoding="async"
+                 alt="A rainy street seen from a table inside, in watercolour. On the polished sill in the
+                      foreground sit two stacked books, a glass vase of blue and lilac hydrangeas, and a cup
+                      of tea on its saucer. Beyond the rain-streaked panes of a wooden window a wet pavement
+                      runs past a lit lamp post, with figures walking under pink, yellow and blue umbrellas
+                      and lit shopfronts behind them. Wisteria hangs over a pink awning at the right. Every
+                      light in the street is repeated upside down in the wet ground.">
+          </a>
+          <figcaption>
+            <span class="deck__plateno num">April</span>
+            <span class="deck__title">Rainy Window Tea and Umbrellas</span>
+            <span class="deck__note">The rain is the paper, scratched back in vertical streaks. The street is only its own reflection, loosened.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="deck__plate">
+          <a class="shot__view" href="media/painting-rain-whale.webp">
+            <img class="deck__shot" data-src="media/painting-rain-whale.webp"
+                 width="1536" height="1024" decoding="async"
+                 alt="The same window, the same tea and the same hydrangeas, with the street beyond it turned
+                      into a dream. A pale whale swims through the rainy sky above the rooftops. Umbrellas
+                      drift loose in the air with nobody under them, a crescent moon hangs beside a city built
+                      on cloud, and a lit stair winds up through the clouds towards it. Wisteria hangs down
+                      the right of the frame. One woman in a coat stands alone in the middle of the wet street
+                      under a red umbrella, reflected whole in the water at her feet.">
+          </a>
+          <figcaption>
+            <span class="deck__plateno num">May</span>
+            <span class="deck__title">Whale in the Rainy Dreamscape</span>
+            <span class="deck__note">April's window asked for again, a step past the literal. Same sill, same cup, and a whale over the roofs.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="deck__plate">
+          <a class="shot__view" href="media/painting-sea-oils.webp">
+            <img class="deck__shot" data-src="media/painting-sea-oils.webp"
+                 width="1752" height="897" decoding="async"
+                 alt="The same open water as March, painted in opaque impressionist oils rather than
+                      watercolour. Banded blue sky breaks into cream and apricot cloud along the horizon, with
+                      a bank of lit cumulus to the right and the sun low behind it. A broad path of gold runs
+                      down the centre of the water, over bands of deep blue and turquoise laid in short loaded
+                      strokes that sit on top of one another. There is no land, no figure and no object in it.">
+          </a>
+          <figcaption>
+            <span class="deck__plateno num">June</span>
+            <span class="deck__title">Impressionist Sunrise Over a Calm Ocean</span>
+            <span class="deck__note">March's water in oils: opaque, loaded, every stroke sitting on top of the last.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="deck__plate">
+          <a class="shot__view" href="media/painting-lavender-cottage.webp">
+            <img class="deck__shot" data-src="media/painting-lavender-cottage.webp"
+                 width="1671" height="941" decoding="async"
+                 alt="A watercolour of a lavender field in flower at sunset. A tree leans in from the top left,
+                      its branches reaching across the sky. Under it stands a small stone cottage with a tiled
+                      roof, two lit windows and pink roses climbing the wall, with cypresses close behind it. A
+                      pale stone path runs from the door down between rows of purple lavender into the field.
+                      Beyond, ranges of blue hills fade into haze with a hill village on the right, and the sun
+                      sits low in an apricot and violet sky.">
+          </a>
+          <figcaption>
+            <span class="deck__plateno num">July</span>
+            <span class="deck__title">Lavender Sunset Cottage Path</span>
+            <span class="deck__note">The month the lavender is actually out. The field is thousands of flowers and perhaps forty strokes.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="deck__plate">
           <a class="shot__view" href="media/painting-treehouse-wash.webp">
-            <img class="deck__shot" src="media/painting-treehouse-wash.webp"
-                 width="1536" height="1024" decoding="async" fetchpriority="high"
+            <img class="deck__shot" data-src="media/painting-treehouse-wash.webp"
+                 width="1536" height="1024" decoding="async"
                  alt="A loose watercolour. A lantern-lit treehouse stands in a great tree on the left, a ladder
                       against its trunk; a woman in red sits on the deck beside a white rabbit, under a hanging
                       lantern. A shooting star crosses a blue and violet sky. Three deer are suggested in a few
@@ -70,9 +194,9 @@
                       below. Most of the forest is unpainted wash.">
           </a>
           <figcaption>
-            <span class="deck__plateno num">Plate I</span>
+            <span class="deck__plateno num">August</span>
             <span class="deck__title">Dreamy Treehouse Beneath Shooting Stars</span>
-            <span class="deck__note">Water, paper, and about nine decisions. Each deer is three strokes.</span>
+            <span class="deck__note">The month the sky throws stars. Water, paper, and about nine decisions: each deer is three strokes.</span>
           </figcaption>
         </figure>
 
@@ -88,62 +212,9 @@
                       stand over a forest of separately drawn trees.">
           </a>
           <figcaption>
-            <span class="deck__plateno num">Plate II</span>
+            <span class="deck__plateno num">September</span>
             <span class="deck__title">Starlit Treehouse Forest Retreat</span>
-            <span class="deck__note">Every leaf found. The sky has a galaxy in it now, and the grass has fireflies.</span>
-          </figcaption>
-        </figure>
-
-        <figure class="deck__plate">
-          <a class="shot__view" href="media/painting-treehouse-pencil.webp">
-            <img class="deck__shot" data-src="media/painting-treehouse-pencil.webp"
-                 width="1536" height="1024" decoding="async"
-                 alt="The same scene again, drawn in coloured pencil on warm cream paper rather than painted.
-                      Every surface is built from visible hatching, the sky from slanted blue and violet
-                      strokes and the forest from green ones, and the paper shows through all of it. The
-                      treehouse is lit, wisteria hangs at the left, the woman sits on the deck in a cable
-                      sweater and plaid blanket with a white cat asleep beside her and a heart on her mug. A
-                      shooting star crosses the Milky Way; three deer stand by a stream with a small waterfall,
-                      and rabbits, fly-agaric mushrooms and pink flowers fill the foreground.">
-          </a>
-          <figcaption>
-            <span class="deck__plateno num">Plate III</span>
-            <span class="deck__title">Dreamy Treehouse Under a Starry Sky</span>
-            <span class="deck__note">Drawn, not painted. Every surface hatched, and the paper still showing through the hatching.</span>
-          </figcaption>
-        </figure>
-
-        <figure class="deck__plate">
-          <a class="shot__view" href="media/painting-sea-sunset.webp">
-            <img class="deck__shot" data-src="media/painting-sea-sunset.webp"
-                 width="1774" height="887" decoding="async"
-                 alt="A watercolour of open sea at sunset, in a wider format than the other plates. Banded
-                      washes of blue run across the top of the sky and break into apricot and peach cloud
-                      along the horizon, where the sun sits just above the water. A path of pale gold light
-                      runs from it down the middle of the picture, over flat bands of blue and turquoise sea.
-                      There is no land, no figure and no object in it.">
-          </a>
-          <figcaption>
-            <span class="deck__plateno num">Plate IV</span>
-            <span class="deck__title">Watercolor Sunset Over Tranquil Seas</span>
-            <span class="deck__note">Flat washes, a horizon, and a path of light. The only plate here with nothing in it to count.</span>
-          </figcaption>
-        </figure>
-
-        <figure class="deck__plate">
-          <a class="shot__view" href="media/painting-sea-oils.webp">
-            <img class="deck__shot" data-src="media/painting-sea-oils.webp"
-                 width="1752" height="897" decoding="async"
-                 alt="The same open water, painted in opaque impressionist oils rather than watercolour. Banded
-                      blue sky breaks into cream and apricot cloud along the horizon, with a bank of lit cumulus
-                      to the right and the sun low behind it. A broad path of gold runs down the centre of the
-                      water, over bands of deep blue and turquoise laid in short loaded strokes that sit on top
-                      of one another. There is no land, no figure and no object in it.">
-          </a>
-          <figcaption>
-            <span class="deck__plateno num">Plate V</span>
-            <span class="deck__title">Impressionist Sunrise Over a Calm Ocean</span>
-            <span class="deck__note">The same water in oils: opaque, loaded, every stroke sitting on top of the last.</span>
+            <span class="deck__note">August's night found leaf by leaf. The sky has a galaxy in it now, the grass has fireflies, and the blanket has come out.</span>
           </figcaption>
         </figure>
 
@@ -158,7 +229,7 @@
                       The paper's grain shows through the washes, and the far distance is almost bare paper.">
           </a>
           <figcaption>
-            <span class="deck__plateno num">Plate VI</span>
+            <span class="deck__plateno num">October</span>
             <span class="deck__title">Autumn Sunset Over Misty Mountains</span>
             <span class="deck__note">The haze is the paper. Each range back is one more wash and one less decision.</span>
           </figcaption>
@@ -175,27 +246,9 @@
                       is flat; every surface carries the mark of the knife or brush that put it there.">
           </a>
           <figcaption>
-            <span class="deck__plateno num">Plate VII</span>
+            <span class="deck__plateno num">November</span>
             <span class="deck__title">Autumn&rsquo;s Luminous Painted Sunset</span>
-            <span class="deck__note">The same valley with the paper buried. Distance is made of paint here, not of air.</span>
-          </figcaption>
-        </figure>
-
-        <figure class="deck__plate">
-          <a class="shot__view" href="media/painting-autumn-river.webp">
-            <img class="deck__shot" data-src="media/painting-autumn-river.webp"
-                 width="1672" height="941" decoding="async"
-                 alt="The autumn valley again, further into paint than the plate before it. The maple is a
-                      sweep of scarlet, orange and cream knife-strokes across the top left; the sky behind it
-                      swirls in blue, lilac and apricot. Low hills in deep blue cross the middle with the sun
-                      sitting on them, and a river of gold and orange runs out of the light towards the
-                      bottom of the picture. The scene is still legible, but only just: everything in it has
-                      become the mark that made it.">
-          </a>
-          <figcaption>
-            <span class="deck__plateno num">Plate VIII</span>
-            <span class="deck__title">Autumn&rsquo;s Swirling Golden River</span>
-            <span class="deck__note">One step further. The valley is still there, and is now entirely made of the strokes that found it.</span>
+            <span class="deck__note">October's valley with the paper buried. Distance is made of paint here, not of air.</span>
           </figcaption>
         </figure>
 
@@ -211,26 +264,9 @@
                       a small red square stand in the top right corner where a signature and seal would be.">
           </a>
           <figcaption>
-            <span class="deck__plateno num">Plate IX</span>
+            <span class="deck__plateno num">December</span>
             <span class="deck__title">Autumn Ink Wash Mountain Reverie</span>
-            <span class="deck__note">The most withheld of all of them, and it came back signed: a column of brushed marks and a red seal, in the corner where a painter would have put one.</span>
-          </figcaption>
-        </figure>
-
-        <figure class="deck__plate">
-          <a class="shot__view" href="media/painting-aurora-fjord.webp">
-            <img class="deck__shot" data-src="media/painting-aurora-fjord.webp"
-                 width="1448" height="1086" decoding="async"
-                 alt="An aurora over a fjord, in thick impasto oils and the only upright-ish plate here. Green,
-                      turquoise, violet and magenta light sweeps across the whole sky in broad curved
-                      knife-strokes. Below it stand snow-capped peaks in blue and white, and along the right
-                      shore a row of small red cabins with lit windows. The still water takes the whole of it
-                      back: the aurora in green and violet, the cabin lights in long orange streaks.">
-          </a>
-          <figcaption>
-            <span class="deck__plateno num">Plate X</span>
-            <span class="deck__title">Vibrant Impasto Aurora Over Snowy Peaks</span>
-            <span class="deck__note">A fourth place, and the furthest from the wash it started on. There is no paper left anywhere in it.</span>
+            <span class="deck__note">The year closes on the most withheld of all of them, and the one that came back signed: a column of brushed marks and a red seal, in the corner where a painter would have put one.</span>
           </figcaption>
         </figure>
       </div>
