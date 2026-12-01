@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Painting in AI — Jing Xu</title>
-<meta name="description" content="Music is the poem of sound and painting is the poem of the visual. Five generated plates: one treehouse painted as a wash, found in full detail and drawn in coloured pencil, and open water laid twice, in washes and in oils, with nothing in it to count.">
+<meta name="description" content="Music is the poem of sound and painting is the poem of the visual. Nine generated plates in three scenes: a treehouse as a wash, in full detail and in coloured pencil; open water in washes and in oils; and an autumn valley going further into paint with each plate.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2321376F'/%3E%3Cpath d='M3 8 C12 22, 18 25, 29 25' stroke='%23E0A644' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://jingxulabs.github.io/painting.html">
-<link rel="stylesheet" href="styles.css?v=658647a2">
+<link rel="stylesheet" href="styles.css?v=6ff99c66">
 </head>
 <body class="page--band">
 
@@ -55,7 +55,7 @@
     <div class="spread sechead">
       <div class="rail">
         <!-- COPY -->
-        <p class="sechead__count"><span class="num">7</span> plates</p>
+        <p class="sechead__count"><span class="num">9</span> plates</p>
         <p class="sechead__gloss">Three scenes, asked for several ways each. None of them is a photograph of anything.</p>
       </div>
       <div class="col">
@@ -65,9 +65,9 @@
 
     <div class="spread">
       <aside class="rail">
-        <p class="rail__note"><span class="tick"></span>All seven plates generated, nothing retouched. The titles are the ones that came back with them.</p>
+        <p class="rail__note"><span class="tick"></span>All nine plates generated, nothing retouched. The titles, and one signature, are the ones that came back with them.</p>
         <!-- COPY -->
-        <p class="rail__note"><span class="tick"></span>The deck turns itself, every six seconds. Press Hold to stay on a plate; the arrow keys step through it.</p>
+        <p class="rail__note"><span class="tick"></span>The deck plays by itself. Press Previous, Next, a graduation or an arrow key and it stops, and the plates are yours.</p>
         <p class="rail__note"><span class="tick"></span>Click a plate to see it at full size.</p>
       </aside>
 
@@ -98,18 +98,23 @@
       </div>
     </div>
 
-    <!-- The deck. Seven plates in one frame, turning on their own.
+    <!-- The deck. Nine plates in one frame, playing until the reader takes over.
          Page-width rather than column-width: these are plates, not figures
          in an argument, and they are the one thing on this sheet that wants
-         the whole type block. The bar under them is built by main.js — with
-         no script there is nothing for it to control, and the plates turn
-         themselves on a CSS cycle instead. -->
-    <div class="deck" role="group" aria-roledescription="plate deck" aria-label="Painting in AI: seven plates">
+         the whole type block.
+
+         Only the first plate carries a src. The other seven carry data-src
+         and are fetched two ahead of wherever the deck is, which is why the
+         page opens on one painting rather than on 2.6MB of them. The cost
+         is that a reader with no script has no way to fetch the other eight
+         and nothing to ask with, so for them the deck is its first plate —
+         see @media (scripting: none) in styles.css. -->
+    <div class="deck" role="group" aria-roledescription="plate deck" aria-label="Painting in AI: nine plates">
       <div class="deck__stage">
         <figure class="deck__plate" data-current>
           <a class="shot__view" href="media/painting-treehouse-wash.webp">
             <img class="deck__shot" src="media/painting-treehouse-wash.webp"
-                 width="1536" height="1024" decoding="async"
+                 width="1536" height="1024" decoding="async" fetchpriority="high"
                  alt="A loose watercolour. A lantern-lit treehouse stands in a great tree on the left, a ladder
                       against its trunk; a woman in red sits on the deck beside a white rabbit, under a hanging
                       lantern. A shooting star crosses a blue and violet sky. Three deer are suggested in a few
@@ -125,8 +130,8 @@
 
         <figure class="deck__plate">
           <a class="shot__view" href="media/painting-treehouse-detail.webp">
-            <img class="deck__shot" src="media/painting-treehouse-detail.webp"
-                 width="1536" height="1024" loading="lazy" decoding="async"
+            <img class="deck__shot" data-src="media/painting-treehouse-detail.webp"
+                 width="1536" height="1024" decoding="async"
                  alt="The same scene painted in full detail. Wisteria hangs over the treehouse; through its
                       windows are books, a lamp and a drawn curtain. The woman, in a cable sweater under a plaid
                       blanket, looks up with a cat asleep beside her and a mug at her feet. Fireflies hang in the
@@ -143,8 +148,8 @@
 
         <figure class="deck__plate">
           <a class="shot__view" href="media/painting-treehouse-pencil.webp">
-            <img class="deck__shot" src="media/painting-treehouse-pencil.webp"
-                 width="1536" height="1024" loading="lazy" decoding="async"
+            <img class="deck__shot" data-src="media/painting-treehouse-pencil.webp"
+                 width="1536" height="1024" decoding="async"
                  alt="The same scene again, drawn in coloured pencil on warm cream paper rather than painted.
                       Every surface is built from visible hatching — the sky from slanted blue and violet
                       strokes, the forest from green ones — and the paper shows through all of it. The
@@ -162,8 +167,8 @@
 
         <figure class="deck__plate">
           <a class="shot__view" href="media/painting-sea-sunset.webp">
-            <img class="deck__shot" src="media/painting-sea-sunset.webp"
-                 width="1774" height="887" loading="lazy" decoding="async"
+            <img class="deck__shot" data-src="media/painting-sea-sunset.webp"
+                 width="1774" height="887" decoding="async"
                  alt="A watercolour of open sea at sunset, in a wider format than the other plates. Banded
                       washes of blue run across the top of the sky and break into apricot and peach cloud
                       along the horizon, where the sun sits just above the water. A path of pale gold light
@@ -179,8 +184,8 @@
 
         <figure class="deck__plate">
           <a class="shot__view" href="media/painting-sea-oils.webp">
-            <img class="deck__shot" src="media/painting-sea-oils.webp"
-                 width="1752" height="897" loading="lazy" decoding="async"
+            <img class="deck__shot" data-src="media/painting-sea-oils.webp"
+                 width="1752" height="897" decoding="async"
                  alt="The same open water, painted in opaque impressionist oils rather than watercolour. Banded
                       blue sky breaks into cream and apricot cloud along the horizon, with a bank of lit cumulus
                       to the right and the sun low behind it. A broad path of gold runs down the centre of the
@@ -196,8 +201,8 @@
 
         <figure class="deck__plate">
           <a class="shot__view" href="media/painting-autumn-wash.webp">
-            <img class="deck__shot" src="media/painting-autumn-wash.webp"
-                 width="1672" height="940" loading="lazy" decoding="async"
+            <img class="deck__shot" data-src="media/painting-autumn-wash.webp"
+                 width="1672" height="940" decoding="async"
                  alt="A watercolour of an autumn valley at sunset. A maple in red and orange leans in from the
                       left edge, its branches reaching across the top of the picture. Beyond it, ranges of blue
                       and violet hills fade back into haze, with the sun low between them and a lake catching
@@ -213,8 +218,8 @@
 
         <figure class="deck__plate">
           <a class="shot__view" href="media/painting-autumn-oils.webp">
-            <img class="deck__shot" src="media/painting-autumn-oils.webp"
-                 width="1672" height="941" loading="lazy" decoding="async"
+            <img class="deck__shot" data-src="media/painting-autumn-oils.webp"
+                 width="1672" height="941" decoding="async"
                  alt="The same autumn valley in thick impasto oils. The maple at the left is built from ridges
                       of scarlet, orange and yellow paint with leaves flung out across a sky of blue, lilac and
                       apricot strokes. The hills behind are laid in bands of deep blue and violet, lit along
@@ -225,6 +230,42 @@
             <span class="deck__plateno num">Plate VII</span>
             <span class="deck__title">Autumn&rsquo;s Luminous Painted Sunset</span>
             <span class="deck__note">The same valley with the paper buried. Distance is made of paint here, not of air.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="deck__plate">
+          <a class="shot__view" href="media/painting-autumn-river.webp">
+            <img class="deck__shot" data-src="media/painting-autumn-river.webp"
+                 width="1672" height="941" decoding="async"
+                 alt="The autumn valley again, further into paint than the plate before it. The maple is a
+                      sweep of scarlet, orange and cream knife-strokes across the top left; the sky behind it
+                      swirls in blue, lilac and apricot. Low hills in deep blue cross the middle with the sun
+                      sitting on them, and a river of gold and orange runs out of the light towards the
+                      bottom of the picture. The scene is still legible, but only just: everything in it has
+                      become the mark that made it.">
+          </a>
+          <figcaption>
+            <span class="deck__plateno num">Plate VIII</span>
+            <span class="deck__title">Autumn&rsquo;s Swirling Golden River</span>
+            <span class="deck__note">One step further. The valley is still there, and is now entirely made of the strokes that found it.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="deck__plate">
+          <a class="shot__view" href="media/painting-autumn-ink.webp">
+            <img class="deck__shot" data-src="media/painting-autumn-ink.webp"
+                 width="1672" height="941" decoding="async"
+                 alt="The autumn scene again, this time as an ink-and-wash landscape on near-white paper. A
+                      maple in scarlet and orange leans in from the top left on black brushed branches. Ranges
+                      of indigo mountains recede into bare paper, their lower slopes dissolving into mist, with
+                      threads of gold along a few ridges. Below, a pale lake holds one small boat with a single
+                      figure in a conical hat. Most of the picture is unpainted. A column of brushed marks and
+                      a small red square stand in the top right corner where a signature and seal would be.">
+          </a>
+          <figcaption>
+            <span class="deck__plateno num">Plate IX</span>
+            <span class="deck__title">Autumn Ink Wash Mountain Reverie</span>
+            <span class="deck__note">The most withheld of all of them, and it came back signed &mdash; a column of brushed marks and a red seal, in the corner where a painter would have put one.</span>
           </figcaption>
         </figure>
       </div>
@@ -271,6 +312,6 @@
   </div>
 </footer>
 
-<script src="main.js?v=71f888b3"></script>
+<script src="main.js?v=948cf690"></script>
 </body>
 </html>

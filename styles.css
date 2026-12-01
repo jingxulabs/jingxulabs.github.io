@@ -1479,25 +1479,24 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
 .poem p:last-child { margin-bottom: 0; }
 
 /* ─── the deck ───
-   Two paintings of one scene, in one frame, turning on their own. The site
-   spends its motion budget in the sky and keeps the sheet still; this is the
-   one exception on it, so the exception is fenced: the deck holds while a
-   cursor is on it, while it is off screen, while the tab is in the
-   background, and entirely under prefers-reduced-motion, where it becomes a
-   plate the reader turns by hand.
+   Eight paintings in one frame, turning on their own until the reader takes
+   them over. The site spends its motion budget in the sky and keeps the
+   sheet still; this is the one exception on it, and it stands down the
+   moment anyone presses Previous, Next, a graduation or an arrow key, as
+   well as while it is off screen or in a background tab.
 
-   Two durations, named here and read back by main.js with
-   getComputedStyle — the same arrangement the starfield has with the four
-   night stops, and for the same reason: retune the deck here, in one place,
-   and the script follows. The progress tick IS the clock. main.js animates
-   it over --deck-hold + --deck-fade and turns the plate when that animation
-   finishes, so the bar cannot drift out of step with the thing it reports. */
+   Two durations, named here and read back by main.js with getComputedStyle
+   — the same arrangement the starfield has with the four night stops, and
+   for the same reason: retune the deck here, in one place, and the script
+   follows. --deck-hold is only how long a plate is up once it has arrived;
+   what actually turns the plate is the next file being ready, which is the
+   script's business and not expressible here. */
 .deck {
-  --deck-hold: 5000ms;   /* a plate is up and still for this long   */
-  --deck-fade: 1100ms;   /* and this is the turn itself             */
+  --deck-hold: 5000ms;   /* a plate is up and still for this long */
+  --deck-fade: 900ms;    /* and this is the turn itself           */
   max-width: var(--page-max);
-  /* The jokes section under it opens on zero padding, so the air between
-     the plate and the dialogue below is all held here. */
+  /* The deck is the last thing in the section, so the air between it and
+     the night that closes the page is held here. */
   margin: 2.6rem auto 3.4rem;
   padding-inline: 2rem;
 }
@@ -1541,8 +1540,17 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
      switched with a delay rather than a duration, so it waits out the fade
      on the way down and arrives at once on the way up. */
   visibility: hidden;
-  /* Waiting off to the right, a little small. */
+  /* Waiting off to one side, a little small. Deliberately with no
+     transition on the transform: a waiting plate has to be able to change
+     which side it waits on the instant the reader presses Previous, and
+     it must not animate across to get there. Only the two plates actually
+     in the turn — the current one and the leaving one — move visibly. */
   transform: translateX(7%) scale(0.985);
+  transition: opacity var(--deck-fade) ease,
+              visibility 0s linear var(--deck-fade);
+}
+.deck__plate[data-current],
+.deck__plate[data-leaving] {
   transition: opacity var(--deck-fade) ease,
               transform var(--deck-fade) cubic-bezier(0.22, 0.68, 0.3, 1),
               visibility 0s linear var(--deck-fade);
@@ -1551,17 +1559,20 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
   opacity: 1;
   visibility: visible;
   transform: none;
-  transition: opacity var(--deck-fade) ease,
-              transform var(--deck-fade) cubic-bezier(0.22, 0.68, 0.3, 1),
-              visibility 0s;
+  transition-delay: 0s;
 }
-/* And leaving to the left, which is the whole point: three of these plates
-   are the same composition and two more are the same horizon, so a plate
-   that only dissolved into the next read as one picture slowly changing its
-   mind rather than as a new picture arriving. The eye needs the direction
-   to know a turn happened. main.js marks the outgoing plate for the length
-   of the fade and then lets go of it. */
+/* A plate leaves the way the reader is going, which is the whole point:
+   three of these are the same composition and four more are two repeated
+   horizons, so a plate that only dissolved into the next read as one
+   picture slowly changing its mind rather than as a new picture arriving.
+   The direction is what says a turn happened — and pressing Previous has
+   to run it backwards, or the control is a lie. main.js puts the heading
+   on the stage before it swaps the plates, and marks the outgoing one for
+   the length of the fade. */
 .deck__plate[data-leaving] { transform: translateX(-7%) scale(0.985); }
+.deck__stage[data-dir="back"] .deck__plate { transform: translateX(-7%) scale(0.985); }
+.deck__stage[data-dir="back"] .deck__plate[data-current] { transform: none; }
+.deck__stage[data-dir="back"] .deck__plate[data-leaving] { transform: translateX(7%) scale(0.985); }
 
 /* A painting is at rest, uncropped, for the whole of its hold: the motion is
    all spent on the arrival. Ken Burns was the first draft and the wrong one
@@ -1609,8 +1620,9 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
 
 /* ── the bar ──
    Built by main.js on first run, so there is no inert control in the
-   document for a deck that may never turn. A graduation per plate, filling
-   as its plate is held; the count on the left, the hold on the right. */
+   document for a deck that cannot be turned. A graduation per plate, the
+   one you are on inked in; the count on the left, the way through on the
+   right. */
 .deck__bar {
   display: flex;
   align-items: center;
@@ -1646,27 +1658,16 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
   display: block;
   height: 2px;
   background: color-mix(in srgb, var(--ochre) 22%, transparent);
-  overflow: hidden;
-}
-.deck__fill {
-  display: block;
-  height: 100%;
-  background: var(--ochre);
-  transform: scaleX(0);
-  transform-origin: left center;
+  transition: background-color 160ms ease;
 }
 .deck__tick:hover .deck__track,
 .deck__tick:focus-visible .deck__track {
-  background: color-mix(in srgb, var(--ochre) 45%, transparent);
+  background: color-mix(in srgb, var(--ochre) 50%, transparent);
 }
-/* Which plate is up has to be legible at the moment its gauge reads zero,
-   so the track behind the live one is lifted rather than left to the fill
-   alone — otherwise a deck held at the start of a turn shows no mark at
-   all against any of its plates. */
-.deck__tick[data-current] .deck__track {
-  background: color-mix(in srgb, var(--ochre) 40%, transparent);
-}
-.deck__hold {
+/* The plate you are on, inked in. It used to fill as a gauge, against a
+   clock that no longer exists. */
+.deck__tick[data-current] .deck__track { background: var(--ochre); }
+.deck__step {
   font-family: "Archivo Narrow", "Arial Narrow", sans-serif;
   font-size: var(--t-xs);
   letter-spacing: 0.04em;
@@ -1678,47 +1679,39 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
   cursor: pointer;
   transition: color 160ms ease, border-color 160ms ease;
 }
-.deck__hold:hover,
-.deck__hold:focus-visible { color: var(--ink); border-bottom-color: var(--ochre); }
-.deck__hold[data-held] { color: var(--ink); border-bottom-color: var(--ochre); }
+.deck__step + .deck__step { margin-left: 1.3rem; }
+.deck__step:hover,
+.deck__step:focus-visible { color: var(--ink); border-bottom-color: var(--ochre); }
 
-/* With no script nothing turns the plate and only the first painting would
-   ever be seen, so they cycle in CSS instead. This has to be written out for
-   the exact number of plates: the live deck counts them in the DOM, a
-   keyframe cannot, and a percentage cannot be held in a custom property.
-   Adding or removing a plate means re-deriving all of it, and so does
-   retuning the two durations above.
+/* With no script there is no bar to turn the plates with, and — since only
+   the first plate carries a src — nothing in the other six to show even if
+   there were. So the deck is its first plate, whole and captioned, and the
+   rest are not rendered as six empty frames stacked behind it.
 
-     cycle = n × (hold + fade)       7 × 6100ms = 42700ms
-     in    = fade  / cycle           1100 / 42700 =  2.58%
-     up    = (hold + fade) / cycle   6100 / 42700 = 14.29%
-     out   = up + in                               16.87%
-     delay = i × (hold + fade)       0 … 36600ms in steps of 6100
-
-   It is the fallback, so it is allowed to be the thing that needs saying. */
-@media (scripting: none) and (prefers-reduced-motion: no-preference) {
-  .deck__plate { animation: deck-turn 42700ms linear infinite; }
-  .deck__plate:nth-child(2) { animation-delay:  6100ms; }
-  .deck__plate:nth-child(3) { animation-delay: 12200ms; }
-  .deck__plate:nth-child(4) { animation-delay: 18300ms; }
-  .deck__plate:nth-child(5) { animation-delay: 24400ms; }
-  .deck__plate:nth-child(6) { animation-delay: 30500ms; }
-  .deck__plate:nth-child(7) { animation-delay: 36600ms; }
-}
-@keyframes deck-turn {
-  0%             { opacity: 0; visibility: visible; }
-  2.58%, 14.29%  { opacity: 1; visibility: visible; }
-  16.87%         { opacity: 0; visibility: visible; }
-  16.97%, 100%   { opacity: 0; visibility: hidden; }
+   This replaces a CSS cycle that used to turn all of them unaided. It went
+   when the deck stopped turning itself: keeping it would have meant a page
+   that plays a slideshow only for readers who have switched JavaScript off,
+   which is a strange promise to keep. Its keyframes had to be re-derived
+   every time a plate was added, too, and that is three re-derivations this
+   file will not need again. */
+@media (scripting: none) {
+  .deck__plate:not([data-current]) { display: none; }
 }
 
 /* The settle is motion, and under reduced motion the plate simply is where
    it is. Stated with the same specificity as the rule it answers, because
    the global reduced-motion block below collapses durations and does not
    touch a transform. */
+/* A reader who has asked for less motion still gets the plates — the deck
+   is the page, and stopping it would leave them one painting out of eight
+   — but it cuts between them instead of sliding. The global reduced-motion
+   block below collapses the durations; this takes away the travel, which
+   that block does not touch. */
 @media (prefers-reduced-motion: reduce) {
   .deck__plate,
-  .deck__plate[data-leaving] { transform: none; }
+  .deck__plate[data-leaving],
+  .deck__stage[data-dir] .deck__plate,
+  .deck__stage[data-dir] .deck__plate[data-leaving] { transform: none; }
 }
 
 /* ═══════════════ THE CLOSE ═══════════════
