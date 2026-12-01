@@ -984,13 +984,13 @@
    Stopping it is Pause, and also every other control: asking
    for a particular plate is asking to look at it, so Previous,
    Next, a graduation and the arrow keys all pause the deck on
-   their way. The button then reads Play, which is the point of
-   doing it that way — the reader can see that the deck has
-   stopped, and can see how to start it again. Nothing stops it
-   invisibly. A cursor resting on it does not: that is the
-   usual carousel manners and it was wrong here, because the
-   deck fills most of a desktop window and a hold the reader
-   cannot see is a hold the reader reads as a bug.
+   their way. Pause keeps its name in both states and shows
+   which one it is in, inked and aria-pressed, rather than
+   relabelling itself Play. Nothing stops the deck invisibly. A
+   cursor resting on it does not: that is the usual carousel
+   manners and it was wrong here, because the deck fills most
+   of a desktop window, and a hold the reader cannot see is a
+   hold the reader reads as a bug.
 
    It also stands down while off screen or in a background tab,
    neither of which a reader can see, so that a deck nobody is
@@ -1092,6 +1092,7 @@
     pauseBtn.type = 'button';
     pauseBtn.className = 'deck__step deck__pause';
     pauseBtn.textContent = 'Pause';
+    pauseBtn.setAttribute('aria-pressed', 'false');
     pauseBtn.addEventListener('click', () => setPaused(!paused));
 
     bar.append(count, ticks, pauseBtn, arrow('Previous', -1), arrow('Next', 1));
@@ -1157,7 +1158,11 @@
 
     function setPaused(on) {
       paused = on;
-      pauseBtn.textContent = on ? 'Play' : 'Pause';
+      /* The name does not change. A toggle that renames itself has to be
+         read twice to work out whether it is saying what it will do or
+         what it has done; this one says what it governs, and whether it is
+         on is carried by the ink and by aria-pressed. */
+      pauseBtn.setAttribute('aria-pressed', String(on));
       pauseBtn.toggleAttribute('data-on', on);
       /* Announced to a screen reader only while the deck is standing still.
          A plate turning itself every five seconds is not news worth
