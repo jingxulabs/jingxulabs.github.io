@@ -1493,7 +1493,7 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
    it over --deck-hold + --deck-fade and turns the plate when that animation
    finishes, so the bar cannot drift out of step with the thing it reports. */
 .deck {
-  --deck-hold: 6200ms;   /* a plate is up and still for this long   */
+  --deck-hold: 5000ms;   /* a plate is up and still for this long   */
   --deck-fade: 1100ms;   /* and this is the turn itself             */
   max-width: var(--page-max);
   /* The jokes section under it opens on zero padding, so the air between
@@ -1508,6 +1508,9 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
    plate, captions included, and nothing has to be measured in script. */
 .deck__stage {
   display: grid;
+  /* The plates slide, so the frame has to be a frame: a plate on its way in
+     or out is clipped at the mount rather than let loose across the sheet. */
+  overflow: hidden;
   padding: clamp(0.65rem, 1.5vw, 1.15rem);
   background:
     linear-gradient(to bottom,
@@ -1538,28 +1541,33 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
      switched with a delay rather than a duration, so it waits out the fade
      on the way down and arrives at once on the way up. */
   visibility: hidden;
+  /* Waiting off to the right, a little small. */
+  transform: translateX(7%) scale(0.985);
   transition: opacity var(--deck-fade) ease,
+              transform var(--deck-fade) cubic-bezier(0.22, 0.68, 0.3, 1),
               visibility 0s linear var(--deck-fade);
 }
 .deck__plate[data-current] {
   opacity: 1;
   visibility: visible;
-  transition: opacity var(--deck-fade) ease, visibility 0s;
+  transform: none;
+  transition: opacity var(--deck-fade) ease,
+              transform var(--deck-fade) cubic-bezier(0.22, 0.68, 0.3, 1),
+              visibility 0s;
 }
+/* And leaving to the left, which is the whole point: three of these plates
+   are the same composition and two more are the same horizon, so a plate
+   that only dissolved into the next read as one picture slowly changing its
+   mind rather than as a new picture arriving. The eye needs the direction
+   to know a turn happened. main.js marks the outgoing plate for the length
+   of the fade and then lets go of it. */
+.deck__plate[data-leaving] { transform: translateX(-7%) scale(0.985); }
 
-/* The turn. The plate settles into the frame instead of drifting across it:
-   a painting is at rest for the whole of its hold, uncropped, with the
-   motion spent only on the arrival. Ken Burns was the first draft and the
-   wrong one here — the loose plate is painted with a deckled edge, and a
-   drift wide enough to read would have cropped the edge off the artwork. */
-.deck__plate .shot__view { overflow: hidden; align-self: center; }
-.deck__shot {
-  transform: scale(1.018) translateY(0.55%);
-  transition: transform calc(var(--deck-fade) * 1.7) cubic-bezier(0.2, 0.7, 0.25, 1);
-}
-.deck__plate:nth-child(even) .deck__shot { transform: scale(1.018) translateY(-0.55%); }
-.deck__plate[data-current] .deck__shot,
-.deck__plate:nth-child(even)[data-current] .deck__shot { transform: none; }
+/* A painting is at rest, uncropped, for the whole of its hold: the motion is
+   all spent on the arrival. Ken Burns was the first draft and the wrong one
+   here — the loose plate is painted with a deckled edge, and a drift wide
+   enough to read would have cropped the edge off the artwork. */
+.deck__plate .shot__view { align-self: center; }
 
 .deck__plate img {
   display: block;
@@ -1681,25 +1689,27 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
    Adding or removing a plate means re-deriving all of it, and so does
    retuning the two durations above.
 
-     cycle = n × (hold + fade)       5 × 7300ms = 36500ms
-     in    = fade  / cycle           1100 / 36500 =  3.01%
-     up    = (hold + fade) / cycle   7300 / 36500 = 20.00%
-     out   = up + in                               23.01%
-     delay = i × (hold + fade)       0, 7300, 14600, 21900, 29200ms
+     cycle = n × (hold + fade)       7 × 6100ms = 42700ms
+     in    = fade  / cycle           1100 / 42700 =  2.58%
+     up    = (hold + fade) / cycle   6100 / 42700 = 14.29%
+     out   = up + in                               16.87%
+     delay = i × (hold + fade)       0 … 36600ms in steps of 6100
 
    It is the fallback, so it is allowed to be the thing that needs saying. */
 @media (scripting: none) and (prefers-reduced-motion: no-preference) {
-  .deck__plate { animation: deck-turn 36500ms linear infinite; }
-  .deck__plate:nth-child(2) { animation-delay:  7300ms; }
-  .deck__plate:nth-child(3) { animation-delay: 14600ms; }
-  .deck__plate:nth-child(4) { animation-delay: 21900ms; }
-  .deck__plate:nth-child(5) { animation-delay: 29200ms; }
+  .deck__plate { animation: deck-turn 42700ms linear infinite; }
+  .deck__plate:nth-child(2) { animation-delay:  6100ms; }
+  .deck__plate:nth-child(3) { animation-delay: 12200ms; }
+  .deck__plate:nth-child(4) { animation-delay: 18300ms; }
+  .deck__plate:nth-child(5) { animation-delay: 24400ms; }
+  .deck__plate:nth-child(6) { animation-delay: 30500ms; }
+  .deck__plate:nth-child(7) { animation-delay: 36600ms; }
 }
 @keyframes deck-turn {
   0%             { opacity: 0; visibility: visible; }
-  3.01%, 20%     { opacity: 1; visibility: visible; }
-  23.01%         { opacity: 0; visibility: visible; }
-  23.11%, 100%   { opacity: 0; visibility: hidden; }
+  2.58%, 14.29%  { opacity: 1; visibility: visible; }
+  16.87%         { opacity: 0; visibility: visible; }
+  16.97%, 100%   { opacity: 0; visibility: hidden; }
 }
 
 /* The settle is motion, and under reduced motion the plate simply is where
@@ -1707,8 +1717,8 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
    the global reduced-motion block below collapses durations and does not
    touch a transform. */
 @media (prefers-reduced-motion: reduce) {
-  .deck__shot,
-  .deck__plate:nth-child(even) .deck__shot { transform: none; }
+  .deck__plate,
+  .deck__plate[data-leaving] { transform: none; }
 }
 
 /* ═══════════════ THE CLOSE ═══════════════

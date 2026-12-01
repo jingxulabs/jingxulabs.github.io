@@ -50,9 +50,11 @@ hero.
   on the attribute's presence, so neither needs to know about the other.
 - The sheet is still: the motion budget is spent in the sky. The one
   exception is the **deck** on the Painting in AI page (`.deck`), which
-  turns its plates on its own and holds on hover, on focus, off
-  screen, in a background tab, behind the open image viewer and under
-  `prefers-reduced-motion`. Its two durations live in `styles.css`
+  turns its plates on its own and holds on focus, off screen, in a
+  background tab, behind the open image viewer and under
+  `prefers-reduced-motion`. It deliberately does **not** hold on hover:
+  the deck fills most of a desktop window, so that read as a slideshow
+  that never turned. Its two durations live in `styles.css`
   (`--deck-hold`, `--deck-fade`) and `main.js` reads them off the element —
   **retune the deck there, not in the script.** The bar under it is built by
   the script; with no script the plates cycle under `@media (scripting:

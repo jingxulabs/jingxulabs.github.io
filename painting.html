@@ -12,7 +12,7 @@
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2321376F'/%3E%3Cpath d='M3 8 C12 22, 18 25, 29 25' stroke='%23E0A644' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://jingxulabs.github.io/painting.html">
-<link rel="stylesheet" href="styles.css?v=912a7283">
+<link rel="stylesheet" href="styles.css?v=658647a2">
 </head>
 <body class="page--band">
 
@@ -55,8 +55,8 @@
     <div class="spread sechead">
       <div class="rail">
         <!-- COPY -->
-        <p class="sechead__count"><span class="num">5</span> plates</p>
-        <p class="sechead__gloss">Two scenes, asked for several ways each. None of them is a photograph of anything.</p>
+        <p class="sechead__count"><span class="num">7</span> plates</p>
+        <p class="sechead__gloss">Three scenes, asked for several ways each. None of them is a photograph of anything.</p>
       </div>
       <div class="col">
         <h1 class="sechead__name">Painting in AI</h1>
@@ -65,9 +65,9 @@
 
     <div class="spread">
       <aside class="rail">
-        <p class="rail__note"><span class="tick"></span>All five plates generated, nothing retouched. The titles are the ones that came back with them.</p>
+        <p class="rail__note"><span class="tick"></span>All seven plates generated, nothing retouched. The titles are the ones that came back with them.</p>
         <!-- COPY -->
-        <p class="rail__note"><span class="tick"></span>The deck turns itself. Rest a cursor on it, or press Hold, to stay on a plate.</p>
+        <p class="rail__note"><span class="tick"></span>The deck turns itself, every six seconds. Press Hold to stay on a plate; the arrow keys step through it.</p>
         <p class="rail__note"><span class="tick"></span>Click a plate to see it at full size.</p>
       </aside>
 
@@ -98,13 +98,13 @@
       </div>
     </div>
 
-    <!-- The deck. Five plates in one frame, turning on their own.
+    <!-- The deck. Seven plates in one frame, turning on their own.
          Page-width rather than column-width: these are plates, not figures
          in an argument, and they are the one thing on this sheet that wants
          the whole type block. The bar under them is built by main.js — with
          no script there is nothing for it to control, and the plates turn
          themselves on a CSS cycle instead. -->
-    <div class="deck" role="group" aria-roledescription="plate deck" aria-label="Painting in AI: five plates">
+    <div class="deck" role="group" aria-roledescription="plate deck" aria-label="Painting in AI: seven plates">
       <div class="deck__stage">
         <figure class="deck__plate" data-current>
           <a class="shot__view" href="media/painting-treehouse-wash.webp">
@@ -193,23 +193,40 @@
             <span class="deck__note">The same water in oils — opaque, loaded, every stroke sitting on top of the last.</span>
           </figcaption>
         </figure>
-      </div>
-    </div>
 
-    <div class="spread">
-      <div class="col">
-        <!-- COPY -->
-        <p>The first three plates are one scene, in the order they came back. The first is a wash — the
-          house is lit, the deer are three strokes each, and most of the forest is water doing what water
-          does on paper. The second is the same evening with everything found. The third stops painting and
-          starts drawing: the same scene built out of coloured pencil, every surface hatched, the paper
-          showing through all of it. Nothing in between was asked for; the word was <em>painting</em> each
-          time.</p>
-        <p>The last two are somewhere else, and are the ones with the least in them. Open water has
-          nothing to find — no leaves to count, no mushrooms to place, no window to light — so there was
-          nothing for the asking to add. They are near enough the same horizon and the same path of light,
-          laid once in washes and once in loaded strokes; their titles disagree about which end of the day
-          it is. Both are almost entirely what was left out.</p>
+        <figure class="deck__plate">
+          <a class="shot__view" href="media/painting-autumn-wash.webp">
+            <img class="deck__shot" src="media/painting-autumn-wash.webp"
+                 width="1672" height="940" loading="lazy" decoding="async"
+                 alt="A watercolour of an autumn valley at sunset. A maple in red and orange leans in from the
+                      left edge, its branches reaching across the top of the picture. Beyond it, ranges of blue
+                      and violet hills fade back into haze, with the sun low between them and a lake catching
+                      the light below. The near slopes are stands of orange and red woodland against dark firs.
+                      The paper's grain shows through the washes, and the far distance is almost bare paper.">
+          </a>
+          <figcaption>
+            <span class="deck__plateno num">Plate VI</span>
+            <span class="deck__title">Autumn Sunset Over Misty Mountains</span>
+            <span class="deck__note">The haze is the paper. Each range back is one more wash and one less decision.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="deck__plate">
+          <a class="shot__view" href="media/painting-autumn-oils.webp">
+            <img class="deck__shot" src="media/painting-autumn-oils.webp"
+                 width="1672" height="941" loading="lazy" decoding="async"
+                 alt="The same autumn valley in thick impasto oils. The maple at the left is built from ridges
+                      of scarlet, orange and yellow paint with leaves flung out across a sky of blue, lilac and
+                      apricot strokes. The hills behind are laid in bands of deep blue and violet, lit along
+                      their tops, with a river of orange light running through the valley floor. Nothing in it
+                      is flat; every surface carries the mark of the knife or brush that put it there.">
+          </a>
+          <figcaption>
+            <span class="deck__plateno num">Plate VII</span>
+            <span class="deck__title">Autumn&rsquo;s Luminous Painted Sunset</span>
+            <span class="deck__note">The same valley with the paper buried. Distance is made of paint here, not of air.</span>
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -254,6 +271,6 @@
   </div>
 </footer>
 
-<script src="main.js?v=522e2451"></script>
+<script src="main.js?v=71f888b3"></script>
 </body>
 </html>

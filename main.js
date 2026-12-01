@@ -967,11 +967,19 @@
    on their own.
 
    The sheet is otherwise still — the motion budget is spent in
-   the sky — so this one exception is fenced on every side. The
-   deck holds while a cursor rests on it, while the keyboard is
-   inside it, while it is off screen, while the tab is in the
-   background, and from the first frame under reduced motion,
-   where it becomes a plate the reader turns by hand.
+   the sky — so this one exception is fenced. It holds while the
+   keyboard is inside it, while it is off screen, while the tab
+   is in the background, behind the open viewer, and from the
+   first frame under reduced motion, where it becomes a plate
+   the reader turns by hand.
+
+   A cursor resting on it used to stop it too, which is the
+   usual carousel manners and was wrong here. The deck fills
+   most of the window on a desktop, so reading the page with the
+   mouse anywhere near the middle of it meant a slideshow that
+   never once turned — and nothing on screen said why. A hold
+   the reader cannot see is a hold the reader will read as a
+   bug. Hold is a button now, and only a button.
 
    Three things worth saying about how it is wired:
 
@@ -1021,12 +1029,14 @@
     const plates = Array.from(deck.querySelectorAll('.deck__plate'));
     if (plates.length < 2) return;
 
-    const TURN = ms(deck, '--deck-hold', 6200) + ms(deck, '--deck-fade', 1100);
+    const FADE = ms(deck, '--deck-fade', 1100);
+    const TURN = ms(deck, '--deck-hold', 5000) + FADE;
 
     let at = plates.findIndex((p) => p.hasAttribute('data-current'));
     if (at < 0) { at = 0; plates[0].setAttribute('data-current', ''); }
 
     let timer = 0;        // the turn, pending
+    let going = 0;        // and the plate on its way out of the frame
     let gauge = null;     // the tick drawing it
     let since = 0;        // when this plate's time was last running
     let spent = 0;        // and how much of it had already gone by then
@@ -1117,11 +1127,29 @@
       buttons.forEach((b, i) => b.toggleAttribute('data-current', i === at));
     };
 
+    /* Which way a plate leaves is the only thing that says a turn happened:
+       three of these are the same composition and two more are the same
+       horizon, so a plate that merely dissolved into the next looked like
+       one picture changing its mind. The outgoing plate is marked for the
+       length of the fade and then released — released, because a plate
+       still carrying the mark would come back in from the wrong side. */
+    const stopLeaving = () => {
+      clearTimeout(going);
+      going = 0;
+      plates.forEach((p) => p.removeAttribute('data-leaving'));
+    };
+
     function show(i) {
       reset();
-      plates[at].removeAttribute('data-current');
+      stopLeaving();
+      const from = plates[at];
+      from.removeAttribute('data-current');
       at = (i + plates.length) % plates.length;
       plates[at].setAttribute('data-current', '');
+      if (from !== plates[at]) {
+        from.setAttribute('data-leaving', '');
+        going = setTimeout(stopLeaving, FADE);
+      }
       mark();
       if (live()) run();
     }
@@ -1137,28 +1165,23 @@
       count.setAttribute('aria-live', on ? 'polite' : 'off');
       if (on) { freeze(); return; }
       /* Pressing Play is an instruction, not a preference. A reader with
-         the cursor on the button, or the keyboard in the bar, is asking
-         for the deck to run even though hovering and focusing are two of
-         the things that stop it — so the holds that the asking itself put
-         on it are lifted along with the one they just released. Without
-         this, Play does nothing until the pointer is moved off the deck,
-         which reads as a dead button. The two suspensions that are not the
-         reader's doing — off screen, background tab — are left alone. */
-      away.delete('pointer');
+         the keyboard in the bar is asking for the deck to run even though
+         focus is one of the things that stops it, so the hold that the
+         asking itself put on it is lifted along with the one they just
+         released. Without this, Play does nothing until focus leaves the
+         deck, which reads as a dead button. The suspensions that are not
+         the reader's doing — off screen, background tab, the open viewer —
+         are left alone. */
       away.delete('focus');
       if (live()) run();
     }
 
     const pause = (why) => { away.add(why); freeze(); };
-    /* Only a suspension that was actually standing is worth lifting.
-       pointerleave fires on a deck that was never paused by a pointer —
-       after the viewer was closed over it, say — and run() on an already
-       running deck would push the turn back by however long the plate had
-       been up, every time. */
+    /* Only a suspension that was actually standing is worth lifting: run()
+       on an already running deck would push the turn back by however long
+       the plate had been up, every time it was called. */
     const resume = (why) => { if (away.delete(why) && live()) run(); };
 
-    deck.addEventListener('pointerenter', () => pause('pointer'));
-    deck.addEventListener('pointerleave', () => resume('pointer'));
     deck.addEventListener('focusin',  () => pause('focus'));
     deck.addEventListener('focusout', () => resume('focus'));
 
