@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Render the site: one page per entry in the index.
 
-The site is six pages that share a head, an index and a close. Those live
+The site is one page per entry in the index, plus a 404, and they share a
+head, an index and a close. Those live
 once, in src/, and are stamped into each page here. Edit src/ and run this;
 never edit the generated .html at the repo root.
 
@@ -84,10 +85,17 @@ PAGES = [
         slug='techjokes', out='techjokes.html', label='Tech jokes', id='techjokes',
         hero='band',
         title='Tech jokes — Jing Xu',
-        description='Jokes that only land if you have shipped something, and '
-                    'two plates of one treehouse that show what a model does '
-                    'with the word painting.',
-        subs=[dict(label='Painting in AI', id='painting')],
+        description='Jokes that only land if you have shipped something.',
+        subs=[],
+    ),
+    dict(
+        slug='painting', out='painting.html', label='Painting in AI',
+        id='painting', hero='band',
+        title='Painting in AI — Jing Xu',
+        description='Music is the poem of sound and painting is the poem of the '
+                    'visual. Two generated plates of one treehouse: the wash that '
+                    'leaves the forest unpainted, and the one that finds every leaf.',
+        subs=[],
     ),
     dict(
         slug='contact', out='contact.html', label='Contact', id='contact', hero='band',

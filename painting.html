@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painting in AI — Jing Xu</title>
+<meta name="description" content="Music is the poem of sound and painting is the poem of the visual. Two generated plates of one treehouse: the wash that leaves the forest unpainted, and the one that finds every leaf.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2321376F'/%3E%3Cpath d='M3 8 C12 22, 18 25, 29 25' stroke='%23E0A644' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://jingxulabs.github.io/painting.html">
+<link rel="stylesheet" href="styles.css?v=c3fa846d">
+</head>
+<body class="page--band">
+
+<nav class="nav" aria-label="Sections">
+  <a href="index.html">Overview</a>
+  <a href="experimentations.html">Experimentations</a>
+  <a href="experimentations.html#toolselection" class="nav__sub">ToolSelection</a>
+  <a href="experimentations.html#agentloop" class="nav__sub">AgentLoop vs Workflow</a>
+  <a href="experimentations.html#decisionmodels" class="nav__sub">DecisionModels on investment</a>
+  <a href="appdev.html">APP Development</a>
+  <a href="appdev.html#humanizedai" class="nav__sub">HumanizedAI</a>
+  <a href="appdev.html#cabinet" class="nav__sub">Cabinet</a>
+  <a href="appdev.html#gameoflife" class="nav__sub">The Game Of Life</a>
+  <a href="posts.html">Posts</a>
+  <a href="reading.html">2027 reading list</a>
+  <a href="techjokes.html">Tech jokes</a>
+  <a href="#painting" aria-current="page">Painting in AI</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<!-- ───────────────────── SKY / band ─────────────────────
+     A strip of the hero's night, with the line home set in it. -->
+<header class="sky sky--band" id="sky">
+  <canvas class="sky__canvas" id="starfield" aria-hidden="true"></canvas>
+
+  <div class="sky__inner sky__inner--band">
+    <p class="sky__name sky__name--small"><a href="index.html">It&rsquo;s time to build!</a></p>
+  </div>
+</header>
+
+<main>
+<div class="measured">
+  <!-- The instrument edge: one hairline down the length of the paper,
+       graduated at every section and project, carrying the reader's
+       position. Decorative to look at, but it is reporting where you are. -->
+  <div class="rule" aria-hidden="true"><i class="rule__idx"></i></div>
+
+  <!-- ───────────────────────── PAINTING IN AI ───────────────────────── -->
+  <section class="sec" id="painting">
+    <div class="spread sechead">
+      <div class="rail">
+        <!-- COPY -->
+        <p class="sechead__count"><span class="num">2</span> plates</p>
+        <p class="sechead__gloss">The same treehouse, asked for twice. Neither one is a photograph of anything.</p>
+      </div>
+      <div class="col">
+        <h1 class="sechead__name">Painting in AI</h1>
+      </div>
+    </div>
+
+    <div class="spread">
+      <aside class="rail">
+        <p class="rail__note"><span class="tick"></span>Both plates generated, nothing retouched. The titles are the ones that came back with them.</p>
+        <!-- COPY -->
+        <p class="rail__note"><span class="tick"></span>The deck turns itself. Rest a cursor on it, or press Hold, to stay on a plate.</p>
+        <p class="rail__note"><span class="tick"></span>Click a plate to see it at full size.</p>
+      </aside>
+
+      <div class="col">
+        <!-- COPY -->
+        <!-- A line of verse is a block, not a <br>: only then can a line the
+             column had to fold be told apart from a line that was written
+             short. See .poem__l in styles.css. -->
+        <div class="poem">
+          <p>
+            <span class="poem__l">Music is the poem of sound</span>
+            <span class="poem__l">and painting is the poem of the visual.</span>
+          </p>
+          <p>
+            <span class="poem__l">Both are made of what is withheld&nbsp;—</span>
+            <span class="poem__l">the rest between two notes,</span>
+            <span class="poem__l">the paper left dry.</span>
+          </p>
+          <p>
+            <span class="poem__l">Ask a model to paint and it returns</span>
+            <span class="poem__l">everything it has ever seen.</span>
+          </p>
+          <p>
+            <span class="poem__l">To leave a forest unpainted</span>
+            <span class="poem__l">you must first know it is there.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- The deck. Two plates in one frame, turning on their own.
+         Page-width rather than column-width: these are plates, not figures
+         in an argument, and they are the one thing on this sheet that wants
+         the whole type block. The bar under them is built by main.js — with
+         no script there is nothing for it to control, and the plates turn
+         themselves on a CSS cycle instead. -->
+    <div class="deck" role="group" aria-roledescription="plate deck" aria-label="Painting in AI: two plates">
+      <div class="deck__stage">
+        <figure class="deck__plate" data-current>
+          <a class="shot__view" href="media/painting-treehouse-wash.webp">
+            <img class="deck__shot" src="media/painting-treehouse-wash.webp"
+                 width="1536" height="1024" decoding="async"
+                 alt="A loose watercolour. A lantern-lit treehouse stands in a great tree on the left, a ladder
+                      against its trunk; a woman in red sits on the deck beside a white rabbit, under a hanging
+                      lantern. A shooting star crosses a blue and violet sky. Three deer are suggested in a few
+                      strokes on the far bank of a pale stream, and rabbits and a red mushroom sit in the grass
+                      below. Most of the forest is unpainted wash.">
+          </a>
+          <figcaption>
+            <span class="deck__plateno num">Plate I</span>
+            <span class="deck__title">Dreamy Treehouse Beneath Shooting Stars</span>
+            <span class="deck__note">Water, paper, and about nine decisions. Each deer is three strokes.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="deck__plate">
+          <a class="shot__view" href="media/painting-treehouse-detail.webp">
+            <img class="deck__shot" src="media/painting-treehouse-detail.webp"
+                 width="1536" height="1024" loading="lazy" decoding="async"
+                 alt="The same scene painted in full detail. Wisteria hangs over the treehouse; through its
+                      windows are books, a lamp and a drawn curtain. The woman, in a cable sweater under a plaid
+                      blanket, looks up with a cat asleep beside her and a mug at her feet. Fireflies hang in the
+                      grass. Three spotted deer stand by a rocky stream with a small waterfall, and fly-agaric
+                      mushrooms, daisies and foxgloves fill the foreground. The Milky Way and a shooting star
+                      stand over a forest of separately drawn trees.">
+          </a>
+          <figcaption>
+            <span class="deck__plateno num">Plate II</span>
+            <span class="deck__title">Starlit Treehouse Forest Retreat</span>
+            <span class="deck__note">Every leaf found. The sky has a galaxy in it now, and the grass has fireflies.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="spread">
+      <div class="col">
+        <!-- COPY -->
+        <p>Two plates of one scene, in the order they came back. The first is a wash — the house is lit, the
+          deer are three strokes each, and most of the forest is water doing what water does on paper. The
+          second is the same evening with everything found. Nothing in between was asked for; the word was
+          <em>painting</em> both times.</p>
+      </div>
+    </div>
+  </section>
+
+
+</div><!-- /.measured -->
+</main>
+
+<!-- ───────────────────────── THE CLOSE ─────────────────────────
+     Night again, and the same curve much later: flat against the dashed
+     asymptote it is approaching and has not reached. The hero's uncertainty
+     band spans 25.4 units; by here it has closed, so there is no band to
+     draw. Outside <main> so the night bleeds the full width. -->
+<footer class="close close--quiet">
+  <svg class="close__curve" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true">
+    <!-- The value being estimated. Dashed, and never touched. -->
+    <path class="close__asym" vector-effect="non-scaling-stroke" d="M 0 40 L 1200 40"/>
+    <!-- y = 40 - 14e^(-0.0012x): the horizon's decay, sampled far enough along
+         that it has almost, but not quite, arrived. It descends onto its
+         asymptote the same way the hero's does, which is why the sign is
+         negative here — the curve falls toward the line, never up to it.
+         The decay constant is the one free parameter, and it is set by eye at
+         the right-hand edge: any faster and the last third of the curve lies
+         on the dashed line, which is the one thing it must not do. -->
+    <path class="close__line" vector-effect="non-scaling-stroke"
+          d="M 0 26 L 100 27.58 L 200 28.99 L 300 30.23 L 400 31.34 L 500 32.32
+             L 600 33.18 L 700 33.96 L 800 34.64 L 900 35.25 L 1000 35.78
+             L 1100 36.26 L 1200 36.68"/>
+  </svg>
+
+  <div class="spread contact">
+    <div class="rail"></div>
+    <div class="col">
+      <p class="contact__lines">
+        <a href="mailto:jing.xugenai@gmail.com">jing.xugenai@gmail.com</a><br>
+        <a href="https://github.com/jingxulabs">GitHub</a><br>
+        <a href="https://scholar.google.com/citations?user=7fLs9fwAAAAJ&amp;hl=en">Google Scholar</a><br>
+        <a href="https://www.linkedin.com/in/jing-xu-b5927143/">LinkedIn</a>
+      </p>
+      <p class="colophon">Set in Spectral and Archivo Narrow. The horizon is a convergence curve; it does not reach zero.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js?v=522e2451"></script>
+</body>
+</html>
