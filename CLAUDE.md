@@ -50,9 +50,11 @@ hero.
   on the attribute's presence, so neither needs to know about the other.
 - The sheet is still: the motion budget is spent in the sky. The one
   exception is the **deck** on the Painting in AI page (`.deck`), which
-  plays on its own and stands down for good the moment the reader presses
-  Previous, Next, a graduation or an arrow key — and while off screen or in
-  a background tab. It deliberately does **not** hold on hover: the deck
+  plays on its own until the reader presses Pause — or any other control,
+  since asking for a plate is asking to look at it; the button then reads
+  Play. It also stands down while off screen or in a background tab, which
+  are the two holds the reader cannot see and so the two that never touch
+  the button. It deliberately does **not** hold on hover: the deck
   fills most of a desktop window, so that read as a slideshow that never
   turned. Its durations (`--deck-hold`, `--deck-fade`) live in `styles.css`
   and `main.js` reads them off the element, so **retune the deck there, not

@@ -3,8 +3,8 @@
     <div class="spread sechead">
       <div class="rail">
         <!-- COPY -->
-        <p class="sechead__count"><span class="num">9</span> plates</p>
-        <p class="sechead__gloss">Three scenes, asked for several ways each. None of them is a photograph of anything.</p>
+        <p class="sechead__count"><span class="num">10</span> plates</p>
+        <p class="sechead__gloss">Four scenes, asked for several ways each. None of them is a photograph of anything.</p>
       </div>
       <div class="col">
         <h2 class="sechead__name">Painting in AI</h2>
@@ -13,9 +13,9 @@
 
     <div class="spread">
       <aside class="rail">
-        <p class="rail__note"><span class="tick"></span>All nine plates generated, nothing retouched. The titles, and one signature, are the ones that came back with them.</p>
+        <p class="rail__note"><span class="tick"></span>All ten plates generated, nothing retouched. The titles, and one signature, are the ones that came back with them.</p>
         <!-- COPY -->
-        <p class="rail__note"><span class="tick"></span>The deck plays by itself. Press Previous, Next, a graduation or an arrow key and it stops, and the plates are yours.</p>
+        <p class="rail__note"><span class="tick"></span>The deck plays by itself. Pause stops it, and so does asking for a plate &mdash; Previous, Next, a graduation or an arrow key. Play starts it again.</p>
         <p class="rail__note"><span class="tick"></span>Click a plate to see it at full size.</p>
       </aside>
 
@@ -46,18 +46,18 @@
       </div>
     </div>
 
-    <!-- The deck. Nine plates in one frame, playing until the reader takes over.
+    <!-- The deck. Ten plates in one frame, playing until the reader takes over.
          Page-width rather than column-width: these are plates, not figures
          in an argument, and they are the one thing on this sheet that wants
          the whole type block.
 
          Only the first plate carries a src. The other seven carry data-src
          and are fetched two ahead of wherever the deck is, which is why the
-         page opens on one painting rather than on 2.6MB of them. The cost
-         is that a reader with no script has no way to fetch the other eight
+         page opens on one painting rather than on 3MB of them. The cost
+         is that a reader with no script has no way to fetch the other nine
          and nothing to ask with, so for them the deck is its first plate —
          see @media (scripting: none) in styles.css. -->
-    <div class="deck" role="group" aria-roledescription="plate deck" aria-label="Painting in AI: nine plates">
+    <div class="deck" role="group" aria-roledescription="plate deck" aria-label="Painting in AI: ten plates">
       <div class="deck__stage">
         <figure class="deck__plate" data-current>
           <a class="shot__view" href="media/painting-treehouse-wash.webp">
@@ -214,6 +214,23 @@
             <span class="deck__plateno num">Plate IX</span>
             <span class="deck__title">Autumn Ink Wash Mountain Reverie</span>
             <span class="deck__note">The most withheld of all of them, and it came back signed &mdash; a column of brushed marks and a red seal, in the corner where a painter would have put one.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="deck__plate">
+          <a class="shot__view" href="media/painting-aurora-fjord.webp">
+            <img class="deck__shot" data-src="media/painting-aurora-fjord.webp"
+                 width="1448" height="1086" decoding="async"
+                 alt="An aurora over a fjord, in thick impasto oils and the only upright-ish plate here. Green,
+                      turquoise, violet and magenta light sweeps across the whole sky in broad curved
+                      knife-strokes. Below it stand snow-capped peaks in blue and white, and along the right
+                      shore a row of small red cabins with lit windows. The still water takes the whole of it
+                      back: the aurora in green and violet, the cabin lights in long orange streaks.">
+          </a>
+          <figcaption>
+            <span class="deck__plateno num">Plate X</span>
+            <span class="deck__title">Vibrant Impasto Aurora Over Snowy Peaks</span>
+            <span class="deck__note">A fourth place, and the furthest from the wash it started on. There is no paper left anywhere in it.</span>
           </figcaption>
         </figure>
       </div>

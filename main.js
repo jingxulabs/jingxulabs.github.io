@@ -981,15 +981,16 @@
    and on one that is not, the deck waits on the image instead
    of the reader waiting on the deck.
 
-   Nothing else holds it. A cursor resting on it does not —
-   that is the usual carousel manners and it was wrong here,
-   because the deck fills most of a desktop window and a hold
-   the reader cannot see is a hold the reader reads as a bug.
-   What does stop it is the reader taking over: Previous, Next,
-   a graduation or an arrow key, any one of them, and the deck
-   is theirs for good. Someone who has asked for a plate is
-   looking at that plate, and should not have it taken away
-   five seconds later.
+   Stopping it is Pause, and also every other control: asking
+   for a particular plate is asking to look at it, so Previous,
+   Next, a graduation and the arrow keys all pause the deck on
+   their way. The button then reads Play, which is the point of
+   doing it that way — the reader can see that the deck has
+   stopped, and can see how to start it again. Nothing stops it
+   invisibly. A cursor resting on it does not: that is the
+   usual carousel manners and it was wrong here, because the
+   deck fills most of a desktop window and a hold the reader
+   cannot see is a hold the reader reads as a bug.
 
    It also stands down while off screen or in a background tab,
    neither of which a reader can see, so that a deck nobody is
@@ -1024,9 +1025,11 @@
     let timer   = 0;      // the next turn, pending
     let going   = 0;      // the plate on its way out of the frame
     let waiting = null;   // the image a turn is currently held up on
-    let taken   = false;  // the reader took over, and keeps it
+    let paused  = false;  // the reader stopped it, and can start it again
+    /* The two that are not the reader's doing and that they cannot see, so
+       neither one touches the Pause button or pretends to be its state. */
     const away  = new Set(['offscreen']);
-    const live  = () => !taken && away.size === 0;
+    const live  = () => !paused && away.size === 0;
 
     const wrap = (i) => (i % plates.length + plates.length) % plates.length;
     const shot = (i) => plates[wrap(i)].querySelector('img');
@@ -1071,11 +1074,11 @@
       track.className = 'deck__track';
       b.appendChild(track);
       ticks.appendChild(b);
-      b.addEventListener('click', () => { take(); show(i, i < at); });
+      b.addEventListener('click', () => { setPaused(true); show(i, i < at); });
       return b;
     });
 
-    const step = (d) => { take(); show(at + d, d < 0); };
+    const step = (d) => { setPaused(true); show(at + d, d < 0); };
     const arrow = (label, d) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -1085,7 +1088,13 @@
       return b;
     };
 
-    bar.append(count, ticks, arrow('Previous', -1), arrow('Next', 1));
+    const pauseBtn = document.createElement('button');
+    pauseBtn.type = 'button';
+    pauseBtn.className = 'deck__step deck__pause';
+    pauseBtn.textContent = 'Pause';
+    pauseBtn.addEventListener('click', () => setPaused(!paused));
+
+    bar.append(count, ticks, pauseBtn, arrow('Previous', -1), arrow('Next', 1));
     deck.appendChild(bar);
 
     // ── turning ──
@@ -1146,13 +1155,16 @@
       }, HOLD);
     };
 
-    function take() {
-      if (taken) return;
-      taken = true;
-      clearTimeout(timer);
-      unwait();
-      count.setAttribute('aria-live', 'polite');
-      deck.setAttribute('data-taken', '');
+    function setPaused(on) {
+      paused = on;
+      pauseBtn.textContent = on ? 'Play' : 'Pause';
+      pauseBtn.toggleAttribute('data-on', on);
+      /* Announced to a screen reader only while the deck is standing still.
+         A plate turning itself every five seconds is not news worth
+         interrupting a reader with; a plate they turned is. */
+      count.setAttribute('aria-live', on ? 'polite' : 'off');
+      if (on) { clearTimeout(timer); unwait(); }
+      else if (live()) wind();
     }
 
     const pause  = (why) => { away.add(why); clearTimeout(timer); unwait(); };

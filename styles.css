@@ -1682,6 +1682,8 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
 .deck__step + .deck__step { margin-left: 1.3rem; }
 .deck__step:hover,
 .deck__step:focus-visible { color: var(--ink); border-bottom-color: var(--ochre); }
+/* Paused, and saying so on the control that did it. */
+.deck__pause[data-on] { color: var(--ink); border-bottom-color: var(--ochre); }
 
 /* With no script there is no bar to turn the plates with, and — since only
    the first plate carries a src — nothing in the other six to show even if
