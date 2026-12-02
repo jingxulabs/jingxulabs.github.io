@@ -1525,8 +1525,8 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
   margin: 0;
   min-width: 0;
   /* The plates are not all one shape — most are 16:9, three are 3:2, the
-     aurora is 4:3 and the two sea plates are 2:1 — and the frame is as tall
-     as the tallest of them, so a
+     aurora and the snowed window are 4:3, the sea is 2:1 and the firefly
+     tree is upright — and the frame is as tall as the tallest of them, so a
      shorter plate has slack to put somewhere. It goes above and below the
      painting and not under the placard: the row for the painting takes
      whatever is left and centres it, and the placard stays on the same line
@@ -1588,6 +1588,15 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
   height: auto;
   background: var(--bond);
 }
+
+/* One plate is taller than it is wide. At the full width of the mount it
+   would stand half again as tall as the tallest landscape plate, and the
+   frame — which is as tall as the tallest of them — would grow to meet it,
+   leaving every other plate floating in a mat it never asked for. So it is
+   given the width at which it comes out exactly as tall as a 4:3 plate does
+   at full width (0.75 ÷ its own 1.094), and its slack goes to its sides,
+   which is where a book puts the mat on an upright plate. */
+.deck__plate--upright img { width: 68.5%; margin-inline: auto; }
 
 /* The placard. Number, title, then one line on what the plate is — set on
    the mount under the painting, the way a plate is captioned in a book. */

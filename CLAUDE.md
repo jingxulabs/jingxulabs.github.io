@@ -68,9 +68,11 @@ hero.
 - The deck is a **calendar**: twelve plates in `src/painting.html`, in
   order, each placarded with its month in `.deck__plateno`. The graduations'
   labels are read from that element, so a plate's month is written down once.
-  Six scenes, most asked for twice, with each month given the plate that
-  already suited it. Changing the count means the count in the section head,
-  the rail note, the `aria-label` and the page's `description` in `PAGES`.
+  Nine scenes, three of them asked for twice, with each month given the
+  plate that already suited it. Changing the count means the count in the
+  section head, the rail note, the `aria-label` and the page's `description`
+  in `PAGES`. A plate taller than it is wide carries
+  `deck__plate--upright`, which keeps the frame from growing to meet it.
 - Output is flat at the repo root and every path is **relative with no leading
   slash**. Pretty URLs (`appdev/index.html`) would break both `media/` hrefs,
   the stylesheet, the script and every nav link.
