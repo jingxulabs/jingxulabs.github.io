@@ -1420,63 +1420,45 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
   max-width: 54ch;
 }
 
-/* ─── the poem ───
-   Verse, so it is set as verse and not as a wide paragraph that happens to
-   have line breaks in it: a measure short enough that every line ends where
-   it was written to end, more air between the lines than prose takes, and
-   stanzas parted rather than indented.
+/* ─── the essay ───
+   The page's argument, set as prose: seven short paragraphs that the plates
+   are then offered against. It was verse once, which wanted a narrow measure
+   and a hanging turn-over so a folded line could be told from a written one.
+   Prose wants neither, so both are gone: this is an ordinary measure with
+   ordinary wrapping, and nothing in it has to be protected from the column.
 
-   Two sizes, not one. The first stanza is the premise the rest answers, so
-   it is set a step up and carries the page the way a lede does; the stanzas
-   under it step back down to the body's own register. Light weight at both
-   — Spectral at 300 is the hero's weight, and this is the only other place
-   on the paper that asks for it. */
-.poem {
-  max-width: 48ch;
+   Two sizes, not one. The first paragraph is the premise the rest answers,
+   so it is set a step up, light, and carries the page the way a lede does;
+   the paragraphs under it sit in the body's own register. Spectral at 300
+   is the hero's weight, and the premise is the only other place on the
+   paper that asks for it. */
+.essay {
+  max-width: 58ch;
   margin: 0.15rem 0 0;
+  font-size: var(--t-base);
+  line-height: 1.62;
+  color: var(--ink);
+  hanging-punctuation: first;
+}
+.essay p { margin: 0 0 1.05em; }
+/* The premise. Prose wraps wherever the column says, so unlike the verse it
+   replaced this needs no breakpoint to keep a line whole — it steps up on a
+   page wide enough to carry the larger size and stays at the lede's size
+   below that, which is where .lede-para sits too. */
+.essay p:first-child {
   font-size: var(--t-m);
   font-weight: 300;
-  line-height: 1.52;
-  letter-spacing: -0.008em;
-  color: var(--ink);
+  line-height: 1.36;
+  letter-spacing: -0.012em;
+  margin-bottom: 1.15em;
 }
-.poem p { margin: 0 0 1.3em; }
-/* A line of verse that wraps is two lines of verse that were never written,
-   so a wrap is marked rather than hidden: the turn-over hangs, the way verse
-   has always been set in a measure too narrow for it, and the reader can
-   see which line breaks are the poem's and which are the column's.
-
-   This is why a line is a block and not a <br>. The indent is hung off the
-   first line of a block, so with <br> every line after the first in a
-   stanza is indented — written and folded alike — which is a handsome
-   setting that says nothing. A line per block indents only what was folded.
-
-   The column really does get too narrow: between about 880px and 1060px the
-   page is still in two columns while the gutter for the index has eaten
-   most of the second one, and every line here is wider than what is left.
-   A breakpoint to dodge that would be treating the symptom in the one place
-   the cause is easiest to see. */
-.poem__l {
-  display: block;
-  padding-left: 1.5em;
-  text-indent: -1.5em;
-}
-/* The premise is set a step up, but only while the column can still hold its
-   longest line whole — measured at 499px against a column that is
-   `100vw - 572px` through this range, so the step-up stops at 1100px, where
-   the column is about 528px. Below that it reads at the same size as the
-   stanzas it introduces. */
 @media (min-width: 1100px) {
-  .poem p:first-child {
+  .essay p:first-child {
     font-size: var(--t-l);
     letter-spacing: -0.018em;
   }
 }
-.poem p:first-child {
-  line-height: 1.34;
-  margin-bottom: 1.15em;
-}
-.poem p:last-child { margin-bottom: 0; }
+.essay p:last-child { margin-bottom: 0; }
 
 /* ─── the deck ───
    Twelve paintings in one frame, one for each month of the year, turning on
@@ -1886,11 +1868,6 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
   /* The deck keeps the page's own padding, which is now the column's: there
      is no rail beside it to span. The bar's graduations drop to their own
      line rather than squeezing the count and the hold against them. */
-  /* The rail is under the column here and the column is the page, so the
-     poem has its full measure back; one step down the scale keeps its lines
-     whole in it. The first stanza's step-up is already off by this width. */
-  .poem { font-size: var(--t-base); }
-
   .deck { padding-inline: 1.5rem; margin-top: 1.9rem; }
   .deck__bar { flex-wrap: wrap; row-gap: 0.55rem; }
   .deck__count { margin-right: auto; }

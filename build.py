@@ -92,8 +92,8 @@ PAGES = [
         slug='painting', out='painting.html', label='Painting in AI',
         id='painting', hero='band',
         title='Painting in AI — Jing Xu',
-        description='Music is the poem of sound and painting is the poem of the '
-                    'visual. A calendar of twelve generated plates, January to '
+        description='Music is the poetry of sound and painting is the poetry of '
+                    'sight. A calendar of twelve generated plates, January to '
                     'December: Antarctic ice, an aurora, open water, a rainy '
                     'window and the dream of it, a tree full of fireflies, '
                     'lavender in July, a treehouse under August stars, an '
