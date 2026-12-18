@@ -72,6 +72,14 @@ PAGES = [
         subs=[],
     ),
     dict(
+        slug='questions', out='questions.html',
+        label='Questions only God knows', id='questions', hero='band',
+        title='Questions only God knows the answer — Jing Xu',
+        description='Five dialogues put to the one reader who would need no method: '
+                    'on artificial intelligence, probability, life, data and time.',
+        subs=[],
+    ),
+    dict(
         slug='reading', out='reading.html', label='2027 reading list',
         id='reading', hero='band',
         title='2027 reading list — Jing Xu',

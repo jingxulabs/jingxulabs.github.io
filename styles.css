@@ -1420,6 +1420,138 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
   max-width: 54ch;
 }
 
+/* ─── the colloquies ───
+   Five dialogues, each a run of two-turn exchanges. They are set as dialogue
+   the way the tech jokes are, with one difference that carries the page: the
+   two voices are told apart by the face, not only by the name. The question
+   is roman and stepped back towards the paper, because asking is the ordinary
+   act; the answer is italic and at full ink, because it is the thing the page
+   is for. Read down the column, the alternation is visible before a word of
+   it is.
+
+   The speaker still appears, in the margin voice at label size, so the
+   exchange is unambiguous read aloud and to a screen reader. Graphite for the
+   one who asks, ochre for the one who answers: ochre is the uncertain mark
+   everywhere else on this site, and nothing on this page is less checkable
+   than what it labels. */
+.qa-section {
+  padding-top: 0;
+  padding-bottom: clamp(3.25rem, 7vh, 4.75rem);
+}
+
+/* The premise the five dialogues are offered against. One paragraph, set a
+   step up and light, the way the Painting page's first paragraph is. */
+.qa-open {
+  max-width: 52ch;
+  margin: 0.15rem 0 0;
+  font-size: var(--t-m);
+  font-weight: 300;
+  line-height: 1.38;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+  hanging-punctuation: first;
+}
+
+/* The contents. Five rows, each with the number of exchanges under it, so the
+   reader can see the shape of the page before entering it. The numerals are
+   real, so they take the mono face; the names are links, and set without an
+   underline because five underlined rows read as a form rather than a list. */
+.qa-index {
+  list-style: none;
+  margin: 2.1rem 0 0;
+  padding: 0;
+  max-width: 30rem;
+}
+.qa-index li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 1rem;
+  padding: 0.44rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.qa-index li:first-child { border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
+/* The first dialogue's rule closes the list, so the list does not close
+   itself: two hairlines four lines apart read as a mistake. */
+.qa-index li:last-child { border-bottom: 0; }
+.qa-index a {
+  font-family: "Archivo Narrow", "Arial Narrow", sans-serif;
+  font-size: var(--t-s);
+  text-decoration: none;
+  color: color-mix(in srgb, var(--indigo) 88%, var(--ink));
+  transition: color 140ms ease;
+}
+.qa-index a:hover { color: var(--indigo); text-decoration: underline; }
+.qa-index .num { font-size: var(--t-xs); color: var(--graphite); }
+
+/* One dialogue. Ruled off from the one above it the way a project is: the
+   hairline runs across the column, which is the dividing job, and never down
+   it, which is the margin rule's. */
+.colloquy {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  margin-top: clamp(2.6rem, 5.5vh, 3.6rem);
+  padding-top: clamp(2.3rem, 5vh, 3.1rem);
+}
+.colloquy__name {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  font-size: var(--t-l);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+/* The ordinal, sat on the title's baseline rather than over it. Ochre, and
+   small: it numbers the dialogue, it does not announce it. */
+.colloquy__no {
+  flex: none;
+  font-size: var(--t-s);
+  color: var(--ochre);
+  letter-spacing: 0.03em;
+}
+.colloquy__gloss {
+  font-family: "Archivo Narrow", "Arial Narrow", sans-serif;
+  font-size: var(--t-s);
+  line-height: 1.45;
+  color: var(--graphite);
+  margin: 0.55rem 0 0;
+  max-width: 52ch;
+}
+
+/* One exchange: a question and the answer to it, kept together. */
+.qa { max-width: 58ch; margin-top: 1.6rem; }
+.colloquy .qa:first-of-type { margin-top: 1.95rem; }
+
+.qa__line {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  column-gap: 1.15rem;
+}
+.qa__line p { margin: 0; text-wrap: pretty; }
+.qa__who {
+  font-family: "Archivo Narrow", "Arial Narrow", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  padding-top: 0.75em;
+}
+.qa__line--q p {
+  font-size: 1.1rem;
+  line-height: 1.52;
+  color: color-mix(in srgb, var(--ink) 76%, var(--bond));
+}
+.qa__line--a { margin-top: 0.34rem; }
+.qa__line--a .qa__who { color: var(--ochre); }
+.qa__line--a p {
+  font-style: italic;
+  font-size: var(--t-base);
+  line-height: 1.52;
+  color: var(--ink);
+}
+
 /* ─── the essay ───
    The page's argument, set as prose: seven short paragraphs that the plates
    are then offered against. It was verse once, which wanted a narrow measure
@@ -1864,6 +1996,9 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
   .book { column-gap: 1.15rem; }
   .joke__line { grid-template-columns: minmax(0, 1fr); }
   .joke__who { padding-top: 0; margin-bottom: 0.1rem; }
+  .qa__line { grid-template-columns: minmax(0, 1fr); }
+  .qa__who { padding-top: 0; margin-bottom: 0.15rem; }
+  .qa-index { max-width: none; }
 
   /* The deck keeps the page's own padding, which is now the column's: there
      is no rail beside it to span. The bar's graduations drop to their own

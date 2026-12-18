@@ -11,11 +11,12 @@ python3 build.py          render every page into the repo root
 python3 build.py --check   verify the rendered pages without writing
 ```
 
-Eight pages share one head, one index and one close, so those live once in
+Ten pages share one head, one index and one close, so those live once in
 `src/` and are stamped into each page by `build.py`. **Never edit
 `index.html`, `experimentations.html`, `appdev.html`, `posts.html`,
-`reading.html`, `techjokes.html`, `contact.html` or `404.html` directly** —
-the next build overwrites them. Edit the partial and rebuild.
+`questions.html`, `reading.html`, `techjokes.html`, `painting.html`,
+`contact.html` or `404.html` directly** — the next build overwrites them.
+Edit the partial and rebuild.
 
 - `src/_layout.html` — the shell, with `{{...}}` slots
 - `src/_hero.html` — the home page's full sky; the short band is generated
