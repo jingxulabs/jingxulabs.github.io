@@ -1396,7 +1396,25 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
   text-decoration-color: color-mix(in srgb, var(--graphite) 35%, transparent);
   margin-bottom: 0.9rem;
 }
-.joke__date:hover { color: var(--ink); }
+a.joke__date:hover { color: var(--ink); }
+
+/* Most of these are a single run of lines and want no title. One is built of
+   paired turns on one repeated opening, where the parallel is the joke, so it
+   gets a name: set a step above the reading size and well under the section
+   head, which stays the only large thing on the page. */
+.joke__name {
+  font-size: var(--t-m);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.016em;
+  margin: 0 0 0.1rem;
+  text-wrap: balance;
+}
+/* A pair read together, and apart from the next pair. The second line of a
+   pair sits at the ordinary line gap; the air goes between the pairs. */
+.joke__turn { margin-bottom: 1.45rem; }
+.joke__turn:last-child { margin-bottom: 0; }
+.joke__turn .joke__line:last-child { margin-bottom: 0; }
 
 .joke__line {
   display: grid;
