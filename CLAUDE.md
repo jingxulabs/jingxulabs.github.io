@@ -23,7 +23,8 @@ Edit the partial and rebuild.
 - `src/_close_*.html` — the night close, in parts
 - `src/<slug>.html` — one page's sections, verbatim
 - `PAGES` in `build.py` — the manifest the nav is rendered from, and the only
-  place a page's title, description, label or sub-items are written down
+  place a page's title, description, label, group or sub-items are written
+  down. A label is escaped at render time, so `&` is written plainly here
 
 `styles.css` and `main.js` are hand-edited as normal. Their `?v=` query is a
 content hash stamped by the build, so **do not bump it by hand**; `--check`
@@ -49,17 +50,20 @@ hero.
   bar at ≤860px. The current page's entry is marked `aria-current="page"` at
   build time; `main.js`'s scroll-spy writes `true` within a page. CSS matches
   on the attribute's presence, so neither needs to know about the other.
-- The home page carries a second list, the **Contents** section
-  (`ol.contents`, `src/overview.html`): six numbered subjects, each with a
-  gloss and, in the margin, the page or pages it lives on. It is *not*
-  generated from `PAGES` and it is not the nav — the nav points at pages,
-  this points at subjects, and one subject can span four pages or none. Two
-  of the six have no page yet and say so instead of linking. Entries 02 and
-  03 also carry `ul.entry__parts`, the named work inside the page, deep-linked
-  — the same three names the nav's `subs` render, written a second time.
-  **Adding or renaming a page or a sub-item means editing this list by
-  hand**, including the `6 sections, 4 written` count in its head; `--check`
-  proves every link resolves but cannot know the list is complete.
+- The index has two levels and three kinds of entry. A page is a link. A
+  `subs` entry is a place *inside* the page above it, so it is a fragment
+  there. A `group` is a heading with no page of its own (`Essays & Speaking`,
+  `The Cabinet of Curiosity`) that the pages naming it hang under: it is a
+  `p.nav__group`, never a link, because there is nothing to open. Pages
+  sharing a group must be **consecutive in `PAGES`** — the heading is emitted
+  when the value changes, so splitting a group prints it twice.
+  - The two indented kinds are not interchangeable, and `nav__page` is what
+    tells them apart. The narrow bar drops the hierarchy: group headings and
+    `subs` fragments are hidden, but a grouped page is still a page and stays
+    in the row. Hide it and five of the nine become unreachable on a phone.
+  - The bar wraps (`flex-wrap`). Nine names have never fitted one row at
+    phone width; before, the last of them was clipped against the edge with
+    no way to reach it.
 - The sheet is still: the motion budget is spent in the sky. The one
   exception is the **deck** on the Painting in AI page (`.deck`), which
   plays on its own until the reader presses Pause — or any other control,

@@ -30,9 +30,15 @@ SRC = ROOT / 'src'
 # The site's own index, and the single source of truth for the nav. The nav is
 # rendered from this, so a label can never drift from the page it points at.
 #
-#   id    the landmark the page's own nav entry anchors to
-#   hero  'full' for the home page's 100svh sky, 'band' for a short strip
-#   subs  entries that hang under this page, deep-linking into it
+#   id     the landmark the page's own nav entry anchors to
+#   hero   'full' for the home page's 100svh sky, 'band' for a short strip
+#   subs   entries that hang under this page, deep-linking into it
+#   group  a heading this page hangs under in the index. Pages sharing one
+#          are consecutive here, because the heading is emitted when the
+#          value changes — the manifest's order is the index's order, and
+#          splitting a group would print its heading twice. A group is a
+#          label and not a page: nothing links to it, because there is
+#          nothing to link to.
 PAGES = [
     dict(
         slug='overview', out='index.html', label='Overview', id='overview',
@@ -44,8 +50,8 @@ PAGES = [
     ),
     dict(
         slug='experimentations', out='experimentations.html',
-        label='Experimentations', id='projects', hero='band',
-        title='Experimentations — Jing Xu',
+        label='Research & Experiments', id='projects', hero='band',
+        title='Research & Experiments — Jing Xu',
         description='Retrieval bottlenecks in tool selection against a catalogue '
                     'of 3,551 tools, what an agent loop costs against a fixed '
                     'workflow on the same questions, and Kev-4B against GPT-5.2 '
@@ -56,8 +62,8 @@ PAGES = [
     ),
     dict(
         slug='appdev', out='appdev.html',
-        label='APP Development', id='appdev', hero='band',
-        title='APP Development — Jing Xu',
+        label='Products & Systems', id='appdev', hero='band',
+        title='Products & Systems — Jing Xu',
         description='HumanizedAI, Cabinet and The Game of Life: steering signals for '
                     'generated prose, a council of models answering as one, and two '
                     'models running a colony each.',
@@ -67,6 +73,7 @@ PAGES = [
     ),
     dict(
         slug='posts', out='posts.html', label='Posts', id='posts', hero='band',
+        group='Essays & Speaking',
         title='Posts — Jing Xu',
         description='Notes on data, generative AI and machine learning.',
         subs=[],
@@ -74,6 +81,7 @@ PAGES = [
     dict(
         slug='questions', out='questions.html',
         label='Questions only God knows', id='questions', hero='band',
+        group='The Cabinet of Curiosity',
         title='Questions only God knows the answer — Jing Xu',
         description='Five dialogues put to the one reader who would need no method: '
                     'on artificial intelligence, probability, life, data and time.',
@@ -82,6 +90,7 @@ PAGES = [
     dict(
         slug='reading', out='reading.html', label='2027 reading list',
         id='reading', hero='band',
+        group='The Cabinet of Curiosity',
         title='2027 reading list — Jing Xu',
         description='Six books for 2027: Garc\u00eda M\u00e1rquez on solitude, Christensen '
                     'on disruption, Horowitz on culture, Bostrom on '
@@ -92,6 +101,7 @@ PAGES = [
     dict(
         slug='techjokes', out='techjokes.html', label='Tech jokes', id='techjokes',
         hero='band',
+        group='The Cabinet of Curiosity',
         title='Tech jokes — Jing Xu',
         description='Jokes that only land if you have shipped something.',
         subs=[],
@@ -99,6 +109,7 @@ PAGES = [
     dict(
         slug='painting', out='painting.html', label='Painting in AI',
         id='painting', hero='band',
+        group='The Cabinet of Curiosity',
         title='Painting in AI — Jing Xu',
         description='Music is the poetry of sound and painting is the poetry of '
                     'sight. A calendar of twelve generated plates, January to '
@@ -155,16 +166,34 @@ def digest(path):
 def render_nav(page):
     """The nav for one page. A link to somewhere on this page stays a
     fragment, so the scroll-spy and the fold-reveal still have an id to work
-    with; everything else is a filename."""
+    with; everything else is a filename.
+
+    Two things sit at the indented level and they are not the same thing. A
+    `subs` entry is a place inside the page above it, so it is a fragment
+    there and lives or dies with that page. A grouped page is a page of its
+    own that happens to hang under a heading, so it is a filename and has to
+    stay reachable even where the hierarchy is dropped — which is what the
+    narrow bar does. `nav__page` is how the stylesheet tells them apart.
+
+    A group heading is not a link, because there is no page under it to open.
+    Labels are escaped here rather than in the manifest: `&` belongs in the
+    manifest as `&`, and a label is read by nothing but this function."""
     lines = ['<nav class="nav" aria-label="Sections">']
+    group = None
     for p in PAGES:
+        if p.get('group') != group:
+            group = p.get('group')
+            if group:
+                lines.append(f'  <p class="nav__group">{html.escape(group)}</p>')
         here = p['slug'] == page['slug']
         href = f'#{p["id"]}' if here else p['out']
         mark = ' aria-current="page"' if here else ''
-        lines.append(f'  <a href="{href}"{mark}>{p["label"]}</a>')
+        cls = ' class="nav__sub nav__page"' if group else ''
+        lines.append(f'  <a href="{href}"{cls}{mark}>{html.escape(p["label"])}</a>')
         for s in p['subs']:
             href = f'#{s["id"]}' if here else f'{p["out"]}#{s["id"]}'
-            lines.append(f'  <a href="{href}" class="nav__sub">{s["label"]}</a>')
+            lines.append(
+                f'  <a href="{href}" class="nav__sub">{html.escape(s["label"])}</a>')
     lines.append('</nav>')
     return '\n'.join(lines)
 

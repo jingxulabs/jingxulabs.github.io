@@ -1,4 +1,10 @@
-  <!-- ───────────────────────── THESIS ───────────────────────── -->
+  <!-- ───────────────────────── THESIS ─────────────────────────
+       One essay in one spread. It was two for a while, so the margin
+       could change subject halfway, and that is exactly what broke it:
+       a spread is a grid row, the row is as tall as its tallest column,
+       and the Gauss notes run longer than the prose they annotate. The
+       row stretched and opened a hole in the middle of the argument.
+       One spread has no join to open. -->
   <section class="sec" id="overview">
     <div class="spread sechead">
       <div class="rail">
@@ -12,49 +18,41 @@
 
       <div class="spread thesis">
     <aside class="rail">
-      <p class="rail__note"><span class="tick"></span>Gauss, <span class="num">1805</span>. Legendre published the
-        method first, in <span class="num">1805</span>; Gauss claimed he had been using it since
-        <span class="num">1795</span>. They argued about it for years.</p>
+      <!-- COPY -->
+      <p class="rail__note"><span class="tick"></span>Scientist. Builder. Data science and AI
+        leader.</p>
+      <p class="rail__note"><span class="tick"></span>Legendre published the method first, in
+        <span class="num">1805</span>; Gauss claimed he had been using it since
+        <span class="num">1795</span> and gave his own account in <span class="num">1809</span>.
+        They argued about it for years.</p>
       <p class="rail__note"><span class="tick"></span>Ceres was recovered on <span class="num">31 December 1801</span>,
         within half a degree of the predicted position.</p>
-      <!-- COPY -->
-      <p class="rail__note"><span class="tick"></span>Three sightings, six orbital elements. The problem was
-        overdetermined in the wrong direction, which is why it needed a method and not just arithmetic.</p>
-    </aside>
-
-    <div class="col">
-      <p class="lede-para lede-para--initial">In 1805 the asteroid Ceres was observed three times and then lost behind the sun. To recover
-        its orbit from three noisy sightings, Carl Friedrich Gauss formalized the method of least squares.</p>
-
-      <p>Every loss function since is a descendant of that problem. Something real is out there; the measurements are
-        few and corrupted; the best available answer is the estimate that disagrees least with what you actually saw.
-        Not truth, but the residual you can live with.</p>
-
-      <p>I build systems on that premise. The interesting question about a model has never been what it predicts. It is
-        what the prediction is worth, and how anyone downstream would know when it stops being worth that.</p>
-    </div>
-  </div>
-
-      <!-- ── STANDING ──
-           Who is writing, and the three questions the site is an attempt at.
-           The questions set the order of the contents below. -->
-      <div class="spread standing">
-    <aside class="rail">
-      <!-- COPY -->
-      <p class="rail__note"><span class="tick"></span>Data science, artificial intelligence,
-        decision intelligence.</p>
+      <p class="rail__note"><span class="tick"></span>Six orbital elements, and far more sightings
+        than six: more measurements than unknowns, every one of them slightly wrong. That is the
+        condition the method was built for.</p>
       <p class="rail__note"><span class="tick"></span>Science, systems, strategy and the economics
         of intelligence.</p>
     </aside>
 
     <div class="col">
-      <p class="lede-para">Scientist. Builder. Data science and AI leader.</p>
+      <p class="lede-para lede-para--initial">In 1801 the asteroid Ceres was tracked for forty-one days and then lost in the
+        glare of the sun. To find it again, Carl Friedrich Gauss had to fit an orbit to a short arc of
+        disagreeing sightings, and the method he reached for became least squares.</p>
 
-      <p>I explore how scientific intelligence becomes practical intelligence: through algorithms, systems, products,
-        organizational capabilities and economic value. My work spans artificial intelligence, decision science,
-        healthcare transformation and the economics of emerging technologies.</p>
+      <p>Every loss function since is a descendant of that problem. Something real is out there; the measurements are
+        noisy and incomplete; the best available answer is the estimate that disagrees least with what you actually
+        saw. Not truth, but the residual you can live with.</p>
 
-      <p>I am particularly interested in three questions.</p>
+      <p>I build systems on that premise. The interesting question about a model has never been what it predicts. It is
+        what the prediction is worth, and how anyone downstream would know when it stops being worth that.</p>
+
+      <p>That question does not stay inside the model. Follow it out and it keeps widening: to the system that has to
+        serve the prediction, to the product that depends on it, to the organization that has to change shape around
+        it, and finally to whether any of it paid for itself. That path is how scientific intelligence becomes
+        practical intelligence, and it is why the work has not stayed in one discipline. It runs through artificial
+        intelligence, decision science, healthcare transformation and the economics of emerging technologies.</p>
+
+      <p>Followed far enough, one question becomes three.</p>
 
       <ol class="asks">
         <li>What can intelligence do?</li>
@@ -62,114 +60,9 @@
         <li>What is intelligence worth?</li>
       </ol>
 
-      <p>This website is my independent laboratory for exploring those questions through research, experiments,
-        products, essays and occasionally humor.</p>
+      <p>They are not equally answered. Most of the field is working on the first. The third is the one that decides
+        whether any of it was worth doing, and it is the one I keep returning to. This website is my independent
+        laboratory for all three: research, experiments, products, essays and occasionally humor.</p>
     </div>
   </div>
-  </section>
-
-  <!-- ───────────────────────── CONTENTS ───────────────────────── -->
-  <section class="sec" id="contents">
-    <div class="spread sechead">
-      <div class="rail">
-        <!-- COPY -->
-        <p class="sechead__count"><span class="num">6</span> sections, <span class="num">4</span> written</p>
-        <p class="sechead__gloss">What the site is for, and which page each part of it is on.</p>
-      </div>
-      <div class="col">
-        <h2 class="sechead__name">Contents</h2>
-      </div>
-    </div>
-
-    <ol class="contents" role="list">
-
-      <li class="spread entry">
-        <aside class="rail">
-          <p class="entry__to entry__to--none">In preparation.</p>
-        </aside>
-        <div class="col">
-          <p class="entry__num num" aria-hidden="true">01</p>
-          <h3 class="entry__name">About &amp; Leadership</h3>
-          <!-- COPY -->
-          <p class="entry__gloss">Executive biography, leadership experience, awards and business
-            accomplishments.</p>
-        </div>
-      </li>
-
-      <li class="spread entry">
-        <aside class="rail">
-          <p class="entry__to"><a href="experimentations.html">Experimentations</a></p>
-        </aside>
-        <div class="col">
-          <p class="entry__num num" aria-hidden="true">02</p>
-          <h3 class="entry__name">Research &amp; Experiments</h3>
-          <!-- COPY -->
-          <p class="entry__gloss">ToolSelection, agent loops, decision models and original technical
-            research.</p>
-          <ul class="entry__parts">
-            <li><a href="experimentations.html#toolselection">ToolSelection</a></li>
-            <li><a href="experimentations.html#agentloop">AgentLoop vs Workflow</a></li>
-            <li><a href="experimentations.html#decisionmodels">DecisionModels on investment</a></li>
-          </ul>
-        </div>
-      </li>
-
-      <li class="spread entry">
-        <aside class="rail">
-          <p class="entry__to"><a href="appdev.html">APP Development</a></p>
-        </aside>
-        <div class="col">
-          <p class="entry__num num" aria-hidden="true">03</p>
-          <h3 class="entry__name">Products &amp; Systems</h3>
-          <!-- COPY -->
-          <p class="entry__gloss">Applications, prototypes, AI architecture and open-source
-            projects.</p>
-          <ul class="entry__parts">
-            <li><a href="appdev.html#humanizedai">HumanizedAI</a></li>
-            <li><a href="appdev.html#cabinet">Cabinet</a></li>
-            <li><a href="appdev.html#gameoflife">The Game Of Life</a></li>
-          </ul>
-        </div>
-      </li>
-
-      <li class="spread entry">
-        <aside class="rail">
-          <p class="entry__to entry__to--none">In preparation.</p>
-        </aside>
-        <div class="col">
-          <p class="entry__num num" aria-hidden="true">04</p>
-          <h3 class="entry__name">Strategy &amp; Economics</h3>
-          <!-- COPY -->
-          <p class="entry__gloss">Enterprise AI, healthcare economics, market analysis and investment
-            theses.</p>
-        </div>
-      </li>
-
-      <li class="spread entry">
-        <aside class="rail">
-          <p class="entry__to"><a href="posts.html">Posts</a></p>
-        </aside>
-        <div class="col">
-          <p class="entry__num num" aria-hidden="true">05</p>
-          <h3 class="entry__name">Essays &amp; Speaking</h3>
-          <!-- COPY -->
-          <p class="entry__gloss">Publications, LinkedIn articles, conference presentations and speaking
-            topics.</p>
-        </div>
-      </li>
-
-      <li class="spread entry">
-        <aside class="rail">
-          <p class="entry__to"><a href="questions.html">Questions only God knows</a><a href="techjokes.html">Tech jokes</a><a href="painting.html">Painting in AI</a><a href="reading.html">2027 reading list</a></p>
-        </aside>
-        <div class="col">
-          <p class="entry__num num" aria-hidden="true">06</p>
-          <h3 class="entry__name">The Cabinet of Curiosity</h3>
-          <!-- COPY -->
-          <p class="entry__gloss">Philosophy, humanized AI, humor, art, reading and unconventional
-            questions.</p>
-        </div>
-      </li>
-
-    </ol>
   </section>

@@ -285,6 +285,20 @@ html { scroll-behavior: smooth; }
 .nav a[aria-current] { color: var(--ink); }
 .nav a[aria-current]::before { opacity: 1; }
 
+/* A heading in the index that is not a link, because there is no page under
+   it to open. It takes the same box and the same face as an entry so the
+   list keeps one rhythm, and it is set lighter than a link and carries no
+   tick, so nothing about it invites a click that would go nowhere. */
+.nav__group {
+  font-family: "Archivo Narrow", "Arial Narrow", sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.2;
+  color: color-mix(in srgb, var(--graphite) 72%, var(--bond));
+  margin: 0;
+  padding: 0.5rem 0 0.5rem 1.9rem;
+}
+.nav--onsky .nav__group { color: color-mix(in srgb, var(--graphite-sky) 62%, var(--night)); }
+
 /* A project hangs under its section, set smaller and indented under it. The
    indent is the hierarchy now, so it is measured from the left edge the whole
    list shares — 1.25rem in, carrying its own shorter tick with it. */
@@ -572,12 +586,7 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
 .sky__name--small .sky__post { font-size: 0.42em; }
 
 /* ═══════════════ PAPER ═══════════════ */
-/* The thesis no longer ends the section — the standing block follows it — so
-   this is an internal gap now and not end-of-section air. The air at the foot
-   belongs to the next section's own padding-top, which is why .standing adds
-   none of its own. */
-.thesis   { padding-top: 0; padding-bottom: clamp(2.4rem, 5.5vh, 3.4rem); }
-.standing { padding-top: 0; padding-bottom: 0; }
+.thesis { padding-top: 0; padding-bottom: clamp(4rem, 10vh, 6.5rem); }
 
 /* ─── the three questions ───
    Set as a list because they are one: three of them, asked in that order,
@@ -623,110 +632,6 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
   padding: 0.04em 0.07em 0 0;
   color: var(--ink);
 }
-
-/* ═══════════════ CONTENTS ═══════════════
-   A numbered index of what the site is for, which is deliberately not the
-   same list as the index on the right: that one points at pages, this one
-   points at subjects, and a subject can be spread over four pages or over
-   none yet. The number is reading order and nothing else — it makes no
-   claim about which matters most.
-
-   Two of the six have nothing behind them yet. They are listed anyway, with
-   the margin saying so plainly and no link under them, because a contents
-   page that quietly omits what has not been written is one you cannot read
-   a count off. The count in the section head is that readout: 6 and 4.
-
-   The entries are ruled, not graduated. The margin rule's ticks mean section
-   and project; six more of them here would turn an instrument into a
-   decoration. */
-.contents { list-style: none; margin: 0; padding: 0; }
-
-.entry {
-  align-items: start;
-  border-top: 1px solid color-mix(in srgb, var(--ink) 13%, transparent);
-  padding-top: clamp(1.5rem, 3.2vh, 2.1rem);
-  padding-bottom: clamp(1.5rem, 3.2vh, 2.1rem);
-}
-.entry:last-child { border-bottom: 1px solid color-mix(in srgb, var(--ink) 13%, transparent); }
-
-/* The numeral hangs beside the name and the gloss tucks under it, so the two
-   lines of an entry share one left edge and the number stands outside it.
-   A grid rather than an indent: the numeral is mono and the name is not, so
-   there is no em value that would keep them aligned at every size. */
-.entry > .col {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: 0.95rem;
-  align-items: baseline;
-}
-.entry__num {
-  grid-column: 1;
-  grid-row: 1;
-  margin: 0;
-  font-size: var(--t-s);
-  color: var(--graphite);
-}
-.entry__name {
-  grid-column: 2;
-  grid-row: 1;
-  margin: 0;
-  font-size: var(--t-m);
-  font-weight: 500;
-  line-height: 1.25;
-  text-wrap: balance;
-}
-.entry__gloss {
-  grid-column: 2;
-  grid-row: 2;
-  margin: 0.42rem 0 0;
-  color: color-mix(in srgb, var(--ink) 80%, var(--bond));
-  text-wrap: pretty;
-}
-
-/* The named work inside a subject, deep-linked so the reader lands on the
-   piece and not on the page it sits in. Only two entries have any: a part is
-   a section within one page, which is exactly what `subs` means in PAGES, so
-   this list and the nav's indented items are the same three names twice.
-   Four separate pages are not parts of anything — those stay in the margin,
-   which is the column that answers "which page", not "what is on it".
-
-   The separator is a ::before on the list item, never inside the anchor, so
-   a stray middot can never become part of the click target. */
-.entry__parts {
-  grid-column: 2;
-  grid-row: 3;
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 0.7rem;
-  row-gap: 0.25rem;
-  list-style: none;
-  margin: 0.6rem 0 0;
-  padding: 0;
-  font-family: "Archivo Narrow", "Arial Narrow", sans-serif;
-  font-size: var(--t-s);
-  line-height: 1.4;
-}
-.entry__parts li + li::before {
-  content: "\00B7";
-  margin-right: 0.7rem;
-  color: color-mix(in srgb, var(--graphite) 60%, var(--bond));
-}
-
-/* Where the subject actually lives. One entry carries four pages, so the
-   links stack; the margin is the site's place for a pointer, and this keeps
-   the entry itself a statement of subject rather than a button. */
-.entry__to {
-  font-family: "Archivo Narrow", "Arial Narrow", sans-serif;
-  font-size: var(--t-s);
-  line-height: 1.45;
-  color: var(--graphite);
-  margin: 0.22rem 0 0;
-}
-.entry__to a { display: block; }
-.entry__to a + a { margin-top: 0.3rem; }
-/* Nothing to point at yet, said in the margin's own voice and not dressed up
-   as a link that would go nowhere. */
-.entry__to--none { color: color-mix(in srgb, var(--graphite) 78%, var(--bond)); font-style: italic; }
 
 /* The single structural device: one rule, one job — separating entries. */
 .project { border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
@@ -2080,7 +1985,15 @@ a.joke__date:hover { color: var(--ink); }
     /* Laid out as a row, align-items is the vertical axis — the side rail's
        ranged-left setting would hang the labels from the top of the bar. */
     align-items: center;
-    gap: 1.9rem;
+    /* The bar wraps. Nine names do not fit one row on a phone and never did:
+       they overflowed the bar and the last of them, Contact, was clipped
+       against the right edge with no way to reach it. Renaming two sections
+       to longer labels made it visible rather than causing it. Wrapping is
+       the only option here that hides nothing — a scrolling row puts the
+       same links behind a gesture there is no affordance for. The row gap is
+       tight so a second row costs as little height as it can. */
+    flex-wrap: wrap;
+    gap: 0.3rem 1.35rem;
     padding: 0.55rem 1rem;
     background: color-mix(in srgb, var(--bond) 90%, transparent);
     backdrop-filter: blur(8px);
@@ -2089,7 +2002,18 @@ a.joke__date:hover { color: var(--ink); }
   /* Back to 1rem: six items abreast, the bar has no width to spare for the
      larger size the side rail uses. */
   .nav a { padding: 0.4rem 0; font-size: 1rem; }
-  .nav a.nav__sub { display: none; }   /* no room in the top bar */
+  /* The bar has no room for hierarchy, so it drops it — but only the part
+     that is decoration. A `subs` entry is a place inside another page and
+     survives being hidden; a grouped page is a page, and hiding it would
+     put five of the nine out of reach on a phone. So the headings go, the
+     fragments go, and every page stays in the row at the same size. */
+  .nav__group { display: none; }
+  .nav a.nav__sub:not(.nav__page) { display: none; }
+  .nav a.nav__page {
+    font-size: 1rem;
+    padding: 0.4rem 0;
+    margin-top: 0;
+  }
   .nav a::before { display: none; }
   .nav a[aria-current] { text-decoration: underline; text-underline-offset: 0.3em; }
   .nav--onsky {
@@ -2097,8 +2021,10 @@ a.joke__date:hover { color: var(--ink); }
     border-bottom-color: rgba(224, 166, 68, 0.2);
   }
   /* Clears the bar, not just the window edge — this is the rule that keeps a
-     deep link from landing underneath it. */
-  .sec[id], .project[id], .close[id] { scroll-margin-top: 3.6rem; }
+     deep link from landing underneath it. Sized for a bar that has wrapped
+     to two rows, because the narrow widths where it does are exactly the
+     ones with least room to spare under it. */
+  .sec[id], .project[id], .close[id] { scroll-margin-top: 5.5rem; }
 
   /* There is no rail to rule beside, so the instrument edge goes away
      entirely rather than standing in the text. Its graduations go with it. */
@@ -2167,11 +2093,6 @@ a.joke__date:hover { color: var(--ink); }
      every narrow screen. Everything in a spread is ordered, the rail last. */
   .spread > * { order: 1; }
   .rail { order: 2; margin-top: 2rem; padding-left: 1rem; border-left: 1px solid var(--band); }
-  /* A contents entry is a name, a line of gloss and a pointer. The rail's
-     2rem drop is sized for a project's margin notes; inside a row two lines
-     tall it opens a gap wider than the entry, and the hairlines stop reading
-     as a list. */
-  .entry .rail { margin-top: 0.9rem; }
   /* Set on .sky, which is where the inner box reads them from. */
   .sky { --inner-pad: 1.5rem; --inner-max: 40rem; }
   .sky__lede br { display: none; }
