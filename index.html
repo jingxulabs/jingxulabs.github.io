@@ -16,7 +16,7 @@
      its own page. A fragment is never sent to the server, so this is the
      only place it can be answered. -->
 <script>(function(h){var m={agentloop:"experimentations.html",appdev:"appdev.html",cabinet:"appdev.html",contact:"contact.html",decisionmodels:"experimentations.html",gameoflife:"appdev.html",humanizedai:"appdev.html",painting:"painting.html",posts:"posts.html",projects:"experimentations.html",questions:"questions.html",reading:"reading.html",techjokes:"techjokes.html",toolselection:"experimentations.html"};var t=m[h.slice(1)];if(t)location.replace(t+h);})(location.hash);</script>
-<link rel="stylesheet" href="styles.css?v=cae4db7f">
+<link rel="stylesheet" href="styles.css?v=b718f213">
 </head>
 <body>
 
@@ -182,6 +182,85 @@
           d="M 0 26 L 100 27.58 L 200 28.99 L 300 30.23 L 400 31.34 L 500 32.32
              L 600 33.18 L 700 33.96 L 800 34.64 L 900 35.25 L 1000 35.78
              L 1100 36.26 L 1200 36.68"/>
+  </svg>
+  <!-- ─────────────────────────── BLUE ICE ───────────────────────────
+       The foot of the night is an ice field, drawn once and shared by
+       every page's close. Three planes of depth in one hue at three
+       strengths: a far ridge barely more than a change in the dark, a
+       mid ridge over it, and tabular bergs near enough to carry a lit
+       top edge and a crevasse or two.
+
+       Tabular, not peaked. A berg that calved from a shelf has a flat
+       top and a straight side, and that is the shape "blue ice" names;
+       the peaks belong to the far ridge, where the eye reads them as
+       distance rather than as mountains.
+
+       The glow is drawn here, inside the figure, rather than set on the
+       close behind it. Deep ice is blue because the light comes through
+       it and not off it, so the glow has to sit under the shapes — but
+       it also has to vanish before the close's bottom edge, or on a
+       window taller than the page that edge meets the root's flat night
+       and draws a line across the screen. Inside the figure one mask
+       governs both: the whole thing dissolves into dark water together.
+
+       The composition sits in the upper half of the viewBox for that
+       reason. Every shape still runs all the way down to y=240: one that
+       stops short leaves a straight edge across the full width wherever
+       the mask has not finished yet, and that is a line, not a shoreline.
+       They are cut by the fade instead, so each thins into the water on
+       its own terms.
+
+       Nothing bright is drawn right of x=940. The index is fixed over
+       that band at every width the index exists at, and a lit berg top
+       under it costs the index its contrast. The right of the field is
+       the far and mid ridges only, which is also why the composition
+       reads left-weighted: the page is text left, index right, and the
+       ice follows it. No colour is written here; every stop is named in
+       styles.css, which is where the night is tuned. -->
+  <svg class="close__ice" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="iceFace" x1="0" y1="0" x2="0" y2="1">
+        <stop class="ice__face-lit"  offset="0"/>
+        <stop class="ice__face-deep" offset="1"/>
+      </linearGradient>
+      <radialGradient id="iceGlow" cx="0.5" cy="0.6" r="0.66">
+        <stop class="ice__glow-in"  offset="0"/>
+        <stop class="ice__glow-mid" offset="0.46"/>
+        <stop class="ice__glow-out" offset="1"/>
+      </radialGradient>
+    </defs>
+
+    <!-- the light inside the ice -->
+    <rect class="ice__glow" x="0" y="0" width="1200" height="240"/>
+
+    <!-- far ridge: distance, read as a change in the dark -->
+    <path class="ice__far" d="M 0 128 L 96 84 L 188 114 L 286 62 L 398 102 L 492 70
+                              L 606 110 L 712 76 L 824 116 L 930 82 L 1046 118
+                              L 1138 90 L 1200 112 L 1200 240 L 0 240 Z"/>
+
+    <!-- mid ridge -->
+    <path class="ice__mid" d="M 0 240 L 0 152 L 128 124 L 236 150 L 352 116 L 470 146
+                              L 588 120 L 706 152 L 828 126 L 946 154 L 1068 130
+                              L 1200 156 L 1200 240 Z"/>
+
+    <!-- near bergs, lit along the top and falling away into the deep -->
+    <path class="ice__near" d="M 60 240 L 60 146 L 196 142 L 212 240 Z"/>
+    <path class="ice__near" d="M 430 240 L 442 134 L 598 130 L 606 240 Z"/>
+    <path class="ice__near" d="M 702 240 L 714 141 L 852 145 L 860 240 Z"/>
+
+    <!-- the sunlit edges: a flat top catches the last of the light -->
+    <path class="ice__edge" vector-effect="non-scaling-stroke" d="M 60 146 L 196 142"/>
+    <path class="ice__edge" vector-effect="non-scaling-stroke" d="M 442 134 L 598 130"/>
+    <path class="ice__edge" vector-effect="non-scaling-stroke" d="M 714 141 L 852 145"/>
+    <path class="ice__edge ice__edge--far" vector-effect="non-scaling-stroke"
+          d="M 286 62 L 398 102"/>
+    <path class="ice__edge ice__edge--far" vector-effect="non-scaling-stroke"
+          d="M 712 76 L 824 116"/>
+
+    <!-- crevasses -->
+    <path class="ice__crev" vector-effect="non-scaling-stroke" d="M 112 144 L 124 240"/>
+    <path class="ice__crev" vector-effect="non-scaling-stroke" d="M 498 132 L 510 240"/>
+    <path class="ice__crev" vector-effect="non-scaling-stroke" d="M 774 144 L 786 240"/>
   </svg>
 
   <div class="spread contact">

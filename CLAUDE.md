@@ -68,6 +68,20 @@ hero.
   - The bar wraps (`flex-wrap`). Nine names have never fitted one row at
     phone width; before, the last of them was clipped against the edge with
     no way to reach it.
+- The close ends in **blue ice** (`src/_close_ice.html`, `.close__ice`): a
+  far ridge, a mid ridge and three lit tabular bergs, over one fade. Three
+  rules keep it from turning into a line across the screen:
+  - **The glow lives inside the figure**, not on `.close`. It has to sit
+    under the shapes and also vanish before the close's bottom edge — on a
+    window taller than the page that edge meets the root's flat night. One
+    mask over both is the only way to get each.
+  - **Every shape runs to y=240** even though the ice is drawn in the top
+    half of the viewBox. A shape that stops short leaves a straight edge
+    across the full width wherever the fade has not finished.
+  - **Nothing bright right of x=940.** The fixed index sits over that band,
+    and a lit berg top under it costs the index its contrast.
+  `.contact`'s bottom padding is sized to clear the field, not to sit under
+  a last line — shrink it and the colophon lands on a berg.
 - The sheet is still: the motion budget is spent in the sky. The one
   exception is the **deck** on the 2027 Calendar Painted in AI page
   (`src/painting.html`, `.deck`), which

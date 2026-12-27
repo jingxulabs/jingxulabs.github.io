@@ -34,6 +34,15 @@
   --star:         #F2EFE6;
   --graphite-sky: #8895A3;
 
+  /* Blue ice. Deep glacial ice is blue because the ice absorbs the red end
+     of what passes through it, so the colour is lit from behind and not
+     reflected: --ice-glow sits under the shapes, never on them. Three
+     strengths of one hue, so the field reads as depth rather than as three
+     different materials. */
+  --ice:      #86D3EC;   /* the body of the ice                     */
+  --ice-lit:  #CDEEFA;   /* a flat top with the last light on it    */
+  --ice-deep: #1F6AA8;   /* where a berg goes down into the water   */
+
   --band:         rgba(156, 107, 47, 0.19);
   --band-sky:     rgba(224, 166, 68, 0.22);
 
@@ -1915,6 +1924,7 @@ a.joke__date:hover { color: var(--ink); }
 .close {
   position: relative;
   background: var(--close-grad);
+  overflow: hidden;
   color: color-mix(in srgb, var(--star) 86%, var(--night));
   padding-top: clamp(7rem, 15vh, 10.5rem);
 }
@@ -1938,6 +1948,62 @@ a.joke__date:hover { color: var(--ink); }
   stroke-linecap: round;
 }
 
+/* ─── blue ice ───
+   The foot of the night. It is pinned to the bottom of the close and
+   stretched, which is right for a field seen edge-on: a wider window shows
+   more ice, not taller ice. Behind everything, so the links and the
+   colophon keep their contrast — hence the z-index pair, which is the only
+   thing standing between the contact block and being painted over by a
+   positioned sibling. */
+.close__ice {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: clamp(190px, 27vh, 330px);
+  pointer-events: none;
+  /* The field dissolves into dark water rather than stopping on an edge.
+     Without it the ice ends on the close's own bottom, and on a window
+     taller than the page that is a hard line against the root's night —
+     which is exactly where the Contact page sits. The glow is inside the
+     figure, so this one fade takes the light with the shapes and the close
+     ends on the same zenith the root is painted. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 64%, transparent 99%);
+          mask-image: linear-gradient(to bottom, #000 64%, transparent 99%);
+}
+.close > .spread { position: relative; z-index: 1; }
+
+.ice__glow { fill: url(#iceGlow); }
+.ice__glow-in  { stop-color: var(--ice); stop-opacity: 0.17; }
+.ice__glow-mid { stop-color: var(--ice); stop-opacity: 0.06; }
+.ice__glow-out { stop-color: var(--ice); stop-opacity: 0; }
+
+.ice__far  { fill: var(--ice); opacity: 0.10; }
+.ice__mid  { fill: var(--ice); opacity: 0.17; }
+.ice__near { fill: url(#iceFace); }
+/* Set here rather than on the <stop>, so the whole palette stays in one
+   file and the night can be retuned without opening a partial. */
+.ice__face-lit  { stop-color: var(--ice);      stop-opacity: 0.46; }
+.ice__face-deep { stop-color: var(--ice-deep); stop-opacity: 0.20; }
+
+.ice__edge {
+  fill: none;
+  stroke: var(--ice-lit);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  opacity: 0.62;
+}
+/* Distance costs light: the far ridge is the same edge, further off. */
+.ice__edge--far { opacity: 0.2; stroke-width: 1; }
+.ice__crev {
+  fill: none;
+  stroke: var(--ice-deep);
+  stroke-width: 1;
+  stroke-linecap: round;
+  opacity: 0.4;
+}
+
 /* The rule stops where the paper stops, so the close carries no graduation:
    there is nothing after it left to measure. */
 .close .sechead::before { display: none; }
@@ -1956,7 +2022,11 @@ a.joke__date:hover { color: var(--ink); }
 
 .contact {
   padding-top: 0;
-  padding-bottom: clamp(5rem, 11vh, 8rem);
+  /* The ice needs the foot of the close to itself. This was 5-8rem, which
+     was the right amount of air under a last line and nowhere near enough
+     to clear a field standing up to 330px tall: the colophon ended up lying
+     across a lit berg, legible only by the z-index keeping it in front. */
+  padding-bottom: clamp(9rem, 25vh, 17rem);
 }
 /* The close carries the same four links on every page, but only the Contact
    page announces them with a heading. Without one the `padding-top: 0` above

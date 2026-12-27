@@ -237,7 +237,8 @@ def render_close(page):
         tag = '<footer class="close close--quiet">'
         middle = ''
     return (read('_close_head.html') + '\n' + tag + '\n'
-            + read('_close_curve.html') + '\n\n'
+            + read('_close_curve.html') + '\n'
+            + read('_close_ice.html') + '\n'
             + middle
             + read('_close_contact.html') + '\n</footer>')
 
