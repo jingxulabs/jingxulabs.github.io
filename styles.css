@@ -572,7 +572,36 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
 .sky__name--small .sky__post { font-size: 0.42em; }
 
 /* ═══════════════ PAPER ═══════════════ */
-.thesis { padding-top: 0; padding-bottom: clamp(4rem, 10vh, 6.5rem); }
+/* The thesis no longer ends the section — the standing block follows it — so
+   this is an internal gap now and not end-of-section air. The air at the foot
+   belongs to the next section's own padding-top, which is why .standing adds
+   none of its own. */
+.thesis   { padding-top: 0; padding-bottom: clamp(2.4rem, 5.5vh, 3.4rem); }
+.standing { padding-top: 0; padding-bottom: 0; }
+
+/* ─── the three questions ───
+   Set as a list because they are one: three of them, asked in that order,
+   and the contents below are an attempt at them. Each takes the rail's own
+   ochre tick, brought into the column — these are the page's three open
+   quantities, and ochre is what this site uses to say so. */
+.asks { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.asks li {
+  position: relative;
+  padding-left: 2.15rem;
+  font-size: var(--t-m);
+  font-weight: 300;
+  line-height: 1.4;
+}
+.asks li + li { margin-top: 0.68rem; }
+.asks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 18px;
+  height: 2px;
+  background: var(--ochre);
+}
 .lede-para {
   font-size: var(--t-m);
   font-weight: 300;
@@ -594,6 +623,81 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
   padding: 0.04em 0.07em 0 0;
   color: var(--ink);
 }
+
+/* ═══════════════ CONTENTS ═══════════════
+   A numbered index of what the site is for, which is deliberately not the
+   same list as the index on the right: that one points at pages, this one
+   points at subjects, and a subject can be spread over four pages or over
+   none yet. The number is reading order and nothing else — it makes no
+   claim about which matters most.
+
+   Two of the six have nothing behind them yet. They are listed anyway, with
+   the margin saying so plainly and no link under them, because a contents
+   page that quietly omits what has not been written is one you cannot read
+   a count off. The count in the section head is that readout: 6 and 4.
+
+   The entries are ruled, not graduated. The margin rule's ticks mean section
+   and project; six more of them here would turn an instrument into a
+   decoration. */
+.contents { list-style: none; margin: 0; padding: 0; }
+
+.entry {
+  align-items: start;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 13%, transparent);
+  padding-top: clamp(1.5rem, 3.2vh, 2.1rem);
+  padding-bottom: clamp(1.5rem, 3.2vh, 2.1rem);
+}
+.entry:last-child { border-bottom: 1px solid color-mix(in srgb, var(--ink) 13%, transparent); }
+
+/* The numeral hangs beside the name and the gloss tucks under it, so the two
+   lines of an entry share one left edge and the number stands outside it.
+   A grid rather than an indent: the numeral is mono and the name is not, so
+   there is no em value that would keep them aligned at every size. */
+.entry > .col {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.95rem;
+  align-items: baseline;
+}
+.entry__num {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  font-size: var(--t-s);
+  color: var(--graphite);
+}
+.entry__name {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font-size: var(--t-m);
+  font-weight: 500;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.entry__gloss {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0.42rem 0 0;
+  color: color-mix(in srgb, var(--ink) 80%, var(--bond));
+  text-wrap: pretty;
+}
+
+/* Where the subject actually lives. One entry carries four pages, so the
+   links stack; the margin is the site's place for a pointer, and this keeps
+   the entry itself a statement of subject rather than a button. */
+.entry__to {
+  font-family: "Archivo Narrow", "Arial Narrow", sans-serif;
+  font-size: var(--t-s);
+  line-height: 1.45;
+  color: var(--graphite);
+  margin: 0.22rem 0 0;
+}
+.entry__to a { display: block; }
+.entry__to a + a { margin-top: 0.3rem; }
+/* Nothing to point at yet, said in the margin's own voice and not dressed up
+   as a link that would go nowhere. */
+.entry__to--none { color: color-mix(in srgb, var(--graphite) 78%, var(--bond)); font-style: italic; }
 
 /* The single structural device: one rule, one job — separating entries. */
 .project { border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
@@ -2034,6 +2138,11 @@ a.joke__date:hover { color: var(--ink); }
      every narrow screen. Everything in a spread is ordered, the rail last. */
   .spread > * { order: 1; }
   .rail { order: 2; margin-top: 2rem; padding-left: 1rem; border-left: 1px solid var(--band); }
+  /* A contents entry is a name, a line of gloss and a pointer. The rail's
+     2rem drop is sized for a project's margin notes; inside a row two lines
+     tall it opens a gap wider than the entry, and the hairlines stop reading
+     as a list. */
+  .entry .rail { margin-top: 0.9rem; }
   /* Set on .sky, which is where the inner box reads them from. */
   .sky { --inner-pad: 1.5rem; --inner-max: 40rem; }
   .sky__lede br { display: none; }

@@ -49,6 +49,15 @@ hero.
   bar at ≤860px. The current page's entry is marked `aria-current="page"` at
   build time; `main.js`'s scroll-spy writes `true` within a page. CSS matches
   on the attribute's presence, so neither needs to know about the other.
+- The home page carries a second list, the **Contents** section
+  (`ol.contents`, `src/overview.html`): six numbered subjects, each with a
+  gloss and, in the margin, the page or pages it lives on. It is *not*
+  generated from `PAGES` and it is not the nav — the nav points at pages,
+  this points at subjects, and one subject can span four pages or none. Two
+  of the six have no page yet and say so instead of linking. **Adding or
+  renaming a page means editing this list by hand**, including the
+  `6 sections, 4 written` count in its head; `--check` proves the links
+  resolve but cannot know the list is complete.
 - The sheet is still: the motion budget is spent in the sky. The one
   exception is the **deck** on the Painting in AI page (`.deck`), which
   plays on its own until the reader presses Pause — or any other control,
