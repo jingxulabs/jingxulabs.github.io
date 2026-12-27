@@ -68,7 +68,7 @@ PAGES = [
                     'generated prose, a council of models answering as one, and two '
                     'models running a colony each.',
         subs=[dict(label='HumanizedAI', id='humanizedai'),
-              dict(label='Cabinet', id='cabinet'),
+              dict(label='Personal Decision Intelligence', id='cabinet'),
               dict(label='The Game Of Life', id='gameoflife')],
     ),
     dict(
