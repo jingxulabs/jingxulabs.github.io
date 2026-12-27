@@ -3,7 +3,7 @@
     <div class="spread sechead">
       <div class="rail">
         <!-- COPY -->
-        <p class="sechead__count"><span class="num">6</span> books</p>
+        <p class="sechead__count"><span class="num">7</span> books</p>
         <p class="sechead__gloss">What I mean to read next year.</p>
       </div>
       <div class="col">
@@ -13,14 +13,33 @@
 
       <div class="spread books-section">
     <aside class="rail">
-      <p class="rail__note"><span class="tick"></span>Six books, in the order I mean to read them.</p>
+      <p class="rail__note"><span class="tick"></span>Seven books, in the order I mean to read them.</p>
       <p class="rail__note"><span class="tick"></span>Each title links to its Open Library entry, which is also where the
-        covers are served from. Where Open Library has no scan, the plate is
+        covers are served from. Maxwell points at an edition rather than a
+        work, because the work record there carries another book&rsquo;s title. Where Open Library has no scan, the plate is
         drawn here instead.</p>
     </aside>
 
     <div class="col">
       <ol class="books">
+        <li class="book">
+          <span class="book__cover">
+            <span class="book__plate" aria-hidden="true">
+              <span class="book__plate-t">The 16 Undeniable Laws of Communication</span>
+              <span class="book__plate-a">Maxwell</span>
+            </span>
+            <img src="https://covers.openlibrary.org/b/id/14369730-M.jpg" alt="" loading="lazy" width="180" height="270" onerror="this.hidden=true">
+          </span>
+          <div>
+            <!-- The edition, not the work. Open Library files this one under a
+                 work record it has titled "Maxwell Way on Leadership", which is
+                 a different book; the edition is the only entry there that
+                 names it correctly. -->
+            <a class="book__title" href="https://openlibrary.org/books/OL38449571M">The 16 Undeniable Laws of Communication</a>
+            <p class="book__sub">Apply Them and Make the Most of Your Message</p>
+            <p class="book__by">John C. Maxwell <span class="book__yr num">2023</span></p>
+          </div>
+        </li>
         <li class="book">
           <span class="book__cover">
             <span class="book__plate" aria-hidden="true">

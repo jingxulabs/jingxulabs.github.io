@@ -92,7 +92,8 @@ PAGES = [
         id='reading', hero='band',
         group='The Cabinet of Curiosity',
         title='2027 Reading List — Jing Xu',
-        description='Six books for 2027: Garc\u00eda M\u00e1rquez on solitude, Christensen '
+        description='Seven books for 2027: Maxwell on communication, '
+                    'Garc\u00eda M\u00e1rquez on solitude, Christensen '
                     'on disruption, Horowitz on culture, Bostrom on '
                     'superintelligence, Dixon on the next internet and Silver '
                     'on risk.',
