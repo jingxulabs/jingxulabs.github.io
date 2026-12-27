@@ -24,7 +24,11 @@ Edit the partial and rebuild.
 - `src/<slug>.html` — one page's sections, verbatim
 - `PAGES` in `build.py` — the manifest the nav is rendered from, and the only
   place a page's title, description, label, group or sub-items are written
-  down. A label is escaped at render time, so `&` is written plainly here
+  down, and its order here is the index's order. A label is escaped at
+  render time, so `&` is written plainly here. Labels are **Title Case**;
+  product names (ToolSelection, HumanizedAI, The Game Of Life) keep their
+  own spelling, and a label must not drift from the heading of the page it
+  opens — renaming one means renaming both
 
 `styles.css` and `main.js` are hand-edited as normal. Their `?v=` query is a
 content hash stamped by the build, so **do not bump it by hand**; `--check`
@@ -65,7 +69,8 @@ hero.
     phone width; before, the last of them was clipped against the edge with
     no way to reach it.
 - The sheet is still: the motion budget is spent in the sky. The one
-  exception is the **deck** on the Painting in AI page (`.deck`), which
+  exception is the **deck** on the 2027 Calendar Painted in AI page
+  (`src/painting.html`, `.deck`), which
   plays on its own until the reader presses Pause — or any other control,
   since asking for a plate is asking to look at it. Pause keeps its name in
   both states and says which one it is in with ink and `aria-pressed`,

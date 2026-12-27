@@ -58,7 +58,7 @@ PAGES = [
                     'on the same 32 policy decisions.',
         subs=[dict(label='ToolSelection', id='toolselection'),
               dict(label='AgentLoop vs Workflow', id='agentloop'),
-              dict(label='DecisionModels on investment', id='decisionmodels')],
+              dict(label='DecisionModels on Investment', id='decisionmodels')],
     ),
     dict(
         slug='appdev', out='appdev.html',
@@ -80,18 +80,18 @@ PAGES = [
     ),
     dict(
         slug='questions', out='questions.html',
-        label='Questions only God knows', id='questions', hero='band',
+        label='Questions Only God Knows', id='questions', hero='band',
         group='The Cabinet of Curiosity',
-        title='Questions only God knows the answer — Jing Xu',
+        title='Questions Only God Knows the Answer — Jing Xu',
         description='Five dialogues put to the one reader who would need no method: '
                     'on artificial intelligence, probability, life, data and time.',
         subs=[],
     ),
     dict(
-        slug='reading', out='reading.html', label='2027 reading list',
+        slug='reading', out='reading.html', label='2027 Reading List',
         id='reading', hero='band',
         group='The Cabinet of Curiosity',
-        title='2027 reading list — Jing Xu',
+        title='2027 Reading List — Jing Xu',
         description='Six books for 2027: Garc\u00eda M\u00e1rquez on solitude, Christensen '
                     'on disruption, Horowitz on culture, Bostrom on '
                     'superintelligence, Dixon on the next internet and Silver '
@@ -99,18 +99,10 @@ PAGES = [
         subs=[],
     ),
     dict(
-        slug='techjokes', out='techjokes.html', label='Tech jokes', id='techjokes',
-        hero='band',
-        group='The Cabinet of Curiosity',
-        title='Tech jokes — Jing Xu',
-        description='Jokes that only land if you have shipped something.',
-        subs=[],
-    ),
-    dict(
-        slug='painting', out='painting.html', label='Painting in AI',
+        slug='painting', out='painting.html', label='2027 Calendar Painted in AI',
         id='painting', hero='band',
         group='The Cabinet of Curiosity',
-        title='Painting in AI — Jing Xu',
+        title='2027 Calendar Painted in AI — Jing Xu',
         description='Music is the poetry of sound and painting is the poetry of '
                     'sight. A calendar of twelve generated plates, January to '
                     'December: Antarctic ice, an aurora, open water, a rainy '
@@ -118,6 +110,14 @@ PAGES = [
                     'lavender in July, a treehouse under August stars, an '
                     'autumn valley in wash and then in oils, and snow outside '
                     'a lit window.',
+        subs=[],
+    ),
+    dict(
+        slug='techjokes', out='techjokes.html', label='Tech Jokes', id='techjokes',
+        hero='band',
+        group='The Cabinet of Curiosity',
+        title='Tech Jokes — Jing Xu',
+        description='Jokes that only land if you have shipped something.',
         subs=[],
     ),
     dict(
