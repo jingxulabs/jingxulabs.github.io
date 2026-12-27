@@ -683,6 +683,35 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
   text-wrap: pretty;
 }
 
+/* The named work inside a subject, deep-linked so the reader lands on the
+   piece and not on the page it sits in. Only two entries have any: a part is
+   a section within one page, which is exactly what `subs` means in PAGES, so
+   this list and the nav's indented items are the same three names twice.
+   Four separate pages are not parts of anything — those stay in the margin,
+   which is the column that answers "which page", not "what is on it".
+
+   The separator is a ::before on the list item, never inside the anchor, so
+   a stray middot can never become part of the click target. */
+.entry__parts {
+  grid-column: 2;
+  grid-row: 3;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.7rem;
+  row-gap: 0.25rem;
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  font-family: "Archivo Narrow", "Arial Narrow", sans-serif;
+  font-size: var(--t-s);
+  line-height: 1.4;
+}
+.entry__parts li + li::before {
+  content: "\00B7";
+  margin-right: 0.7rem;
+  color: color-mix(in srgb, var(--graphite) 60%, var(--bond));
+}
+
 /* Where the subject actually lives. One entry carries four pages, so the
    links stack; the margin is the site's place for a pointer, and this keeps
    the entry itself a statement of subject rather than a button. */

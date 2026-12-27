@@ -54,10 +54,12 @@ hero.
   gloss and, in the margin, the page or pages it lives on. It is *not*
   generated from `PAGES` and it is not the nav — the nav points at pages,
   this points at subjects, and one subject can span four pages or none. Two
-  of the six have no page yet and say so instead of linking. **Adding or
-  renaming a page means editing this list by hand**, including the
-  `6 sections, 4 written` count in its head; `--check` proves the links
-  resolve but cannot know the list is complete.
+  of the six have no page yet and say so instead of linking. Entries 02 and
+  03 also carry `ul.entry__parts`, the named work inside the page, deep-linked
+  — the same three names the nav's `subs` render, written a second time.
+  **Adding or renaming a page or a sub-item means editing this list by
+  hand**, including the `6 sections, 4 written` count in its head; `--check`
+  proves every link resolves but cannot know the list is complete.
 - The sheet is still: the motion budget is spent in the sky. The one
   exception is the **deck** on the Painting in AI page (`.deck`), which
   plays on its own until the reader presses Pause — or any other control,
