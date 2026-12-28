@@ -29,6 +29,17 @@
   --night:        #0A0E1A;   /* the mid stop, and the flat stand-in    */
   --night-mid:    #121828;   /* two thirds down                       */
   --night-haze:   #1F2739;   /* haze on the horizon — the light end    */
+
+  /* The close is night too, but it is not the sky: it has no stars in it
+     and a sea under it, and it stayed blue when the sky went black. So it
+     is no longer graded from the four stops above — these three are the
+     night as it was before the sky was blackened, kept here because the
+     water, the sand and the one warm shell are all tuned against them.
+     The close is the surface those live in, and it is the surface that
+     decides. */
+  --close-deep:   #17295E;   /* the foot of the page                   */
+  --close-mid:    #21376F;   /* and the mix partner for its own text   */
+  --close-high:   #2C4578;   /* where it opens, under the paper        */
   --bond:         #EDF0EF;   /* page ground — cool preprint paper     */
   --ink:          #18222E;   /* body text, the single rule            */
   --graphite:     #59666F;   /* margin rail only                      */
@@ -58,19 +69,17 @@
      into the canvas; not one of them is written down a second time over
      there, so the sea is retuned here.
 
-     Brought down when the night went black, and for the first sentence
-     above: against a near-black sky the old water was lighter than the
-     air over it, which read as a lit slab laid on the page rather than as
-     a sea, and the figure's top mask had a visible step in it instead of
-     a dissolve. The bodies and the sand lose most of their lightness; the
-     crest light, the foam, the shell and the crab keep theirs, because
-     those are the things the night is meant to be dark for. */
-  --sea-deep: #050B1C;   /* open water, darker than the night on it */
-  --sea:      #10203F;   /* the face of a swell                     */
-  --sea-lit:  #7FB4DC;   /* light coming through the back of a crest*/
-  --foam:     #DFEEF8;   /* the break, the wash, the high-water line*/
-  --sand:     #262a44;   /* dry sand, a lift off the night          */
-  --sand-wet: #121a33;   /* where the sea has just been             */
+     The first sentence is why these did not follow the sky to black. The
+     close kept its blue, so the water still has a blue night over it to
+     be darker than; taken down to match a black sky they were right
+     against that sky and wrong against the close they actually sit in,
+     which is the surface that decides. */
+  --sea-deep: #0F1E47;   /* open water, darker than the night on it */
+  --sea:      #27447D;   /* the face of a swell                     */
+  --sea-lit:  #8CC0E4;   /* light coming through the back of a crest*/
+  --foam:     #E8F4FC;   /* the break, the wash, the high-water line*/
+  --sand:     #5C5E88;   /* dry sand, a lift off the night          */
+  --sand-wet: #26355F;   /* where the sea has just been             */
   --shell:    #EFE2C8;   /* what the wave brought in                */
   --crab:     #CE8B50;   /* and what walked out of it               */
 
@@ -81,11 +90,11 @@
      indigo out to a cold green-blue. Each wave's crest is this mixed three
      parts toward --sea-lit, which is the one derivation main.js is allowed
      to make: it is still reading the tones from here, not inventing them. */
-  --wave-1:   #10234A;
-  --wave-2:   #163256;
-  --wave-3:   #194162;
-  --wave-4:   #21526B;
-  --wave-5:   #2E6478;
+  --wave-1:   #1C3C78;
+  --wave-2:   #27558F;
+  --wave-3:   #2A6E9E;
+  --wave-4:   #3789A9;
+  --wave-5:   #4FA2BE;
 
   --band:         rgba(156, 107, 47, 0.19);
   --band-sky:     rgba(224, 166, 68, 0.22);
@@ -121,16 +130,26 @@
                  var(--night-zenith)  0%,
                  var(--night)        60%,
                  var(--night-mid)   100%);
-  /* The close picks up where the band leaves off and keeps going down: it
-     opens on the mid tone and deepens to the zenith at the foot of the page.
-     It starts on the band's last stop on purpose — the Contact page is a
-     band and a close with no paper between them, so those two edges meet,
-     and any step there would draw a line across the page. The haze is not
-     used here: it is the horizon's, and the close has no horizon. */
+  /* The close opens on its own high tone and deepens to its own deep one
+     at the foot of the page. On nine pages of ten it opens against the
+     paper, which is an edge already and wants no blend. */
   --close-grad: linear-gradient(to top,
-                  var(--night-zenith)  0%,
-                  var(--night)        55%,
-                  var(--night-mid)   100%);
+                  var(--close-deep)   0%,
+                  var(--close-mid)   55%,
+                  var(--close-high) 100%);
+  /* The tenth is the Contact page, which is a band and a close with no
+     paper between them, so there the two nights meet directly. They no
+     longer share a stop to meet on — the band is black and the close is
+     not — so the junction is made rather than inherited: the last 9%
+     carries the blue back to the band's final stop, long enough to be a
+     fade and not the line a step would draw across the page. Scoped to
+     the landmark, because the landmark is already the one thing that
+     says which page this is. */
+  --close-grad-band: linear-gradient(to top,
+                  var(--close-deep)   0%,
+                  var(--close-mid)   55%,
+                  var(--close-high)  91%,
+                  var(--night-mid)  100%);
 
   /* 1.25 major third. Broken in exactly one place: the name.
      The top two steps exist so a section name can reach display scale: the
@@ -2009,8 +2028,21 @@ a.joke__date:hover { color: var(--ink); }
   position: relative;
   background: var(--close-grad);
   overflow: hidden;
-  color: color-mix(in srgb, var(--star) 86%, var(--night));
+  color: color-mix(in srgb, var(--star) 86%, var(--close-mid));
   padding-top: clamp(5rem, 11vh, 7.5rem);
+  /* The night under the close. `html` is the sky's zenith, for the
+     overscroll above the hero, and the two are no longer one colour: on a
+     window taller than the page that black showed as a band beneath a blue
+     close, and the sea's bottom mask dissolved into the wrong night. A
+     shadow rather than an element, so it costs no layout, and it is not
+     clipped by this element's own `overflow: hidden` because an element
+     never clips its own shadow. Offset and spread are the same 100vh on
+     purpose: that puts the shadow's top edge exactly on the close's own
+     top, so it fills every pixel below the close and none above it. The
+     offset alone would start the block a full window lower than the gap
+     it is meant to cover. A shadow adds nothing to scrollable overflow,
+     so neither axis gains a scrollbar from it. */
+  box-shadow: 0 100vh 0 100vh var(--close-deep);
 }
 
 /* ─── the sea ───
@@ -2020,6 +2052,8 @@ a.joke__date:hover { color: var(--ink); }
    the colophon keep their contrast — hence the z-index pair, which is the
    only thing standing between the contact block and being painted over by a
    positioned sibling. */
+.close#contact { background: var(--close-grad-band); }
+
 .sea {
   position: absolute;
   bottom: 0;
