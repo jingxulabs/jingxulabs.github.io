@@ -5,23 +5,30 @@
 
 :root {
   /* One ink hue at two values, plus two accents with separate jobs. */
-  /* The night, darkest overhead to lightest on the horizon. None of the four
-     is near black on purpose: the first draft ran #090E1E to #1E3152, which
-     graded correctly and still read as a black rectangle, because the top
-     half of a 100svh hero never rose above a brightest channel of 40/255.
-     A night sky photographs blue; these are blue at every stop.
+  /* The night, darkest overhead to lightest on the horizon. It is black
+     now, which is a reversal: this ran navy for two drafts, on the
+     argument that a night sky photographs blue and that a dark sky reads
+     as a black rectangle rather than as a sky. The second half of that is
+     still true and is answered here the way it was answered then, by
+     grading rather than by lifting. Four stops over a near-black range
+     still give the hero a top and a bottom, and the trace of blue left in
+     each keeps it a sky and not a void.
 
-     Lifted a second time, and saturated with it: the first lift fixed the
-     100svh hero but left the 8-12rem band, which only ever shows the top two
-     stops, still reading as a dark navy strip. Each stop gains ~6 points of
-     lightness and the deep end ~10 of saturation, so the band is blue rather
-     than nearly black. The ceiling is the close, not the band: --graphite-sky
-     sets the gloss and the rail note on --night-mid, so that stop cannot go
-     past 3:1 against it. It sits at 3.08. Check it before lifting again. */
-  --night-zenith: #17295E;   /* straight up, where the sky is deepest  */
-  --night:        #21376F;   /* the mid stop, and the flat stand-in    */
-  --night-mid:    #2C4578;   /* two thirds down                       */
-  --night-haze:   #3B5A93;   /* haze on the horizon — the light end    */
+     What is bought is the stars. --star is near-white and was sitting on
+     navy; on this it carries about 18:1, so the field reads as a field
+     rather than as flecks on a blue wall, and the ochre airglow at the
+     horizon finally has something to be brighter than.
+
+     The old ceiling is gone with the navy: --graphite-sky sets the gloss
+     and the rail note on --night-mid, and that pair was down at 3.08:1,
+     which is why the stops could not be lifted further. Darkening moves
+     the other way, so it now holds 5.8:1. Every star- and
+     graphite-on-night pairing in this file gains the same way, because
+     all of them darken the ground faster than the mark. */
+  --night-zenith: #04060C;   /* straight up, where the sky is deepest  */
+  --night:        #0A0E1A;   /* the mid stop, and the flat stand-in    */
+  --night-mid:    #121828;   /* two thirds down                       */
+  --night-haze:   #1F2739;   /* haze on the horizon — the light end    */
   --bond:         #EDF0EF;   /* page ground — cool preprint paper     */
   --ink:          #18222E;   /* body text, the single rule            */
   --graphite:     #59666F;   /* margin rail only                      */
@@ -49,13 +56,21 @@
 
      main.js reads all eight of these with getComputedStyle and paints them
      into the canvas; not one of them is written down a second time over
-     there, so the sea is retuned here. */
-  --sea-deep: #0F1E47;   /* open water, darker than the night on it */
-  --sea:      #27447D;   /* the face of a swell                     */
-  --sea-lit:  #8CC0E4;   /* light coming through the back of a crest*/
-  --foam:     #E8F4FC;   /* the break, the wash, the high-water line*/
-  --sand:     #5C5E88;   /* dry sand, a lift off the night          */
-  --sand-wet: #26355F;   /* where the sea has just been             */
+     there, so the sea is retuned here.
+
+     Brought down when the night went black, and for the first sentence
+     above: against a near-black sky the old water was lighter than the
+     air over it, which read as a lit slab laid on the page rather than as
+     a sea, and the figure's top mask had a visible step in it instead of
+     a dissolve. The bodies and the sand lose most of their lightness; the
+     crest light, the foam, the shell and the crab keep theirs, because
+     those are the things the night is meant to be dark for. */
+  --sea-deep: #050B1C;   /* open water, darker than the night on it */
+  --sea:      #10203F;   /* the face of a swell                     */
+  --sea-lit:  #7FB4DC;   /* light coming through the back of a crest*/
+  --foam:     #DFEEF8;   /* the break, the wash, the high-water line*/
+  --sand:     #262a44;   /* dry sand, a lift off the night          */
+  --sand-wet: #121a33;   /* where the sea has just been             */
   --shell:    #EFE2C8;   /* what the wave brought in                */
   --crab:     #CE8B50;   /* and what walked out of it               */
 
@@ -66,11 +81,11 @@
      indigo out to a cold green-blue. Each wave's crest is this mixed three
      parts toward --sea-lit, which is the one derivation main.js is allowed
      to make: it is still reading the tones from here, not inventing them. */
-  --wave-1:   #1C3C78;
-  --wave-2:   #27558F;
-  --wave-3:   #2A6E9E;
-  --wave-4:   #3789A9;
-  --wave-5:   #4FA2BE;
+  --wave-1:   #10234A;
+  --wave-2:   #163256;
+  --wave-3:   #194162;
+  --wave-4:   #21526B;
+  --wave-5:   #2E6478;
 
   --band:         rgba(156, 107, 47, 0.19);
   --band-sky:     rgba(224, 166, 68, 0.22);
