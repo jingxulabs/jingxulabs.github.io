@@ -324,20 +324,22 @@ html { scroll-behavior: smooth; }
 .nav a[aria-current]::before { opacity: 1; }
 
 /* A heading in the index that is not a link, because there is no page under
-   it to open. It is set in full ink: a heading is the strongest thing in
-   the list it heads, and anything lighter than its own entries read as a
-   disabled link rather than as a name, which is the opposite of what it
-   is. What marks it as not-a-link is that it never takes the ochre tick
-   and never answers to hover, not that it is faded. */
+   it to open. It is set at the same size and the same weight of colour as a
+   top-level page entry: set in full ink it was the brightest thing in the
+   list, brighter than the page you were actually on, and the index read as
+   two different inks rather than one list. What marks it as not-a-link is
+   that it never takes the ochre tick and never answers to hover, not that
+   it is louder. Full ink is left to `[aria-current]`, so the only entry
+   standing out is the one you are reading. */
 .nav__group {
   font-family: "Archivo Narrow", "Arial Narrow", sans-serif;
   font-size: 1.125rem;
   line-height: 1.2;
-  color: var(--ink);
+  color: color-mix(in srgb, var(--graphite) 55%, var(--ink));
   margin: 0;
   padding: 0.5rem 0 0.5rem 1.9rem;
 }
-.nav--onsky .nav__group { color: var(--star); }
+.nav--onsky .nav__group { color: color-mix(in srgb, var(--graphite-sky) 55%, var(--star)); }
 
 /* A project hangs under its section, set smaller and indented under it. The
    indent is the hierarchy now, so it is measured from the left edge the whole
