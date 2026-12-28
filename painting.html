@@ -12,7 +12,7 @@
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2321376F'/%3E%3Cpath d='M3 8 C12 22, 18 25, 29 25' stroke='%23E0A644' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://jingxulabs.github.io/painting.html">
-<link rel="stylesheet" href="styles.css?v=b718f213">
+<link rel="stylesheet" href="styles.css?v=a3c4ffc7">
 </head>
 <body class="page--band">
 
@@ -336,105 +336,112 @@
 </main>
 
 <!-- ───────────────────────── THE CLOSE ─────────────────────────
-     Night again, and the same curve much later: flat against the dashed
-     asymptote it is approaching and has not reached. The hero's uncertainty
-     band spans 25.4 units; by here it has closed, so there is no band to
-     draw. Outside <main> so the night bleeds the full width. -->
+     Night again, and under it the water. Every page ends on the same
+     shore: one wave after another, and now and then something the sea
+     carries in and leaves above the line. Outside <main> so the night
+     bleeds the full width. -->
 <footer class="close close--quiet">
-  <svg class="close__curve" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true">
-    <!-- The value being estimated. Dashed, and never touched. -->
-    <path class="close__asym" vector-effect="non-scaling-stroke" d="M 0 40 L 1200 40"/>
-    <!-- y = 40 - 14e^(-0.0012x): the horizon's decay, sampled far enough along
-         that it has almost, but not quite, arrived. It descends onto its
-         asymptote the same way the hero's does, which is why the sign is
-         negative here — the curve falls toward the line, never up to it.
-         The decay constant is the one free parameter, and it is set by eye at
-         the right-hand edge: any faster and the last third of the curve lies
-         on the dashed line, which is the one thing it must not do. -->
-    <path class="close__line" vector-effect="non-scaling-stroke"
-          d="M 0 26 L 100 27.58 L 200 28.99 L 300 30.23 L 400 31.34 L 500 32.32
-             L 600 33.18 L 700 33.96 L 800 34.64 L 900 35.25 L 1000 35.78
-             L 1100 36.26 L 1200 36.68"/>
-  </svg>
-  <!-- ─────────────────────────── BLUE ICE ───────────────────────────
-       The foot of the night is an ice field, drawn once and shared by
-       every page's close. Three planes of depth in one hue at three
-       strengths: a far ridge barely more than a change in the dark, a
-       mid ridge over it, and tabular bergs near enough to carry a lit
-       top edge and a crevasse or two.
+  <!-- ─────────────────────────── THE SEA ───────────────────────────
+       The foot of the night is a shore, drawn once and shared by every
+       page's close. It is a canvas rather than a figure of fixed shapes,
+       because what is being drawn is a sequence and not a scene: a swell
+       lifts out of the dark at the top, steepens as the water shallows,
+       falls over along a line a little past half way down, and runs up
+       the sand as a film of foam that drains back and leaves the sand
+       wet behind it. Then the next one, and the next after that.
 
-       Tabular, not peaked. A berg that calved from a shelf has a flat
-       top and a straight side, and that is the shape "blue ice" names;
-       the peaks belong to the far ridge, where the eye reads them as
-       distance rather than as mountains.
+       Now and then a wave carries something in. The wash sets a shell
+       down at its own high-water mark and drains out from under it; the
+       shell lies there a moment, tips open, and a crab comes out and
+       walks off sideways into the dark at the left of the field,
+       printing the wet sand as it goes. A later wave takes the empty
+       shell back out, and the field is only water again until the next
+       one. None of that is scripted frame by frame: the wave decides
+       where its own wash stops, and the shell is left wherever that was.
 
-       The glow is drawn here, inside the figure, rather than set on the
-       close behind it. Deep ice is blue because the light comes through
-       it and not off it, so the glow has to sit under the shapes — but
-       it also has to vanish before the close's bottom edge, or on a
-       window taller than the page that edge meets the root's flat night
-       and draws a line across the screen. Inside the figure one mask
-       governs both: the whole thing dissolves into dark water together.
+       Three rules, two of them inherited from the ice that stood here
+       before it and kept for the same reasons:
 
-       The composition sits in the upper half of the viewBox for that
-       reason. Every shape still runs all the way down to y=240: one that
-       stops short leaves a straight edge across the full width wherever
-       the mask has not finished yet, and that is a line, not a shoreline.
-       They are cut by the fade instead, so each thins into the water on
-       its own terms.
+       * The figure dissolves at both ends. The top is open water that
+         has to become night with no seam in it, and the bottom is the
+         close's own bottom edge, which on a window taller than the page
+         meets the root's flat night. One mask over the whole figure is
+         the only way to get both, and it is in styles.css.
+       * Nothing bright right of about two thirds of the width. The index
+         is fixed over that band, and foam is the brightest thing on the
+         page. Rather than compose around it, the field is erased into
+         the dark on a long horizontal gradient, which reads as the shore
+         running off into the night and costs the index nothing.
+       * No colour is written in main.js. Every tone is a custom property
+         in styles.css, read once at startup, which is where the night is
+         tuned.
 
-       Nothing bright is drawn right of x=940. The index is fixed over
-       that band at every width the index exists at, and a lit berg top
-       under it costs the index its contrast. The right of the field is
-       the far and mid ridges only, which is also why the composition
-       reads left-weighted: the page is text left, index right, and the
-       ice follows it. No colour is written here; every stop is named in
-       styles.css, which is where the night is tuned. -->
-  <svg class="close__ice" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true">
-    <defs>
-      <linearGradient id="iceFace" x1="0" y1="0" x2="0" y2="1">
-        <stop class="ice__face-lit"  offset="0"/>
-        <stop class="ice__face-deep" offset="1"/>
-      </linearGradient>
-      <radialGradient id="iceGlow" cx="0.5" cy="0.6" r="0.66">
-        <stop class="ice__glow-in"  offset="0"/>
-        <stop class="ice__glow-mid" offset="0.46"/>
-        <stop class="ice__glow-out" offset="1"/>
-      </radialGradient>
-    </defs>
+       The still below is what stands in when there is no script to run
+       the sea, and when the reader has asked for less motion: the same
+       shore a moment after a wave, the shell already open and the crab
+       already out of it. main.js marks the figure `data-live` when it
+       takes the canvas over, and that is what puts the still away — an
+       attribute rather than a `scripting` query, because the two have to
+       agree at the one instant the script starts, and only the script
+       knows when that is. The stretched half and the cast are separate
+       elements on purpose: water and sand are a field seen edge-on and
+       want a wider window to show more shore, but a shell stretched to
+       1.7 times its width is a dinner plate. -->
+  <figure class="sea" aria-hidden="true">
+    <canvas class="sea__canvas"></canvas>
 
-    <!-- the light inside the ice -->
-    <rect class="ice__glow" x="0" y="0" width="1200" height="240"/>
+    <svg class="sea__still" viewBox="0 0 1200 240" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="seaWater" x1="0" y1="0" x2="0" y2="1">
+          <stop class="sea__far"  offset="0"/>
+          <stop class="sea__near" offset="1"/>
+        </linearGradient>
+        <linearGradient id="seaSand" x1="0" y1="0" x2="0" y2="1">
+          <stop class="sea__wet" offset="0"/>
+          <stop class="sea__dry" offset="1"/>
+        </linearGradient>
+      </defs>
 
-    <!-- far ridge: distance, read as a change in the dark -->
-    <path class="ice__far" d="M 0 128 L 96 84 L 188 114 L 286 62 L 398 102 L 492 70
-                              L 606 110 L 712 76 L 824 116 L 930 82 L 1046 118
-                              L 1138 90 L 1200 112 L 1200 240 L 0 240 Z"/>
+      <!-- Open water. Every shape here runs to y=240 for the ice's old
+           reason: one that stops short leaves a straight edge across the
+           full width wherever the mask has not finished. -->
+      <rect class="sea__sheet" x="0" y="0" width="1200" height="240"/>
 
-    <!-- mid ridge -->
-    <path class="ice__mid" d="M 0 240 L 0 152 L 128 124 L 236 150 L 352 116 L 470 146
-                              L 588 120 L 706 152 L 828 126 L 946 154 L 1068 130
-                              L 1200 156 L 1200 240 Z"/>
+      <!-- Three swells, further off the higher they sit. -->
+      <path class="sea__swell sea__swell--far" d="M 0 62 C 150 54 250 70 400 62 C 550 54 650 70 800 62 C 950 54 1060 70 1200 61"/>
+      <path class="sea__swell" d="M 0 96 C 160 86 280 106 440 95 C 600 84 700 105 860 95 C 1000 86 1090 104 1200 95"/>
+      <path class="sea__swell sea__swell--near" d="M 0 132 C 140 120 260 144 420 131 C 580 118 690 142 850 130 C 990 120 1080 141 1200 131"/>
 
-    <!-- near bergs, lit along the top and falling away into the deep -->
-    <path class="ice__near" d="M 60 240 L 60 146 L 196 142 L 212 240 Z"/>
-    <path class="ice__near" d="M 430 240 L 442 134 L 598 130 L 606 240 Z"/>
-    <path class="ice__near" d="M 702 240 L 714 141 L 852 145 L 860 240 Z"/>
+      <!-- Sand, with the band the last wave had still dark on it. Its top
+           edge is the waterline and so it is a curve: ruled flat, the beach
+           draws a line across the full width, which is the fault every shape
+           here runs to y=240 to avoid. -->
+      <path class="sea__beach" d="M 0 150 C 140 143 260 159 420 150 C 580 141 700 158 860 149
+                                  C 1000 141 1090 157 1200 148 L 1200 240 L 0 240 Z"/>
+      <!-- The high-water line the wash drained back from. -->
+      <path class="sea__lace" d="M 0 186 C 110 178 170 192 280 185 C 390 178 440 191 560 184 C 680 177 740 190 860 183 C 980 176 1080 189 1200 182"/>
+    </svg>
 
-    <!-- the sunlit edges: a flat top catches the last of the light -->
-    <path class="ice__edge" vector-effect="non-scaling-stroke" d="M 60 146 L 196 142"/>
-    <path class="ice__edge" vector-effect="non-scaling-stroke" d="M 442 134 L 598 130"/>
-    <path class="ice__edge" vector-effect="non-scaling-stroke" d="M 714 141 L 852 145"/>
-    <path class="ice__edge ice__edge--far" vector-effect="non-scaling-stroke"
-          d="M 286 62 L 398 102"/>
-    <path class="ice__edge ice__edge--far" vector-effect="non-scaling-stroke"
-          d="M 712 76 L 824 116"/>
-
-    <!-- crevasses -->
-    <path class="ice__crev" vector-effect="non-scaling-stroke" d="M 112 144 L 124 240"/>
-    <path class="ice__crev" vector-effect="non-scaling-stroke" d="M 498 132 L 510 240"/>
-    <path class="ice__crev" vector-effect="non-scaling-stroke" d="M 774 144 L 786 240"/>
-  </svg>
+    <svg class="sea__cast" viewBox="0 0 160 64" aria-hidden="true">
+      <!-- The shell, tipped open on the wet sand, and the crab a few of
+           its own lengths off and still going. -->
+      <g class="sea__shell">
+        <path class="sea__valve" d="M 116 50 Q 118 32 133 28 Q 148 32 150 50 Z"/>
+        <path class="sea__valve sea__valve--lid" d="M 116 50 Q 110 33 120 22 Q 136 21 143 34 Z"/>
+        <path class="sea__rib" d="M 124 50 L 131 31 M 133 50 L 134 28 M 142 50 L 139 31"/>
+      </g>
+      <g class="sea__crab">
+        <path class="sea__leg" d="M 48 38 L 58 32 L 66 40 M 46 41 L 56 37 L 64 46 M 44 43 L 53 42 L 60 50 M 42 44 L 50 46 L 55 53
+                                  M 30 38 L 20 32 L 12 40 M 32 41 L 22 37 L 14 46 M 34 43 L 25 42 L 18 50 M 36 44 L 28 46 L 23 53"/>
+        <path class="sea__claw" d="M 28 36 Q 18 30 12 22 M 12 22 Q 7 20 5 15 M 12 22 Q 9 26 4 26
+                                   M 50 37 Q 58 33 62 27 M 62 27 Q 66 26 68 22 M 62 27 Q 60 30 56 31"/>
+        <ellipse class="sea__shellback" cx="39" cy="40" rx="12" ry="8"/>
+        <path class="sea__stalk" d="M 35 33 L 34 27 M 43 33 L 44 27"/>
+        <circle class="sea__eye" cx="34" cy="26" r="1.7"/>
+        <circle class="sea__eye" cx="44" cy="26" r="1.7"/>
+      </g>
+    </svg>
+  </figure>
 
   <div class="spread contact">
     <div class="rail"></div>
@@ -445,11 +452,11 @@
         <a href="https://scholar.google.com/citations?user=7fLs9fwAAAAJ&amp;hl=en">Google Scholar</a><br>
         <a href="https://www.linkedin.com/in/jing-xu-b5927143/">LinkedIn</a>
       </p>
-      <p class="colophon">Set in Spectral and Archivo Narrow. The horizon is a convergence curve; it does not reach zero.</p>
+      <p class="colophon">Set in Spectral and Archivo Narrow. The sea below is drawn, not filmed: one wave at a time, and now and then it leaves something behind.</p>
     </div>
   </div>
 </footer>
 
-<script src="main.js?v=25bff725"></script>
+<script src="main.js?v=7f6930cf"></script>
 </body>
 </html>

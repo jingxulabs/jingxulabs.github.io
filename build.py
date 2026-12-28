@@ -227,8 +227,9 @@ def render_hero(page):
 # ── the close ──────────────────────────────────────────────────────────────
 
 def render_close(page):
-    """Night again on every page, with the same four links. Only the Contact
-    page announces them with a heading; elsewhere the close stays quiet."""
+    """Night again on every page, with the same four links, over the same
+    shore. Only the Contact page announces the links with a heading and the
+    name they belong to; elsewhere the close stays quiet."""
     contact_page = page['slug'] == 'contact'
     if contact_page:
         tag = '<footer class="close" id="contact">'
@@ -237,8 +238,7 @@ def render_close(page):
         tag = '<footer class="close close--quiet">'
         middle = ''
     return (read('_close_head.html') + '\n' + tag + '\n'
-            + read('_close_curve.html') + '\n'
-            + read('_close_ice.html') + '\n'
+            + read('_close_sea.html') + '\n'
             + middle
             + read('_close_contact.html') + '\n</footer>')
 

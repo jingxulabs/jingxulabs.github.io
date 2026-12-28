@@ -34,14 +34,30 @@
   --star:         #F2EFE6;
   --graphite-sky: #8895A3;
 
-  /* Blue ice. Deep glacial ice is blue because the ice absorbs the red end
-     of what passes through it, so the colour is lit from behind and not
-     reflected: --ice-glow sits under the shapes, never on them. Three
-     strengths of one hue, so the field reads as depth rather than as three
-     different materials. */
-  --ice:      #86D3EC;   /* the body of the ice                     */
-  --ice-lit:  #CDEEFA;   /* a flat top with the last light on it    */
-  --ice-deep: #1F6AA8;   /* where a berg goes down into the water   */
+  /* The sea at the foot of the page. Water at night is darker than the sky
+     over it and takes its colour from it, so the water tones are the night's
+     own blue carried down and cooled: they sit under the night rather than
+     on it, which is the whole of why a surface reads as water and not as a
+     band of paint. Foam is the one near-white on the site, and it is only
+     ever a line or a film, never a mass.
+
+     Sand is a dark violet-blue, because sand at night is: it is lit by the
+     same sky, and the only thing on it with a colour of its own is what the
+     sea left there. The shell and the crab are that one thing — the only
+     warm marks in the night, and the reason they can be small and still be
+     the first thing the eye goes to.
+
+     main.js reads all eight of these with getComputedStyle and paints them
+     into the canvas; not one of them is written down a second time over
+     there, so the sea is retuned here. */
+  --sea-deep: #0F1E47;   /* open water, darker than the night on it */
+  --sea:      #27447D;   /* the face of a swell                     */
+  --sea-lit:  #8CC0E4;   /* light coming through the back of a crest*/
+  --foam:     #E8F4FC;   /* the break, the wash, the high-water line*/
+  --sand:     #5C5E88;   /* dry sand, a lift off the night          */
+  --sand-wet: #26355F;   /* where the sea has just been             */
+  --shell:    #EFE2C8;   /* what the wave brought in                */
+  --crab:     #CE8B50;   /* and what walked out of it               */
 
   --band:         rgba(156, 107, 47, 0.19);
   --band-sky:     rgba(224, 166, 68, 0.22);
@@ -1270,14 +1286,27 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
 }
 .section__head { font-size: var(--t-l); margin-bottom: 1.8rem; }
 
+/* Each post is here in full, not linked to. It was a title and a gloss
+   over a link off the site, which asked the reader to leave in order to
+   read eleven things the site could simply have been carrying. The link
+   stays, under the text and set small, because the thread under a post is
+   the one part that cannot be reprinted.
+
+   So the entry is a date, a title, a gloss and then the post, and the list
+   is long: the hairline between entries is doing real work now that an
+   entry is four hundred words rather than two lines. */
 .posts { list-style: none; margin: 0; padding: 0; }
 .post {
   display: grid;
   grid-template-columns: 92px minmax(0, 1fr);
   column-gap: 1.6rem;
-  margin-bottom: 1.85rem;
+  padding-bottom: 2.6rem;
 }
-.post:last-child { margin-bottom: 0; }
+.post + .post {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 11%, transparent);
+  padding-top: 2.6rem;
+}
+.post:last-child { padding-bottom: 0; }
 .post__date {
   font-size: var(--t-xs);
   color: var(--graphite);
@@ -1285,17 +1314,48 @@ details[open] > .sub__sum .fold__mark::after { opacity: 0; transform: scaleY(0);
   white-space: nowrap;
 }
 .post__title {
-  font-size: var(--t-base);
-  line-height: 1.35;
+  font-size: var(--t-l);
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  margin: 0;
   text-wrap: pretty;
 }
+/* The gloss is the one line that is not the author's: it says what the
+   post is for, so it sits between the title and the post in the margin's
+   own voice rather than in the body's. */
 .post__sum {
   font-family: "Archivo Narrow", "Arial Narrow", sans-serif;
   font-size: var(--t-s);
   line-height: 1.45;
   color: var(--graphite);
-  margin: 0.3rem 0 0;
+  margin: 0.45rem 0 0;
   max-width: 54ch;
+}
+.post__body { margin-top: 1.25rem; max-width: var(--measure); }
+.post__body > * { margin: 0 0 1.05rem; }
+.post__body > *:last-child { margin-bottom: 0; }
+.post__body .qa { margin-bottom: 1.05rem; }
+/* The posts arrive with their own line breaks and their own numbering, and
+   both carry meaning: a loop, a ladder, three levels of reuse. Neither is
+   reflowed, so the list markers are set to sit in the margin rather than
+   indent the text away from the paragraphs around them. */
+.post__list {
+  padding-left: 1.5rem;
+  max-width: var(--measure);
+}
+.post__list li { margin-bottom: 0.4rem; }
+.post__list li::marker { color: var(--graphite); }
+.post__note {
+  font-family: "Archivo Narrow", "Arial Narrow", sans-serif;
+  font-size: var(--t-xs);
+  color: var(--graphite);
+}
+.post__where {
+  margin-top: 1.35rem;
+  font-family: "Archivo Narrow", "Arial Narrow", sans-serif;
+  font-size: var(--t-xs);
+  letter-spacing: 0.04em;
 }
 
 /* ─── reading list ───
@@ -1909,15 +1969,9 @@ a.joke__date:hover { color: var(--ink); }
 }
 
 /* ═══════════════ THE CLOSE ═══════════════
-   The page returns to night. It opens on an estimate a long way from its
-   asymptote and closes on one that has very nearly arrived and still has
-   not: the curve here is the same curve, much later, drawn flat against the
-   dashed line it is approaching.
-
-   The uncertainty band is gone, not faded. In the hero it spans 25.4 units;
-   by here it has closed. That is the whole claim of the colophon —
-   the estimate settles, the curve never lands — rendered rather than
-   asserted.
+   The page returns to night, and the night ends at the water. Whatever the
+   page was about, it finishes on a shore: a wave, and then another one, and
+   now and then something carried in and left above the line.
 
    Outside <main>, so the night bleeds the full width of the window while
    the text inside it still clears the fixed index. */
@@ -1926,83 +1980,106 @@ a.joke__date:hover { color: var(--ink); }
   background: var(--close-grad);
   overflow: hidden;
   color: color-mix(in srgb, var(--star) 86%, var(--night));
-  padding-top: clamp(7rem, 15vh, 10.5rem);
-}
-.close__curve {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: clamp(74px, 11vh, 118px);
-}
-.close__asym {
-  fill: none;
-  stroke: color-mix(in srgb, var(--graphite-sky) 60%, transparent);
-  stroke-width: 1;
-  stroke-dasharray: 3 4;
-}
-.close__line {
-  fill: none;
-  stroke: var(--indigo-sky);
-  stroke-width: 1.75;
-  stroke-linecap: round;
+  padding-top: clamp(5rem, 11vh, 7.5rem);
 }
 
-/* ─── blue ice ───
+/* ─── the sea ───
    The foot of the night. It is pinned to the bottom of the close and
-   stretched, which is right for a field seen edge-on: a wider window shows
-   more ice, not taller ice. Behind everything, so the links and the
-   colophon keep their contrast — hence the z-index pair, which is the only
-   thing standing between the contact block and being painted over by a
+   stretched, which is right for a shore seen from the beach: a wider window
+   shows more water, not taller water. Behind everything, so the links and
+   the colophon keep their contrast — hence the z-index pair, which is the
+   only thing standing between the contact block and being painted over by a
    positioned sibling. */
-.close__ice {
+.sea {
   position: absolute;
   bottom: 0;
   left: 0;
   z-index: 0;
+  margin: 0;
   width: 100%;
-  height: clamp(190px, 27vh, 330px);
+  /* Taller than the ice it replaces, and for a reason the ice did not
+     have: ice was a silhouette and could be read in a strip, but a shore
+     is three bands stacked — water, surf, sand — and the thing worth
+     watching happens on the last of them. At 27vh the beach came to 40px
+     and the mask took half of that. */
+  height: clamp(280px, 42vh, 470px);
   pointer-events: none;
-  /* The field dissolves into dark water rather than stopping on an edge.
-     Without it the ice ends on the close's own bottom, and on a window
-     taller than the page that is a hard line against the root's night —
-     which is exactly where the Contact page sits. The glow is inside the
-     figure, so this one fade takes the light with the shapes and the close
-     ends on the same zenith the root is painted. */
-  -webkit-mask-image: linear-gradient(to bottom, #000 64%, transparent 99%);
-          mask-image: linear-gradient(to bottom, #000 64%, transparent 99%);
+  /* Both ends dissolve. The top is open water that has to become night with
+     no seam in it; the bottom is the close's own bottom edge, which on a
+     window taller than the page meets the root's flat night — which is
+     exactly where the Contact page sits. One mask over the whole figure is
+     the only way to get both, and it takes the still and the canvas
+     together, so the two never disagree about where the sea ends. */
+     The bottom fade is short, because the sand fades itself: the canvas
+     ends on about a twentieth of the sand's own tone and the mask only has
+     to take the last of it. A long fade here ate the beach. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 92%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 92%, transparent 100%);
 }
+.sea__canvas { display: block; width: 100%; height: 100%; }
 .close > .spread { position: relative; z-index: 1; }
 
-.ice__glow { fill: url(#iceGlow); }
-.ice__glow-in  { stop-color: var(--ice); stop-opacity: 0.17; }
-.ice__glow-mid { stop-color: var(--ice); stop-opacity: 0.06; }
-.ice__glow-out { stop-color: var(--ice); stop-opacity: 0; }
-
-.ice__far  { fill: var(--ice); opacity: 0.10; }
-.ice__mid  { fill: var(--ice); opacity: 0.17; }
-.ice__near { fill: url(#iceFace); }
-/* Set here rather than on the <stop>, so the whole palette stays in one
-   file and the night can be retuned without opening a partial. */
-.ice__face-lit  { stop-color: var(--ice);      stop-opacity: 0.46; }
-.ice__face-deep { stop-color: var(--ice-deep); stop-opacity: 0.20; }
-
-.ice__edge {
-  fill: none;
-  stroke: var(--ice-lit);
-  stroke-width: 1.25;
-  stroke-linecap: round;
-  opacity: 0.62;
+/* ─── the still ───
+   What stands in when there is no script to run the sea, and when the
+   reader has asked for less motion. main.js sets data-live when it has the
+   canvas actually painting, and that is what puts this away. */
+.sea__still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
-/* Distance costs light: the far ridge is the same edge, further off. */
-.ice__edge--far { opacity: 0.2; stroke-width: 1; }
-.ice__crev {
+.sea__far  { stop-color: var(--sea-deep); stop-opacity: 0; }
+.sea__near { stop-color: var(--sea-deep); stop-opacity: 0.5; }
+.sea__wet  { stop-color: var(--sand-wet); stop-opacity: 0.6; }
+.sea__dry  { stop-color: var(--sand);     stop-opacity: 0.22; }
+.sea__sheet { fill: url(#seaWater); }
+.sea__beach { fill: url(#seaSand); }
+.sea__swell {
   fill: none;
-  stroke: var(--ice-deep);
-  stroke-width: 1;
-  stroke-linecap: round;
+  stroke: var(--sea-lit);
+  stroke-width: 1.2;
+  opacity: 0.22;
+  vector-effect: non-scaling-stroke;
+}
+.sea__swell--far  { opacity: 0.12; }
+.sea__swell--near { opacity: 0.4; stroke-width: 1.6; }
+.sea__lace {
+  fill: none;
+  stroke: var(--foam);
+  stroke-width: 1.4;
   opacity: 0.4;
+  vector-effect: non-scaling-stroke;
 }
+
+/* The cast is a separate element from the water for one reason: the water
+   is a field seen edge-on and wants preserveAspectRatio="none", and a shell
+   stretched to 1.7 times its width is a dinner plate. Sized in px against
+   the figure, and kept left of the index band like everything else. */
+.sea__cast {
+  position: absolute;
+  left: 22%;
+  bottom: 12%;
+  width: clamp(104px, 13vw, 164px);
+  height: auto;
+  overflow: visible;
+}
+.sea__valve { fill: var(--shell); opacity: 0.8; }
+.sea__valve--lid { opacity: 0.62; }
+.sea__rib { fill: none; stroke: var(--sand-wet); stroke-width: 0.8; opacity: 0.45; }
+.sea__shellback { fill: var(--crab); }
+.sea__leg, .sea__claw, .sea__stalk {
+  fill: none;
+  stroke: var(--crab);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sea__claw { stroke-width: 1.8; }
+.sea__eye { fill: var(--shell); }
+
+.sea[data-live] .sea__still,
+.sea[data-live] .sea__cast { display: none; }
 
 /* The rule stops where the paper stops, so the close carries no graduation:
    there is nothing after it left to measure. */
@@ -2020,18 +2097,37 @@ a.joke__date:hover { color: var(--ink); }
 .close a:hover { text-decoration-color: var(--indigo-sky); }
 .close :focus-visible { outline-color: var(--ochre-sky); }
 
+/* The name the four addresses belong to. Set well below the heading's
+   scale: "Contact" is the page, and this is a signature under it, not a
+   second title competing with the one above it. */
+.contact__who {
+  font-size: var(--t-xl);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--star);
+  margin: 1.5rem 0 0;
+  margin-left: -0.03em;
+}
+.contact__post {
+  font-size: 0.42em;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--graphite-sky);
+  white-space: nowrap;
+}
+
 .contact {
   padding-top: 0;
-  /* The ice needs the foot of the close to itself. This was 5-8rem, which
-     was the right amount of air under a last line and nowhere near enough
-     to clear a field standing up to 330px tall: the colophon ended up lying
-     across a lit berg, legible only by the z-index keeping it in front. */
-  padding-bottom: clamp(9rem, 25vh, 17rem);
+  /* The sea needs the foot of the close to itself. This is not air under a
+     last line: it is sized to clear a field standing up to 330px tall, and
+     shrinking it lands the colophon in the surf, legible only by the
+     z-index keeping it in front of the water. */
+  padding-bottom: clamp(11rem, 33vh, 21rem);
 }
 /* The close carries the same four links on every page, but only the Contact
    page announces them with a heading. Without one the `padding-top: 0` above
-   has nothing to sit under, and the links come up against the curve — which
-   is up to 118px deep against a 112px top padding at the low end. */
+   has nothing to sit under, and the links come up against the paper. */
 .close--quiet .contact { padding-top: clamp(1rem, 2.5vh, 2rem); }
 .contact__lines { line-height: 1.95; font-size: var(--t-m); }
 .colophon {

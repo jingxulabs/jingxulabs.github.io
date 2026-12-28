@@ -68,20 +68,37 @@ hero.
   - The bar wraps (`flex-wrap`). Nine names have never fitted one row at
     phone width; before, the last of them was clipped against the edge with
     no way to reach it.
-- The close ends in **blue ice** (`src/_close_ice.html`, `.close__ice`): a
-  far ridge, a mid ridge and three lit tabular bergs, over one fade. Three
-  rules keep it from turning into a line across the screen:
-  - **The glow lives inside the figure**, not on `.close`. It has to sit
-    under the shapes and also vanish before the close's bottom edge — on a
-    window taller than the page that edge meets the root's flat night. One
-    mask over both is the only way to get each.
-  - **Every shape runs to y=240** even though the ice is drawn in the top
-    half of the viewBox. A shape that stops short leaves a straight edge
-    across the full width wherever the fade has not finished.
-  - **Nothing bright right of x=940.** The fixed index sits over that band,
-    and a lit berg top under it costs the index its contrast.
+- The close ends in **the sea** (`src/_close_sea.html`, `.sea`): a canvas
+  shore, run by the last module in `main.js`. A swell lifts out of the dark,
+  steepens, breaks a little over a third of the way down and runs up the sand
+  as a film of foam that drains back and leaves the sand wet. Now and then a
+  wave carries a shell in and sets it above the waterline, it tips open, and
+  a crab comes out and walks off sideways into the dark at the left. None of
+  it is keyframed: a wave gets a speed, a reach and a shape at birth, and the
+  shell is left wherever that wash stopped. Four rules:
+  - **No colour in `main.js`.** The eight tones (`--sea-deep` … `--crab`) are
+    read from `styles.css` with `getComputedStyle`, like the starfield's four
+    night stops. Retune the sea there.
+  - **The figure dissolves at both ends.** The top is open water becoming
+    night, the bottom is the close's own edge, which on a window taller than
+    the page meets the root's flat night. One mask over the whole figure gets
+    both, and it covers the still as well as the canvas so the two never
+    disagree about where the sea ends.
+  - **Nothing bright right of about 0.52 of the width.** The index is fixed
+    over that band and foam is the brightest thing on the site, so the field
+    is erased on a long horizontal gradient inside the canvas rather than
+    composed around.
+  - **No ruled horizontals.** The sand is clipped to a curved waterline and
+    the still's beach is a path, for the reason the old ice drew every shape
+    to y=240: a flat edge across the full width is a line, not a shoreline.
+  `.sea` carries a **still** (`.sea__still` plus `.sea__cast`) for readers
+  with no script and for `prefers-reduced-motion`. `main.js` sets `data-live`
+  on the figure once the canvas is actually painting, and that is what puts
+  the still away: an attribute rather than a `scripting` query, because only
+  the script knows the instant it started. The water half stretches and the
+  shell and crab do not, which is why they are two elements.
   `.contact`'s bottom padding is sized to clear the field, not to sit under
-  a last line — shrink it and the colophon lands on a berg.
+  a last line: shrink it and the colophon lands in the surf.
 - The sheet is still: the motion budget is spent in the sky. The one
   exception is the **deck** on the 2027 Calendar Painted in AI page
   (`src/painting.html`, `.deck`), which
@@ -108,6 +125,13 @@ hero.
   section head, the rail note, the `aria-label` and the page's `description`
   in `PAGES`. A plate taller than it is wide carries
   `deck__plate--upright`, which keeps the frame from growing to meet it.
+- **Posts carry their own text.** `src/posts.html` holds each LinkedIn post
+  in full, in the author's own words and with the author's own line breaks:
+  those breaks are not wrapping, they are the shape of the argument, so they
+  are kept as `<br>` and a run of numbered or bulleted lines becomes a list.
+  The LinkedIn link stays under each entry, demoted, because the thread under
+  a post is the one part that cannot be reprinted. The count in the section
+  head is written down in the page, not derived.
 - Output is flat at the repo root and every path is **relative with no leading
   slash**. Pretty URLs (`appdev/index.html`) would break both `media/` hrefs,
   the stylesheet, the script and every nav link.

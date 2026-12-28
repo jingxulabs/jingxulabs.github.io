@@ -1203,3 +1203,749 @@
     else first.addEventListener('load', () => fetchPlate(at + 1), { once: true });
   });
 })();
+
+
+/* ═══════════════════════════════════════════════════════════
+   Sea: the shore at the foot of every page. A swell lifts out of
+   the dark, steepens, breaks, and runs up the sand as a film of
+   foam that drains back and leaves the sand wet behind it. Then
+   the next one. Now and again a wave carries a shell in and
+   leaves it above the waterline, and what is in the shell walks
+   away.
+
+   Nothing here is keyframed. Each wave is given a speed, a reach
+   and a shape at birth and then integrated, so the wash stops
+   where it stops, and the shell is set down wherever that was.
+   Everything that is a real object — the shell, the crab, the
+   grain of the sand — is scaled off the figure's own height, so
+   a 190px field and a 330px one are the same beach seen from
+   two distances rather than two different beaches.
+   ═══════════════════════════════════════════════════════════ */
+
+(() => {
+  const fig    = document.querySelector('.sea');
+  const canvas = fig && fig.querySelector('.sea__canvas');
+  if (!fig || !canvas) return;
+
+  const ctx = canvas.getContext('2d');   // not opaque: the night shows through
+  if (!ctx) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Every tone is read from styles.css and none is restated here, which is
+     the same contract the starfield keeps: the night is tuned in one file.
+     The fallbacks are the values as written there, for the one case where a
+     custom property has not resolved. */
+  const css = getComputedStyle(document.documentElement);
+  const tone = (name, fallback) => {
+    let v = (css.getPropertyValue(name).trim() || fallback).replace('#', '');
+    if (v.length === 3) v = v.replace(/./g, (c) => c + c);
+    const n = parseInt(v, 16);
+    return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
+  };
+  const DEEP  = tone('--sea-deep', '#0F1E47');
+  const SEA   = tone('--sea',      '#27447D');
+  const LIT   = tone('--sea-lit',  '#8CC0E4');
+  const FOAM  = tone('--foam',     '#E8F4FC');
+  const SAND  = tone('--sand',     '#45537F');
+  const WET   = tone('--sand-wet', '#26355F');
+  const SHELL = tone('--shell',    '#EFE2C8');
+  const CRAB  = tone('--crab',     '#CE8B50');
+  const rgba = (t, a) => `rgba(${t}, ${a})`;
+
+  /* The shore, in fractions of the figure's height. The break sits past the
+     middle so the surf and the sand — where everything worth watching
+     happens — get the bottom half, and the open water above it is mostly
+     there to be dissolved by the mask. */
+  const Y_RISE  = 0.04;   // a swell first shows at this depth
+  const Y_BREAK = 0.36;   // and falls over at this one
+  const Y_SHORE = 0.44;   // the waterline between one wave and the next
+  const RUN     = 0.34;   // how far up the sand a wash of reach 1 carries
+  const GUARD   = 0.52;   // where the field starts being given to the index
+
+  const TAU = Math.PI * 2;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const easeOut  = (u) => 1 - Math.pow(1 - u, 3);
+  const easeBoth = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(2 - 2 * u, 3) / 2);
+
+  let W = 0, H = 0, S = 1;              // S: one object-sized unit of this field
+  let yRise = 0, yBreak = 0, yShore = 0, runPx = 0;
+  let water = null, sandGrad = null, guardGrad = null, grain = null, glow = null;
+
+  let waves = [], specks = [], marks = [], prints = [], glints = [];
+  let shell = null, crab = null;
+  let nextWave = 900, nextShell = 5200, wantShell = false, wetTo = 0;
+  let raf = null, last = 0, onScreen = true;
+
+  /* ─── the field ─── */
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = fig.clientWidth;
+    H = fig.clientHeight;
+    if (!W || !H) return;
+    canvas.width  = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    canvas.style.width  = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    S = Math.max(0.62, Math.min(1.3, H / 300));
+    yRise  = H * Y_RISE;
+    yBreak = H * Y_BREAK;
+    yShore = H * Y_SHORE;
+    runPx  = H * RUN;
+    wetTo  = yShore;
+
+    /* Water is darker than the night over it and lightens where it
+       shallows, which is the whole of why a flat band of blue reads as
+       paint and this reads as water. */
+    const w = ctx.createLinearGradient(0, 0, 0, yShore);
+    w.addColorStop(0,    rgba(DEEP, 0));
+    w.addColorStop(0.45, rgba(DEEP, 0.78));
+    w.addColorStop(0.88, rgba(DEEP, 0.72));
+    w.addColorStop(1,    rgba(SEA,  0.52));
+    water = w;
+
+    const s = ctx.createLinearGradient(0, yShore, 0, H);
+    /* The beach keeps its tone almost all the way down and then goes in
+       a hurry. Faded evenly it came out a sixth of its own strength by
+       mid-beach, which put the shell and the crab on an unlit floor. */
+    s.addColorStop(0,    rgba(SAND, 0.64));
+    s.addColorStop(0.72, rgba(SAND, 0.52));
+    s.addColorStop(0.93, rgba(SAND, 0.2));
+    s.addColorStop(1,    rgba(SAND, 0));
+    sandGrad = s;
+
+    /* The index is fixed over the right of the field at every width it
+       exists at, and foam is the brightest thing on the page. Rather than
+       keep the composition out of that band, the band is erased on a long
+       gradient — far enough from full strength at the left edge of it that
+       the eye reads a shore running off into the dark. */
+    const g = ctx.createLinearGradient(W * GUARD, 0, W, 0);
+    g.addColorStop(0,    'rgba(0, 0, 0, 0)');
+    g.addColorStop(0.4,  'rgba(0, 0, 0, 0.56)');
+    g.addColorStop(0.72, 'rgba(0, 0, 0, 0.9)');
+    g.addColorStop(1,    'rgba(0, 0, 0, 0.96)');
+    guardGrad = g;
+
+    /* The light in the water. It is drawn inside the figure for the same
+       reason the ice's was: it has to sit under the shapes and still be
+       gone before the close's own bottom edge, and one mask over the whole
+       figure is what gets both. Centred left of middle and on the break,
+       because that is where the composition is — the right of the field
+       belongs to the index, and a glow under it would be the one thing
+       the guard cannot take back. */
+    const lx = W * 0.34, ly = yBreak + (yShore - yBreak) * 0.4;
+    const lr = Math.max(W * 0.42, H * 0.9);
+    const lg = ctx.createRadialGradient(lx, ly, 0, lx, ly, lr);
+    lg.addColorStop(0,    rgba(LIT, 0.14));
+    lg.addColorStop(0.42, rgba(LIT, 0.055));
+    lg.addColorStop(1,    rgba(LIT, 0));
+    glow = lg;
+
+    buildGrain();
+    seedGlints();
+  }
+
+  /* Sand is not a flat fill. The grain is drawn once into an offscreen
+     canvas and stamped each frame, because a thousand dots a frame is the
+     one thing on this page that would show up in a profile. */
+  function buildGrain() {
+    const g = document.createElement('canvas');
+    g.width = Math.max(1, Math.round(W));
+    g.height = Math.max(1, Math.round(H - yShore));
+    const gc = g.getContext('2d');
+    const n = Math.round(g.width * g.height / 620);
+    for (let i = 0; i < n; i++) {
+      const y = Math.random() * g.height;
+      // Coarser and brighter up the beach, where the sand is dry.
+      gc.fillStyle = rgba(FOAM, 0.016 + 0.05 * (y / g.height));
+      gc.fillRect(Math.random() * g.width, y, 1.1 * S, 1.1 * S);
+    }
+    grain = g;
+  }
+
+  /* A scatter of specular glints, so the open water is not empty while the
+     waves are between breaks. They sit still and breathe; water this far
+     off does not travel visibly. */
+  function seedGlints() {
+    glints = [];
+    const n = Math.round(W / 46);
+    for (let i = 0; i < n; i++) {
+      glints.push({
+        x: Math.random() * W,
+        y: rand(yRise, yBreak - 6 * S),
+        r: rand(0.5, 1.5) * S,
+        ph: rand(0, TAU),
+        sp: rand(0.0006, 0.0017)
+      });
+    }
+  }
+
+  /* ─── waves ───
+     A wave is five numbers and a shape. `swell` is how long it takes to
+     come in, `run` how long the wash takes to reach its mark, `back` how
+     long it takes to drain off; `reach` is how far up the sand this
+     particular one gets, which is what makes a set look like a set rather
+     than a metronome. */
+  function spawnWave() {
+    const w = {
+      t: 0,
+      swell: rand(3600, 4800),
+      run:   rand(1250, 1750),
+      back:  rand(2600, 3500),
+      amp:   rand(13, 24),
+      k:     rand(0.7, 1.5),
+      k2:    rand(2.2, 3.6),
+      ph:    rand(0, TAU),
+      reach: rand(0.62, 1),
+      tilt:  rand(-1, 1),     // the swash line is never level with the page
+      broke: false,
+      shell: null
+    };
+    // The wave that brings the shell in is a big one, so the shell is
+    // carried well up the sand and the sea does not immediately take it.
+    if (wantShell && !shell && !crab) {
+      w.reach = rand(0.9, 1);
+      w.shell = { x: rand(0.2, 0.5) * W };
+      wantShell = false;
+    }
+    waves.push(w);
+  }
+
+  // The wave's own profile, in units of its amplitude: two sines of
+  // different frequency, so no crest repeats across the width.
+  const wob = (w, x) =>
+    Math.sin(w.k * TAU * x / W + w.ph) + 0.42 * Math.sin(w.k2 * TAU * x / W + w.ph * 1.7);
+
+  /* Where the sand starts. Not a horizontal: filled from a flat yShore the
+     beach announced itself with a ruled line across the full width, which
+     is the same fault the ice's shapes were drawn to y=240 to avoid. A
+     shoreline is a curve, and a still one — this is the line the sea
+     returns to, not a wave. */
+  const shoreOf = (x) =>
+    yShore + (Math.sin(x / W * TAU * 1.3 + 0.7) * 3.6
+            + Math.sin(x / W * TAU * 3.1 + 2.2) * 1.9) * S;
+
+  function shorePath(to) {
+    const stepX = Math.max(10, W / 90);
+    ctx.beginPath();
+    ctx.moveTo(0, shoreOf(0));
+    for (let x = stepX; x <= W; x += stepX) ctx.lineTo(x, shoreOf(x));
+    ctx.lineTo(W, shoreOf(W));
+    ctx.lineTo(W, to);
+    ctx.lineTo(0, to);
+    ctx.closePath();
+  }
+
+  // How far the wash has got, 0 at the break and 1 at this wave's mark.
+  function washR(w) {
+    const tw = w.t - w.swell;
+    if (tw < 0) return 0;
+    if (tw < w.run) return easeOut(tw / w.run);
+    return Math.max(0, 1 - easeBoth(Math.min(1, (tw - w.run) / w.back)));
+  }
+
+  // The swash line: where the water meets the sand, across the width.
+  const leadY = (w, x, r) =>
+    yBreak + w.reach * r * runPx
+           + wob(w, x * 1.6) * 3.4 * S
+           + w.tilt * (x / W - 0.5) * 14 * S;
+
+  function breakUp(w) {
+    for (let i = 0; i < 16; i++) {
+      const x = Math.random() * W;
+      specks.push({
+        x, y: yBreak + wob(w, x) * w.amp * S + rand(-2, 2) * S,
+        vx: rand(-0.012, 0.012), vy: rand(0.004, 0.03),
+        r: rand(0.7, 2.2) * S, a: rand(0.3, 0.75), fade: rand(0.0005, 0.0013)
+      });
+    }
+  }
+
+  /* ─── the arrival ───
+     The shell is not placed. It rides the swash line until the wash turns,
+     and is left wherever the water left it; the crab comes out of it a
+     beat later and goes its own way. */
+  function stepShell(dt) {
+    if (!shell) return;
+    shell.t += dt;
+    if (shell.state === 'rest' && shell.t > 1900) { shell.state = 'open'; shell.t = 0; }
+    if (shell.state === 'open') {
+      shell.lid = Math.min(1, shell.t / 1000);
+      if (!crab && shell.t > 380) {
+        crab = {
+          x: shell.x - 3 * S, y: shell.y - 1 * S, a: 0, scale: 0.55,
+          gait: 0, go: 1400, moving: true, state: 'out', t: 0,
+          vx: -rand(0.030, 0.044) * S, vy: rand(0.004, 0.011) * S, drop: 0
+        };
+      }
+      if (shell.t > 1000) { shell.state = 'empty'; shell.t = 0; }
+    }
+    if (shell.state === 'float') {
+      shell.y -= dt * 0.028 * S;
+      shell.a -= dt / 620;
+      if (shell.a <= 0) { shell = null; nextShell = rand(9000, 15000); }
+    }
+  }
+
+  function stepCrab(dt) {
+    if (!crab) return;
+    crab.t += dt;
+    if (crab.state === 'out') {
+      // Out of the shell: it comes up before it goes anywhere.
+      const u = Math.min(1, crab.t / 1300);
+      crab.a = u;
+      crab.scale = 0.55 + 0.45 * u;
+      crab.x -= dt * 0.006 * S;
+      crab.y += dt * 0.004 * S;
+      if (u >= 1) { crab.state = 'walk'; crab.t = 0; }
+      return;
+    }
+    /* Sideways, in bursts. A crab that crossed the field at one speed
+       would read as a sprite on a tween; the stop is what makes it an
+       animal. Legs only tick while it is actually going. */
+    crab.go -= dt;
+    if (crab.go <= 0) {
+      crab.moving = !crab.moving;
+      crab.go = crab.moving ? rand(900, 2300) : rand(320, 900);
+      if (crab.moving) crab.vy = rand(0.003, 0.012) * S;
+    }
+    if (crab.moving) {
+      crab.gait += dt * 0.016;
+      crab.x += crab.vx * dt;
+      crab.y += crab.vy * dt;
+      crab.drop -= dt;
+      if (crab.drop <= 0) {
+        crab.drop = 360;
+        prints.push({ x: crab.x + rand(-8, 8) * S, y: crab.y + 8.5 * S, a: 0.34 });
+        prints.push({ x: crab.x + rand(-8, 8) * S, y: crab.y + 6.5 * S, a: 0.26 });
+      }
+    }
+    /* It walks out of the lit part of the field and the dark takes it.
+       The fade is short and late: begun early it spent most of the walk as
+       a ghost, and a crab you can barely see is not a crab leaving, it is
+       a rendering fault. */
+    const edge = Math.min(1, Math.max(0, (crab.x - 0.03 * W) / (0.055 * W)));
+    const low  = Math.min(1, Math.max(0, (H * 0.97 - crab.y) / (H * 0.07)));
+    crab.a = Math.min(edge, low);
+    if (crab.a <= 0) crab = null;
+  }
+
+  function step(dt) {
+    nextWave -= dt;
+    if (nextWave <= 0 && waves.length < 7) {
+      spawnWave();
+      nextWave = rand(1500, 2400);
+    }
+    if (!shell && !crab) {
+      nextShell -= dt;
+      if (nextShell <= 0) { wantShell = true; nextShell = 1e9; }
+    }
+
+    let reached = yShore;
+    for (let i = waves.length - 1; i >= 0; i--) {
+      const w = waves[i];
+      w.t += dt;
+      const tw = w.t - w.swell;
+      if (tw >= 0 && !w.broke) { w.broke = true; breakUp(w); }
+      if (tw >= 0) {
+        const r = washR(w);
+        const y = leadY(w, W * 0.5, r);
+        if (y > reached) reached = y;
+        // Its high-water mark, left on the sand as a lace of foam.
+        if (tw > w.run && !w.marked) {
+          w.marked = true;
+          marks.push({ w, r: w.reach, a: 0.5 });
+        }
+        // The shell rides the swash out and is set down when it turns.
+        if (w.shell) {
+          const sx = w.shell.x;
+          if (tw < w.run) {
+            w.shell.y = leadY(w, sx, r) - 3 * S;
+          } else if (!shell) {
+            shell = { x: sx, y: w.shell.y, state: 'rest', t: 0, lid: 0, a: 1,
+                      turn: rand(-0.35, 0.35) };
+            w.shell = null;
+          }
+        }
+      }
+      if (w.t > w.swell + w.run + w.back) waves.splice(i, 1);
+    }
+
+    /* Wet sand is a memory of where the sea has just been, and it dries
+       from the top of the beach down. One number holds it, because the
+       waterline is one number. */
+    if (reached > wetTo) wetTo = reached;
+    else wetTo = yShore + (wetTo - yShore) * Math.exp(-dt / 7000);
+
+    // A wash that reaches the resting shell takes it back out.
+    if (shell && shell.state !== 'float' && reached > shell.y + 2 * S && !crab) {
+      shell.state = 'float';
+      shell.t = 0;
+    }
+
+    stepShell(dt);
+    stepCrab(dt);
+
+    for (let i = specks.length - 1; i >= 0; i--) {
+      const s = specks[i];
+      s.x += s.vx * dt; s.y += s.vy * dt; s.a -= s.fade * dt;
+      if (s.a <= 0) specks.splice(i, 1);
+    }
+    for (let i = marks.length - 1; i >= 0; i--) {
+      marks[i].a -= dt / 4200;
+      if (marks[i].a <= 0) marks.splice(i, 1);
+    }
+    for (let i = prints.length - 1; i >= 0; i--) {
+      prints[i].a -= dt / 5600;
+      if (prints[i].a <= 0) prints.splice(i, 1);
+    }
+    if (specks.length > 170) specks.splice(0, specks.length - 170);
+  }
+
+  /* ─── painting ─── */
+
+  function wavePath(w, yOf, from, to) {
+    const stepX = Math.max(10, W / 90);
+    ctx.beginPath();
+    ctx.moveTo(0, yOf(0));
+    for (let x = stepX; x <= W; x += stepX) ctx.lineTo(x, yOf(x));
+    ctx.lineTo(W, yOf(W));
+    if (to !== undefined) { ctx.lineTo(W, to); ctx.lineTo(0, to); ctx.closePath(); }
+  }
+
+  function paintSwell(w) {
+    const u = Math.min(1, w.t / w.swell);
+    // Accelerating toward the viewer: perspective, not physics.
+    const yc = yRise + (yBreak - yRise) * (0.45 * u + 0.55 * u * u);
+    const a  = w.amp * (0.22 + 0.78 * u * u) * S;
+    const yOf = (x) => yc + wob(w, x) * a;
+
+    /* A wave is a body of water and not a line on it. Each one is filled
+       from its own crest down to the sand and left translucent, so the
+       swells stack: four of them on the water at once put four depths of
+       blue into the same band, which is the whole of what makes a flat
+       field read as a sea. Drawn far to near, so the near ones cover the
+       far ones rather than the other way about. */
+    const body = ctx.createLinearGradient(0, yc - a, 0, yShore);
+    body.addColorStop(0,    rgba(SEA,  0.1 + 0.2 * u));
+    body.addColorStop(0.16, rgba(DEEP, 0.16 + 0.34 * u));
+    body.addColorStop(1,    rgba(DEEP, 0));
+    ctx.fillStyle = body;
+    wavePath(w, yOf, 0, yShore + 2);
+    ctx.fill();
+
+    // The crest, with the light coming through the back of it.
+    ctx.strokeStyle = rgba(LIT, 0.14 + 0.6 * u * u);
+    ctx.lineWidth = (1 + 2.1 * u) * S;
+    wavePath(w, yOf);
+    ctx.stroke();
+
+    // The lip going over, in the last fifth of the run in.
+    if (u > 0.8) {
+      ctx.strokeStyle = rgba(FOAM, ((u - 0.8) / 0.2) * 0.82);
+      ctx.lineWidth = (1 + 2.4 * S) * ((u - 0.8) / 0.2 + 0.4);
+      wavePath(w, (x) => yOf(x) - 0.6 * S);
+      ctx.stroke();
+    }
+  }
+
+  function paintWash(w) {
+    const r = washR(w);
+    if (r <= 0.001) return;
+    const tw = w.t - w.swell;
+    const life = tw < w.run ? 1 : Math.max(0, 1 - (tw - w.run) / (w.back * 1.15));
+    const yOf = (x) => leadY(w, x, r);
+
+    /* The sheet is a film and not a slab: it carries almost nothing back
+       at the break and almost all of it at the edge, where the water is
+       actually turning over. Filled flat it read as fog over the bottom of
+       the page, which is the one thing a thin sheet of water does not do. */
+    const mid = leadY(w, W * 0.5, r);
+    const g = ctx.createLinearGradient(0, yBreak, 0, Math.max(yBreak + 6, mid));
+    const top = (0.02 + 0.04 * (1 - r)) * life;
+    g.addColorStop(0, rgba(FOAM, top * 0.4));
+    g.addColorStop(0.6, rgba(FOAM, top));
+    g.addColorStop(1, rgba(FOAM, (0.07 + 0.11 * (1 - r)) * life));
+    ctx.fillStyle = g;
+    wavePath(w, yOf, 0, yBreak - 4 * S);
+    ctx.fill();
+
+    /* Its edge, which is the only hard line the sea is allowed, and the
+       one that has to carry the whole thing: a swash is read by its lace
+       and not by the film behind it. Doubled — a bright hairline over a
+       softer, wider one, so it is crisp without being drawn in chalk. */
+    ctx.strokeStyle = rgba(FOAM, (0.1 + 0.16 * (1 - r * 0.5)) * life);
+    ctx.lineWidth = (2.6 + 2.2 * (1 - r)) * S;
+    wavePath(w, yOf);
+    ctx.stroke();
+    ctx.strokeStyle = rgba(FOAM, (0.4 + 0.5 * (1 - r * 0.5)) * life);
+    ctx.lineWidth = 1.15 * S;
+    wavePath(w, yOf);
+    ctx.stroke();
+
+    /* Foam is granular at its edge. Six specks a frame along the line,
+       thrown where the water is actually working, is the difference
+       between a lace and a drawn curve. */
+    if (life > 0.35 && specks.length < 130) {
+      for (let i = 0; i < 3; i++) {
+        const x = Math.random() * W;
+        specks.push({
+          x, y: yOf(x) - rand(0, 5) * S,
+          vx: rand(-0.004, 0.004), vy: rand(-0.004, 0.006),
+          r: rand(0.5, 1.7) * S, a: rand(0.25, 0.6) * life,
+          fade: rand(0.0008, 0.002)
+        });
+      }
+    }
+  }
+
+  function paintMarks() {
+    for (const m of marks) {
+      const yOf = (x) => leadY(m.w, x, m.r);
+      ctx.strokeStyle = rgba(FOAM, m.a * 0.34);
+      ctx.lineWidth = 1.1 * S;
+      wavePath(m.w, yOf);
+      ctx.stroke();
+    }
+  }
+
+  function paintShell() {
+    if (!shell) return;
+    const s = 13 * S;
+    ctx.save();
+    ctx.translate(shell.x, shell.y);
+    ctx.rotate(shell.turn * 0.25);
+    ctx.globalAlpha = shell.a;
+
+    // The shadow it casts on wet sand, which is what sets it down.
+    ctx.fillStyle = rgba(WET, 0.5);
+    ctx.beginPath();
+    ctx.ellipse(0, s * 0.42, s * 1.25, s * 0.34, 0, 0, TAU);
+    ctx.fill();
+
+    // The lower valve, and the upper one tipping off it.
+    const valve = (lift) => {
+      ctx.save();
+      ctx.rotate(-lift * 0.9);
+      ctx.beginPath();
+      ctx.moveTo(-s, s * 0.34);
+      ctx.quadraticCurveTo(-s * 0.95, -s * 0.9, 0, -s * 1.05);
+      ctx.quadraticCurveTo(s * 0.95, -s * 0.9, s, s * 0.34);
+      ctx.closePath();
+      const g = ctx.createLinearGradient(0, -s, 0, s * 0.4);
+      g.addColorStop(0, rgba(SHELL, 0.95));
+      g.addColorStop(1, rgba(SHELL, 0.52));
+      ctx.fillStyle = g;
+      ctx.fill();
+      // Ribs: a scallop is read by its ribs long before its outline.
+      ctx.strokeStyle = rgba(WET, 0.3);
+      ctx.lineWidth = 0.7 * S;
+      for (let i = -2; i <= 2; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * s * 0.12, s * 0.3);
+        ctx.lineTo(i * s * 0.36, -s * 0.9);
+        ctx.stroke();
+      }
+      ctx.restore();
+    };
+    if (shell.state === 'rest') { valve(0); }
+    else { valve(0); valve(0.55 + 0.45 * (shell.lid || 1)); }
+    ctx.restore();
+  }
+
+  function paintCrab() {
+    if (!crab) return;
+    const s = 9 * S * crab.scale;
+    const g = crab.gait;
+    ctx.save();
+    ctx.translate(crab.x, crab.y);
+    ctx.globalAlpha = crab.a;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    // Eight legs in two sets of four, so half are always on the sand.
+    ctx.strokeStyle = rgba(CRAB, 0.9);
+    ctx.lineWidth = 1.25 * S;
+    for (let side = -1; side <= 1; side += 2) {
+      for (let i = 0; i < 4; i++) {
+        const sw = Math.sin(g + ((i + (side > 0 ? 1 : 0)) % 2) * Math.PI);
+        const lift = Math.max(0, sw);
+        const fan = (i - 1.5) * 0.34;
+        const len = s * (1.45 - Math.abs(i - 1.5) * 0.1);
+        const hx = side * s * 0.7, hy = (i - 1.5) * s * 0.26;
+        ctx.beginPath();
+        ctx.moveTo(hx, hy);
+        ctx.lineTo(hx + side * len * 0.6, hy - s * 0.72 + fan * s * 0.2);
+        ctx.lineTo(hx + side * len + sw * s * 0.4, hy + s * (0.95 - lift * 0.4) + fan * s * 0.5);
+        ctx.stroke();
+      }
+    }
+
+    /* Two claws, held out in front and a little up — a crab walking
+       sideways keeps them between itself and wherever it is going. Drawn
+       as an arm, a hand and two fingers: raised straight up they read as
+       antennae, which is an insect, and an insect is not what came out of
+       the shell. The leading one is the bigger, and it opens and closes
+       as the crab goes. */
+    const claw = (side, size, open) => {
+      const bx = side * s * 0.8, by = s * 0.08;
+      const ex = bx + side * s * 1.25 * size, ey = by - s * 0.42 * size;
+      ctx.strokeStyle = rgba(CRAB, 0.92);
+      ctx.lineWidth = 1.9 * S * size;
+      ctx.beginPath();
+      ctx.moveTo(bx, by);
+      ctx.quadraticCurveTo(bx + side * s * 0.75 * size, by + s * 0.12, ex, ey);
+      ctx.stroke();
+      // The hand, and the gap it opens.
+      ctx.fillStyle = rgba(CRAB, 0.96);
+      ctx.beginPath();
+      ctx.ellipse(ex, ey, s * 0.46 * size, s * 0.3 * size, side * -0.42, 0, TAU);
+      ctx.fill();
+      ctx.lineWidth = 1.5 * S * size;
+      ctx.lineCap = 'round';
+      const fx = ex + side * s * 0.62 * size, fy = ey - s * 0.22 * size;
+      ctx.beginPath();
+      ctx.moveTo(ex + side * s * 0.2 * size, ey - s * 0.12 * size);
+      ctx.lineTo(fx, fy - s * 0.2 * open * size);
+      ctx.moveTo(ex + side * s * 0.2 * size, ey + s * 0.1 * size);
+      ctx.lineTo(fx, fy + s * 0.26 * open * size);
+      ctx.stroke();
+    };
+    claw(-1, 1.1, 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(g * 0.6)));   // leading
+    claw(1, 0.8, 0.5);
+
+    // The carapace, wider than it is deep, lit from the sky side.
+    const body = ctx.createLinearGradient(0, -s * 0.8, 0, s * 0.8);
+    body.addColorStop(0, rgba(SHELL, 0.72));
+    body.addColorStop(0.45, rgba(CRAB, 0.98));
+    body.addColorStop(1, rgba(CRAB, 0.6));
+    ctx.fillStyle = body;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, s * 1.08, s * 0.74, 0, 0, TAU);
+    ctx.fill();
+
+    // Eye stalks. Two dots is the whole difference between an animal and
+    // a pebble with legs.
+    ctx.strokeStyle = rgba(CRAB, 0.9);
+    ctx.lineWidth = 1.1 * S;
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.3, -s * 0.5); ctx.lineTo(-s * 0.36, -s * 1.1);
+    ctx.moveTo(s * 0.3, -s * 0.5);  ctx.lineTo(s * 0.36, -s * 1.1);
+    ctx.stroke();
+    ctx.fillStyle = rgba(SHELL, 0.95);
+    ctx.beginPath();
+    ctx.arc(-s * 0.36, -s * 1.16, s * 0.2, 0, TAU);
+    ctx.arc(s * 0.36, -s * 1.16, s * 0.2, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function paint(now) {
+    ctx.clearRect(0, 0, W, H);
+
+    ctx.fillStyle = water;
+    ctx.fillRect(0, 0, W, yShore + 1);
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    for (const gl of glints) {
+      const a = 0.06 + 0.14 * (0.5 + 0.5 * Math.sin(now * gl.sp + gl.ph));
+      ctx.fillStyle = rgba(LIT, a);
+      ctx.fillRect(gl.x, gl.y, gl.r * 3.2, gl.r);
+    }
+
+    // Far to near: the array is oldest first, and oldest is nearest.
+    for (let i = waves.length - 1; i >= 0; i--) {
+      if (waves[i].t < waves[i].swell) paintSwell(waves[i]);
+    }
+
+    // The waterline the sea returns to between waves.
+    ctx.save();
+    shorePath(H);
+    ctx.clip();
+    ctx.fillStyle = sandGrad;
+    ctx.fillRect(0, yShore - 10 * S, W, H - yShore + 10 * S);
+    if (grain) ctx.drawImage(grain, 0, yShore);
+    if (wetTo > yShore + 1) {
+      const g = ctx.createLinearGradient(0, yShore - 6 * S, 0, wetTo);
+      g.addColorStop(0, rgba(WET, 0.7));
+      g.addColorStop(0.7, rgba(WET, 0.44));
+      g.addColorStop(1, rgba(WET, 0));
+      ctx.fillStyle = g;
+      ctx.fillRect(0, yShore - 6 * S, W, wetTo - yShore + 6 * S);
+    }
+    ctx.restore();
+
+    for (const p of prints) {
+      ctx.fillStyle = rgba(WET, p.a);
+      ctx.fillRect(p.x, p.y, 1.6 * S, 1.2 * S);
+    }
+
+    paintMarks();
+    paintShell();
+    paintCrab();
+
+    for (const w of waves) if (w.t >= w.swell) paintWash(w);
+
+    for (const s of specks) {
+      ctx.fillStyle = rgba(FOAM, s.a);
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, TAU);
+      ctx.fill();
+    }
+
+    // The right of the field goes to the index.
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = guardGrad;
+    ctx.fillRect(W * GUARD, 0, W - W * GUARD, H);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function frame(now) {
+    const dt = Math.min(now - last, 50);
+    last = now;
+    step(dt);
+    paint(now);
+    raf = requestAnimationFrame(frame);
+  }
+
+  /* The canvas only replaces the still once it is actually running: the
+     two have to agree at the instant the script starts, and a `scripting`
+     query cannot know when that is. Off-screen and in a background tab it
+     stops dead — the still does not come back, because nobody is looking
+     at either of them. */
+  function start() {
+    if (raf || !onScreen || reduced.matches) return;
+    fig.dataset.live = '';
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  }
+  function stop() {
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+  }
+
+  new IntersectionObserver(([e]) => {
+    onScreen = e.isIntersecting;
+    onScreen ? start() : stop();
+  }, { threshold: 0 }).observe(fig);
+
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) {
+      // Hand the field back to the still, and leave nothing half-drawn.
+      stop();
+      fig.removeAttribute('data-live');
+      ctx.clearRect(0, 0, W, H);
+    } else {
+      start();
+    }
+  });
+
+  let rt;
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 150); });
+
+  resize();
+  start();
+})();

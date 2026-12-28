@@ -1,0 +1,101 @@
+  <!-- ─────────────────────────── THE SEA ───────────────────────────
+       The foot of the night is a shore, drawn once and shared by every
+       page's close. It is a canvas rather than a figure of fixed shapes,
+       because what is being drawn is a sequence and not a scene: a swell
+       lifts out of the dark at the top, steepens as the water shallows,
+       falls over along a line a little past half way down, and runs up
+       the sand as a film of foam that drains back and leaves the sand
+       wet behind it. Then the next one, and the next after that.
+
+       Now and then a wave carries something in. The wash sets a shell
+       down at its own high-water mark and drains out from under it; the
+       shell lies there a moment, tips open, and a crab comes out and
+       walks off sideways into the dark at the left of the field,
+       printing the wet sand as it goes. A later wave takes the empty
+       shell back out, and the field is only water again until the next
+       one. None of that is scripted frame by frame: the wave decides
+       where its own wash stops, and the shell is left wherever that was.
+
+       Three rules, two of them inherited from the ice that stood here
+       before it and kept for the same reasons:
+
+       * The figure dissolves at both ends. The top is open water that
+         has to become night with no seam in it, and the bottom is the
+         close's own bottom edge, which on a window taller than the page
+         meets the root's flat night. One mask over the whole figure is
+         the only way to get both, and it is in styles.css.
+       * Nothing bright right of about two thirds of the width. The index
+         is fixed over that band, and foam is the brightest thing on the
+         page. Rather than compose around it, the field is erased into
+         the dark on a long horizontal gradient, which reads as the shore
+         running off into the night and costs the index nothing.
+       * No colour is written in main.js. Every tone is a custom property
+         in styles.css, read once at startup, which is where the night is
+         tuned.
+
+       The still below is what stands in when there is no script to run
+       the sea, and when the reader has asked for less motion: the same
+       shore a moment after a wave, the shell already open and the crab
+       already out of it. main.js marks the figure `data-live` when it
+       takes the canvas over, and that is what puts the still away — an
+       attribute rather than a `scripting` query, because the two have to
+       agree at the one instant the script starts, and only the script
+       knows when that is. The stretched half and the cast are separate
+       elements on purpose: water and sand are a field seen edge-on and
+       want a wider window to show more shore, but a shell stretched to
+       1.7 times its width is a dinner plate. -->
+  <figure class="sea" aria-hidden="true">
+    <canvas class="sea__canvas"></canvas>
+
+    <svg class="sea__still" viewBox="0 0 1200 240" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="seaWater" x1="0" y1="0" x2="0" y2="1">
+          <stop class="sea__far"  offset="0"/>
+          <stop class="sea__near" offset="1"/>
+        </linearGradient>
+        <linearGradient id="seaSand" x1="0" y1="0" x2="0" y2="1">
+          <stop class="sea__wet" offset="0"/>
+          <stop class="sea__dry" offset="1"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Open water. Every shape here runs to y=240 for the ice's old
+           reason: one that stops short leaves a straight edge across the
+           full width wherever the mask has not finished. -->
+      <rect class="sea__sheet" x="0" y="0" width="1200" height="240"/>
+
+      <!-- Three swells, further off the higher they sit. -->
+      <path class="sea__swell sea__swell--far" d="M 0 62 C 150 54 250 70 400 62 C 550 54 650 70 800 62 C 950 54 1060 70 1200 61"/>
+      <path class="sea__swell" d="M 0 96 C 160 86 280 106 440 95 C 600 84 700 105 860 95 C 1000 86 1090 104 1200 95"/>
+      <path class="sea__swell sea__swell--near" d="M 0 132 C 140 120 260 144 420 131 C 580 118 690 142 850 130 C 990 120 1080 141 1200 131"/>
+
+      <!-- Sand, with the band the last wave had still dark on it. Its top
+           edge is the waterline and so it is a curve: ruled flat, the beach
+           draws a line across the full width, which is the fault every shape
+           here runs to y=240 to avoid. -->
+      <path class="sea__beach" d="M 0 150 C 140 143 260 159 420 150 C 580 141 700 158 860 149
+                                  C 1000 141 1090 157 1200 148 L 1200 240 L 0 240 Z"/>
+      <!-- The high-water line the wash drained back from. -->
+      <path class="sea__lace" d="M 0 186 C 110 178 170 192 280 185 C 390 178 440 191 560 184 C 680 177 740 190 860 183 C 980 176 1080 189 1200 182"/>
+    </svg>
+
+    <svg class="sea__cast" viewBox="0 0 160 64" aria-hidden="true">
+      <!-- The shell, tipped open on the wet sand, and the crab a few of
+           its own lengths off and still going. -->
+      <g class="sea__shell">
+        <path class="sea__valve" d="M 116 50 Q 118 32 133 28 Q 148 32 150 50 Z"/>
+        <path class="sea__valve sea__valve--lid" d="M 116 50 Q 110 33 120 22 Q 136 21 143 34 Z"/>
+        <path class="sea__rib" d="M 124 50 L 131 31 M 133 50 L 134 28 M 142 50 L 139 31"/>
+      </g>
+      <g class="sea__crab">
+        <path class="sea__leg" d="M 48 38 L 58 32 L 66 40 M 46 41 L 56 37 L 64 46 M 44 43 L 53 42 L 60 50 M 42 44 L 50 46 L 55 53
+                                  M 30 38 L 20 32 L 12 40 M 32 41 L 22 37 L 14 46 M 34 43 L 25 42 L 18 50 M 36 44 L 28 46 L 23 53"/>
+        <path class="sea__claw" d="M 28 36 Q 18 30 12 22 M 12 22 Q 7 20 5 15 M 12 22 Q 9 26 4 26
+                                   M 50 37 Q 58 33 62 27 M 62 27 Q 66 26 68 22 M 62 27 Q 60 30 56 31"/>
+        <ellipse class="sea__shellback" cx="39" cy="40" rx="12" ry="8"/>
+        <path class="sea__stalk" d="M 35 33 L 34 27 M 43 33 L 44 27"/>
+        <circle class="sea__eye" cx="34" cy="26" r="1.7"/>
+        <circle class="sea__eye" cx="44" cy="26" r="1.7"/>
+      </g>
+    </svg>
+  </figure>
