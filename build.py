@@ -144,6 +144,15 @@ NOT_FOUND = dict(
 
 SITE = 'https://jingxulabs.github.io/'
 
+# The GoatCounter site code: the subdomain of the dashboard, nothing more.
+# Pages serves no logs, so a visit can only be counted from the browser. This
+# is the one place that code is written down, and emptying it takes the
+# counter off all ten pages at the next build. The script itself is 3.5KB,
+# sets no cookie, stores nothing on the reader's machine and so needs no
+# consent banner. It counts nothing from localhost or file://, so the preview
+# server never reaches the numbers.
+GOATCOUNTER = ''
+
 # Fragments the single page used to answer on, and where each one lives now.
 # Read by the redirect stamped into the home page's <head>: a fragment never
 # reaches the server, so an old inbound link can only be forwarded by the
@@ -260,6 +269,17 @@ def render_redirect(page):
 
 # ── rendering ──────────────────────────────────────────────────────────────
 
+def render_analytics():
+    """The counter, or nothing at all when no site code is set. An unset
+    counter leaves no empty tag and no request behind."""
+    if not GOATCOUNTER:
+        return ''
+    return (
+        f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count"'
+        ' async src="https://gc.zgo.at/count.js"></script>\n'
+    )
+
+
 def render_main(content):
     """The ruled sheet. A page with nothing to put on it leaves it out rather
     than shipping an empty one — the Contact page is carried by its close."""
@@ -299,6 +319,7 @@ def render(page, content, v_css, v_js):
         'main': main,
         'close': render_close(page),
         'redirect': render_redirect(page),
+        'analytics': render_analytics(),
         # The home page's canonical is the bare domain, which is the URL it is
         # actually reached at; everyone else is their own filename.
         'canonical': SITE if page['slug'] == HOME['slug'] else SITE + page['out'],

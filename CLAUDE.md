@@ -159,6 +159,17 @@ hero.
   script in the home page's `<head>` — a fragment never reaches the server, so
   that is the only place it can be answered.
 
+## Counting visits
+
+Pages serves no logs and the repo's Insights > Traffic tab counts views of
+the *repository*, not of the site, so a visit can only be counted from the
+browser. `GOATCOUNTER` in `build.py` holds the GoatCounter site code and is
+the only place it is written down; `render_analytics` stamps one async tag
+into every page's `{{analytics}}` slot, and an empty string emits nothing at
+all. No cookie, no stored id, so no consent banner, and the script counts
+nothing from `localhost` or `file://`, which keeps the preview server out of
+the numbers. The dashboard is at `<code>.goatcounter.com`.
+
 ## Previewing
 
 Serve over HTTP, not `file://` — the ToolSelection figures are fetched from
