@@ -1430,12 +1430,23 @@
     /* How far up the beach this one gets is also where it leaves what it
        is carrying, so the shells end up at different heights and the sea
        takes the low ones back first. */
-    /* A wave carrying something runs well up the beach with it. That is
-       half the reason the beach fills rather than emptying: the shells end
-       up near the top of the swash band, where only the biggest washes
-       after them get that far. */
+    /* A wave carrying something runs a middling way up the beach and no
+       further, which is where a shell is found anyway: the strand line,
+       not the back of the sand. It is also the only part of the figure a
+       reader reliably sees. The sea is the last thing on the page and its
+       foot is the page's foot, so a shell left high on the beach sat
+       within 80px of the final pixel of the document and was missed by
+       anyone who stopped scrolling a moment early. Set here it lands
+       around the middle of the field instead, with twice that clearance.
+
+       A shell this far down the beach is inside the band the ordinary
+       waves work, so the washes run over it. That is the right way round:
+       the shells and the crab are painted before the washes, so the water
+       passes over them as a film rather than under them, and an empty
+       shell is carried off by the next wave that reaches it instead of
+       waiting out its own timer. */
     if (wantShell) {
-      w.reach = rand(0.78, 1);
+      w.reach = rand(0.48, 0.66);
       w.shell = { x: rand(0.16, 0.34) * W };
       wantShell = false;
     }
@@ -1636,7 +1647,10 @@
                a string of beads threaded on the swash. Size varies too,
                because they are shells and not one shell drawn five times. */
             shells.push({
-              x: sx, y: w.shell.y - rand(1, 22) * S,
+              /* Never above the waterline the sand starts at: the scatter
+                 is seaward, and a weak wash plus an unlucky draw would
+                 otherwise set a shell down on the water. */
+              x: sx, y: Math.max(shoreOf(sx) + 7 * S, w.shell.y - rand(1, 22) * S),
               state: 'rest', t: 0, lid: 0, a: 1, hatched: false,
               turn: rand(-0.5, 0.5), scale: rand(0.78, 1.18)
             });
