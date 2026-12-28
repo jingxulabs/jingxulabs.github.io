@@ -12,7 +12,7 @@
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2321376F'/%3E%3Cpath d='M3 8 C12 22, 18 25, 29 25' stroke='%23E0A644' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://jingxulabs.github.io/painting.html">
-<link rel="stylesheet" href="styles.css?v=a3c4ffc7">
+<link rel="stylesheet" href="styles.css?v=161e5e6d">
 </head>
 <body class="page--band">
 
@@ -340,7 +340,7 @@
      shore: one wave after another, and now and then something the sea
      carries in and leaves above the line. Outside <main> so the night
      bleeds the full width. -->
-<footer class="close close--quiet">
+<footer class="close">
   <!-- ─────────────────────────── THE SEA ───────────────────────────
        The foot of the night is a shore, drawn once and shared by every
        page's close. It is a canvas rather than a figure of fixed shapes,
@@ -408,9 +408,9 @@
       <rect class="sea__sheet" x="0" y="0" width="1200" height="240"/>
 
       <!-- Three swells, further off the higher they sit. -->
-      <path class="sea__swell sea__swell--far" d="M 0 62 C 150 54 250 70 400 62 C 550 54 650 70 800 62 C 950 54 1060 70 1200 61"/>
-      <path class="sea__swell" d="M 0 96 C 160 86 280 106 440 95 C 600 84 700 105 860 95 C 1000 86 1090 104 1200 95"/>
-      <path class="sea__swell sea__swell--near" d="M 0 132 C 140 120 260 144 420 131 C 580 118 690 142 850 130 C 990 120 1080 141 1200 131"/>
+      <path class="sea__swell sea__swell--a sea__swell--far" d="M 0 62 C 150 54 250 70 400 62 C 550 54 650 70 800 62 C 950 54 1060 70 1200 61"/>
+      <path class="sea__swell sea__swell--b" d="M 0 96 C 160 86 280 106 440 95 C 600 84 700 105 860 95 C 1000 86 1090 104 1200 95"/>
+      <path class="sea__swell sea__swell--c sea__swell--near" d="M 0 132 C 140 120 260 144 420 131 C 580 118 690 142 850 130 C 990 120 1080 141 1200 131"/>
 
       <!-- Sand, with the band the last wave had still dark on it. Its top
            edge is the waterline and so it is a curve: ruled flat, the beach
@@ -443,6 +443,23 @@
     </svg>
   </figure>
 
+  <div class="spread sechead">
+    <div class="rail">
+      <!-- COPY -->
+      <p class="sechead__gloss">Slow to reply, but I do reply.</p>
+    </div>
+    <div class="col">
+      <h2 class="sechead__name">Contact</h2>
+      <!-- A reader reaches this from an index that never says whose site it
+           is, and most of them reach it at the foot of some other page: the
+           name is set at display size once, on the home page, and they have
+           not passed it. Four addresses with no name over them are four
+           addresses for nobody, so the name stands between the heading and
+           them, on every page's close. -->
+      <p class="contact__who">Jing&nbsp;Xu</p>
+    </div>
+  </div>
+
   <div class="spread contact">
     <div class="rail"></div>
     <div class="col">
@@ -452,11 +469,10 @@
         <a href="https://scholar.google.com/citations?user=7fLs9fwAAAAJ&amp;hl=en">Google Scholar</a><br>
         <a href="https://www.linkedin.com/in/jing-xu-b5927143/">LinkedIn</a>
       </p>
-      <p class="colophon">Set in Spectral and Archivo Narrow. The sea below is drawn, not filmed: one wave at a time, and now and then it leaves something behind.</p>
     </div>
   </div>
 </footer>
 
-<script src="main.js?v=7f6930cf"></script>
+<script src="main.js?v=664d5a65"></script>
 </body>
 </html>

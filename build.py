@@ -227,19 +227,15 @@ def render_hero(page):
 # ── the close ──────────────────────────────────────────────────────────────
 
 def render_close(page):
-    """Night again on every page, with the same four links, over the same
-    shore. Only the Contact page announces the links with a heading and the
-    name they belong to; elsewhere the close stays quiet."""
-    contact_page = page['slug'] == 'contact'
-    if contact_page:
-        tag = '<footer class="close" id="contact">'
-        middle = read('_close_sechead.html') + '\n\n'
-    else:
-        tag = '<footer class="close close--quiet">'
-        middle = ''
+    """Night again on every page, over the same shore, with the same
+    heading, the same name and the same four links. Every page ends on the
+    way to reach him: the close is the Contact page, repeated, and only the
+    landmark id belongs to the page that is named after it."""
+    tag = ('<footer class="close" id="contact">'
+           if page['slug'] == 'contact' else '<footer class="close">')
     return (read('_close_head.html') + '\n' + tag + '\n'
             + read('_close_sea.html') + '\n'
-            + middle
+            + read('_close_sechead.html') + '\n\n'
             + read('_close_contact.html') + '\n</footer>')
 
 

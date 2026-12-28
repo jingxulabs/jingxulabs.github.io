@@ -59,6 +59,19 @@
   --shell:    #EFE2C8;   /* what the wave brought in                */
   --crab:     #CE8B50;   /* and what walked out of it               */
 
+  /* No two waves are the same blue. A real sea is not one colour with one
+     highlight on it: the water a swell is carrying was somewhere else a
+     moment ago, and it arrives with its own cast. Five, walked through in
+     order so no two neighbours share one, running from the night's own
+     indigo out to a cold green-blue. Each wave's crest is this mixed three
+     parts toward --sea-lit, which is the one derivation main.js is allowed
+     to make: it is still reading the tones from here, not inventing them. */
+  --wave-1:   #1C3C78;
+  --wave-2:   #27558F;
+  --wave-3:   #2A6E9E;
+  --wave-4:   #3789A9;
+  --wave-5:   #4FA2BE;
+
   --band:         rgba(156, 107, 47, 0.19);
   --band-sky:     rgba(224, 166, 68, 0.22);
 
@@ -2044,6 +2057,10 @@ a.joke__date:hover { color: var(--ink); }
 }
 .sea__swell--far  { opacity: 0.12; }
 .sea__swell--near { opacity: 0.4; stroke-width: 1.6; }
+/* The still is one moment of the canvas, so it carries three of its blues. */
+.sea__swell--a { stroke: var(--wave-2); }
+.sea__swell--b { stroke: var(--wave-4); }
+.sea__swell--c { stroke: var(--wave-5); }
 .sea__lace {
   fill: none;
   stroke: var(--foam);
@@ -2109,34 +2126,22 @@ a.joke__date:hover { color: var(--ink); }
   margin: 1.5rem 0 0;
   margin-left: -0.03em;
 }
-.contact__post {
-  font-size: 0.42em;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  color: var(--graphite-sky);
-  white-space: nowrap;
-}
-
 .contact {
   padding-top: 0;
-  /* The sea needs the foot of the close to itself. This is not air under a
-     last line: it is sized to clear a field standing up to 330px tall, and
-     shrinking it lands the colophon in the surf, legible only by the
+  /* The sea needs the foot of the close to itself, and this is what gives
+     it: every term here is a little over the matching term of `.sea`'s own
+     height, so the links clear the water at every window the two are
+     measured against rather than only at the one they were eyeballed at.
+     Shrink it and the last link lands in the surf, legible only by the
      z-index keeping it in front of the water. */
-  padding-bottom: clamp(11rem, 33vh, 21rem);
+  padding-bottom: clamp(300px, 46vh, 500px);
 }
-/* The close carries the same four links on every page, but only the Contact
-   page announces them with a heading. Without one the `padding-top: 0` above
-   has nothing to sit under, and the links come up against the paper. */
-.close--quiet .contact { padding-top: clamp(1rem, 2.5vh, 2rem); }
-.contact__lines { line-height: 1.95; font-size: var(--t-m); }
-.colophon {
-  font-family: "Archivo Narrow", "Arial Narrow", sans-serif;
-  font-size: var(--t-s);
-  line-height: 1.5;
-  color: var(--graphite-sky);
-  margin-top: 3rem;
-  max-width: 46ch;
+.contact__lines {
+  line-height: 1.95;
+  font-size: var(--t-m);
+  /* The four of them are the last thing on the page: the typography note
+     that used to sit under them, and hold them off the water, is gone. */
+  margin-bottom: 2.5rem;
 }
 
 /* ═══════════════ responsive ═══════════════

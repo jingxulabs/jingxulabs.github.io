@@ -1209,9 +1209,11 @@
    Sea: the shore at the foot of every page. A swell lifts out of
    the dark, steepens, breaks, and runs up the sand as a film of
    foam that drains back and leaves the sand wet behind it. Then
-   the next one. Now and again a wave carries a shell in and
-   leaves it above the waterline, and what is in the shell walks
-   away.
+   the next one. Every few waves one carries a shell in and leaves
+   it above the waterline, and what is in the shell walks away. The
+   beach fills: by half a minute in there are several of them at
+   different heights, each left by its own wave, with crabs going
+   off in their own time and the sea taking the low ones back.
 
    Nothing here is keyframed. Each wave is given a speed, a reach
    and a shape at birth and then integrated, so the wash stops
@@ -1252,14 +1254,27 @@
   const CRAB  = tone('--crab',     '#CE8B50');
   const rgba = (t, a) => `rgba(${t}, ${a})`;
 
+  /* No two waves are the same blue. The five are read from styles.css like
+     everything else; the only thing computed here is each one's crest,
+     which is its own body mixed toward --sea-lit, so a wave's highlight
+     belongs to that wave and not to a shared white. */
+  const mix = (a, b, k) => {
+    const A = a.split(',').map(Number), B = b.split(',').map(Number);
+    return A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(', ');
+  };
+  const WAVES = ['--wave-1', '--wave-2', '--wave-3', '--wave-4', '--wave-5']
+    .map((n, i) => tone(n, ['#1C3C78', '#27558F', '#2A6E9E', '#3789A9', '#4FA2BE'][i]))
+    .map((body) => ({ body, lit: mix(body, LIT, 0.72) }));
+  let hue = Math.floor(Math.random() * WAVES.length);
+
   /* The shore, in fractions of the figure's height. The break sits past the
      middle so the surf and the sand — where everything worth watching
      happens — get the bottom half, and the open water above it is mostly
      there to be dissolved by the mask. */
   const Y_RISE  = 0.04;   // a swell first shows at this depth
-  const Y_BREAK = 0.36;   // and falls over at this one
-  const Y_SHORE = 0.44;   // the waterline between one wave and the next
-  const RUN     = 0.34;   // how far up the sand a wash of reach 1 carries
+  const Y_BREAK = 0.34;   // and falls over at this one
+  const Y_SHORE = 0.42;   // the waterline between one wave and the next
+  const RUN     = 0.44;   // how far up the sand a wash of reach 1 carries
   const GUARD   = 0.52;   // where the field starts being given to the index
 
   const TAU = Math.PI * 2;
@@ -1272,8 +1287,13 @@
   let water = null, sandGrad = null, guardGrad = null, grain = null, glow = null;
 
   let waves = [], specks = [], marks = [], prints = [], glints = [];
-  let shell = null, crab = null;
-  let nextWave = 900, nextShell = 5200, wantShell = false, wetTo = 0;
+  /* Plural. One shell at a time made the foot of the page a story that
+     had to be caught from the beginning; a beach that fills up is a place
+     instead, and a reader arriving at any moment arrives in the middle of
+     it. Both are capped, because every one of them is drawn every frame. */
+  let shells = [], crabs = [];
+  const MAX_SHELLS = 7, MAX_CRABS = 5;
+  let nextWave = 900, nextShell = 0, wantShell = false, wetTo = 0;
   let raf = null, last = 0, onScreen = true;
 
   /* ─── the field ─── */
@@ -1401,16 +1421,50 @@
       reach: rand(0.62, 1),
       tilt:  rand(-1, 1),     // the swash line is never level with the page
       broke: false,
-      shell: null
+      shell: null,
+      // Walked through in order, not drawn at random: two neighbours in the
+      // same blue read as one wave that stuttered.
+      tone: WAVES[hue = (hue + 1) % WAVES.length]
     };
-    // The wave that brings the shell in is a big one, so the shell is
-    // carried well up the sand and the sea does not immediately take it.
-    if (wantShell && !shell && !crab) {
-      w.reach = rand(0.9, 1);
-      w.shell = { x: rand(0.2, 0.5) * W };
+    /* How far up the beach this one gets is also where it leaves what it
+       is carrying, so the shells end up at different heights and the sea
+       takes the low ones back first. */
+    /* A wave carrying something runs well up the beach with it. That is
+       half the reason the beach fills rather than emptying: the shells end
+       up near the top of the swash band, where only the biggest washes
+       after them get that far. */
+    if (wantShell) {
+      w.reach = rand(0.78, 1);
+      w.shell = { x: rand(0.08, 0.52) * W };
       wantShell = false;
     }
     waves.push(w);
+    return w;
+  }
+
+  /* The arc has to start almost at once and then keep coming: a reader who
+     scrolls to the foot of a page and waits ten seconds for something to
+     happen has already gone. So the wave that carries a shell is not waited
+     for, it is sent — spawned four fifths of the way through its own run in
+     and given a short wash, so it breaks within a second of being asked for
+     and sets the shell down inside two. The crab is out by three. After
+     that it is just the next wave's turn, every few seconds, until the
+     beach is full. */
+  function sendShell() {
+    if (shells.length >= MAX_SHELLS) {
+      // Make room by giving the sea back the oldest one it has finished
+      // with. If none is finished, ask again shortly.
+      const old = shells.find((s) => s.state === 'empty');
+      if (!old) { nextShell = 1200; return; }
+      old.state = 'float';
+      old.t = 0;
+    }
+    wantShell = true;
+    const w = spawnWave();
+    w.t = w.swell * 0.8;
+    w.run = rand(900, 1200);
+    nextWave = rand(1500, 2400);   // this one counts as its turn's wave
+    nextShell = rand(2200, 3400);
   }
 
   // The wave's own profile, in units of its amplitude: two sines of
@@ -1463,73 +1517,83 @@
     }
   }
 
-  /* ─── the arrival ───
-     The shell is not placed. It rides the swash line until the wash turns,
-     and is left wherever the water left it; the crab comes out of it a
-     beat later and goes its own way. */
-  function stepShell(dt) {
-    if (!shell) return;
-    shell.t += dt;
-    if (shell.state === 'rest' && shell.t > 1900) { shell.state = 'open'; shell.t = 0; }
-    if (shell.state === 'open') {
-      shell.lid = Math.min(1, shell.t / 1000);
-      if (!crab && shell.t > 380) {
-        crab = {
-          x: shell.x - 3 * S, y: shell.y - 1 * S, a: 0, scale: 0.55,
-          gait: 0, go: 1400, moving: true, state: 'out', t: 0,
-          vx: -rand(0.030, 0.044) * S, vy: rand(0.004, 0.011) * S, drop: 0
-        };
+  /* ─── the arrivals ───
+     A shell is never placed. It rides its wave's swash line until the wash
+     turns, and is left wherever the water left it; a beat later the crab
+     comes out and goes its own way, and neither is tied to the other
+     again. Several of each are in play at once, so none of these beats is
+     the page's clock: they are each one shell's. */
+  function stepShells(dt) {
+    for (let i = shells.length - 1; i >= 0; i--) {
+      const sh = shells[i];
+      sh.t += dt;
+      if (sh.state === 'rest' && sh.t > 520) { sh.state = 'open'; sh.t = 0; }
+      if (sh.state === 'open') {
+        sh.lid = Math.min(1, sh.t / 800);
+        if (!sh.hatched && sh.t > 240) {
+          sh.hatched = true;
+          if (crabs.length < MAX_CRABS) {
+            crabs.push({
+              x: sh.x - 3 * S, y: sh.y - 1 * S, a: 0, scale: 0.55,
+              gait: rand(0, TAU), go: 1400, moving: true, state: 'out', t: 0,
+              vx: -rand(0.042, 0.06) * S, vy: rand(0.004, 0.011) * S, drop: 0
+            });
+          }
+        }
+        if (sh.t > 800) { sh.state = 'empty'; sh.t = 0; }
       }
-      if (shell.t > 1000) { shell.state = 'empty'; shell.t = 0; }
-    }
-    if (shell.state === 'float') {
-      shell.y -= dt * 0.028 * S;
-      shell.a -= dt / 620;
-      if (shell.a <= 0) { shell = null; nextShell = rand(9000, 15000); }
+      if (sh.state === 'float') {
+        sh.y -= dt * 0.028 * S;
+        sh.a -= dt / 620;
+        if (sh.a <= 0) shells.splice(i, 1);
+      }
     }
   }
 
-  function stepCrab(dt) {
-    if (!crab) return;
-    crab.t += dt;
-    if (crab.state === 'out') {
-      // Out of the shell: it comes up before it goes anywhere.
-      const u = Math.min(1, crab.t / 1300);
-      crab.a = u;
-      crab.scale = 0.55 + 0.45 * u;
-      crab.x -= dt * 0.006 * S;
-      crab.y += dt * 0.004 * S;
-      if (u >= 1) { crab.state = 'walk'; crab.t = 0; }
-      return;
-    }
-    /* Sideways, in bursts. A crab that crossed the field at one speed
-       would read as a sprite on a tween; the stop is what makes it an
-       animal. Legs only tick while it is actually going. */
-    crab.go -= dt;
-    if (crab.go <= 0) {
-      crab.moving = !crab.moving;
-      crab.go = crab.moving ? rand(900, 2300) : rand(320, 900);
-      if (crab.moving) crab.vy = rand(0.003, 0.012) * S;
-    }
-    if (crab.moving) {
-      crab.gait += dt * 0.016;
-      crab.x += crab.vx * dt;
-      crab.y += crab.vy * dt;
-      crab.drop -= dt;
-      if (crab.drop <= 0) {
-        crab.drop = 360;
-        prints.push({ x: crab.x + rand(-8, 8) * S, y: crab.y + 8.5 * S, a: 0.34 });
-        prints.push({ x: crab.x + rand(-8, 8) * S, y: crab.y + 6.5 * S, a: 0.26 });
+  function stepCrabs(dt) {
+    for (let i = crabs.length - 1; i >= 0; i--) {
+      const c = crabs[i];
+      c.t += dt;
+      if (c.state === 'out') {
+        // Out of the shell: it comes up before it goes anywhere.
+        const u = Math.min(1, c.t / 900);
+        c.a = u;
+        c.scale = 0.55 + 0.45 * u;
+        c.x -= dt * 0.006 * S;
+        c.y += dt * 0.004 * S;
+        if (u >= 1) { c.state = 'walk'; c.t = 0; }
+        continue;
       }
+      /* Sideways, in bursts. A crab that crossed the field at one speed
+         would read as a sprite on a tween; the stop is what makes it an
+         animal. Legs only tick while it is actually going, and no two of
+         them are in step, because they came out of different shells. */
+      c.go -= dt;
+      if (c.go <= 0) {
+        c.moving = !c.moving;
+        c.go = c.moving ? rand(1100, 2400) : rand(220, 520);
+        if (c.moving) c.vy = rand(0.003, 0.012) * S;
+      }
+      if (c.moving) {
+        c.gait += dt * 0.016;
+        c.x += c.vx * dt;
+        c.y += c.vy * dt;
+        c.drop -= dt;
+        if (c.drop <= 0) {
+          c.drop = 360;
+          prints.push({ x: c.x + rand(-8, 8) * S, y: c.y + 8.5 * S, a: 0.34 });
+          prints.push({ x: c.x + rand(-8, 8) * S, y: c.y + 6.5 * S, a: 0.26 });
+        }
+      }
+      /* It walks out of the lit part of the field and the dark takes it.
+         The fade is short and late: begun early it spent most of the walk
+         as a ghost, and a crab you can barely see is not a crab leaving,
+         it is a rendering fault. */
+      const edge = Math.min(1, Math.max(0, (c.x - 0.03 * W) / (0.055 * W)));
+      const low  = Math.min(1, Math.max(0, (H * 0.97 - c.y) / (H * 0.07)));
+      c.a = Math.min(edge, low);
+      if (c.a <= 0) crabs.splice(i, 1);
     }
-    /* It walks out of the lit part of the field and the dark takes it.
-       The fade is short and late: begun early it spent most of the walk as
-       a ghost, and a crab you can barely see is not a crab leaving, it is
-       a rendering fault. */
-    const edge = Math.min(1, Math.max(0, (crab.x - 0.03 * W) / (0.055 * W)));
-    const low  = Math.min(1, Math.max(0, (H * 0.97 - crab.y) / (H * 0.07)));
-    crab.a = Math.min(edge, low);
-    if (crab.a <= 0) crab = null;
   }
 
   function step(dt) {
@@ -1538,12 +1602,10 @@
       spawnWave();
       nextWave = rand(1500, 2400);
     }
-    if (!shell && !crab) {
-      nextShell -= dt;
-      if (nextShell <= 0) { wantShell = true; nextShell = 1e9; }
-    }
+    nextShell -= dt;
+    if (nextShell <= 0) sendShell();
 
-    let reached = yShore;
+    let reached = yShore, top = null;
     for (let i = waves.length - 1; i >= 0; i--) {
       const w = waves[i];
       w.t += dt;
@@ -1552,7 +1614,7 @@
       if (tw >= 0) {
         const r = washR(w);
         const y = leadY(w, W * 0.5, r);
-        if (y > reached) reached = y;
+        if (y > reached) { reached = y; top = { w, r }; }
         // Its high-water mark, left on the sand as a lace of foam.
         if (tw > w.run && !w.marked) {
           w.marked = true;
@@ -1563,9 +1625,17 @@
           const sx = w.shell.x;
           if (tw < w.run) {
             w.shell.y = leadY(w, sx, r) - 3 * S;
-          } else if (!shell) {
-            shell = { x: sx, y: w.shell.y, state: 'rest', t: 0, lid: 0, a: 1,
-                      turn: rand(-0.35, 0.35) };
+          } else {
+            /* Not on the line itself. A draining wash does not file what it
+               is carrying along its own edge: it drops it anywhere in the
+               last stretch, which is what keeps five shells from reading as
+               a string of beads threaded on the swash. Size varies too,
+               because they are shells and not one shell drawn five times. */
+            shells.push({
+              x: sx, y: w.shell.y - rand(1, 22) * S,
+              state: 'rest', t: 0, lid: 0, a: 1, hatched: false,
+              turn: rand(-0.5, 0.5), scale: rand(0.78, 1.18)
+            });
             w.shell = null;
           }
         }
@@ -1579,14 +1649,23 @@
     if (reached > wetTo) wetTo = reached;
     else wetTo = yShore + (wetTo - yShore) * Math.exp(-dt / 7000);
 
-    // A wash that reaches the resting shell takes it back out.
-    if (shell && shell.state !== 'float' && reached > shell.y + 2 * S && !crab) {
-      shell.state = 'float';
-      shell.t = 0;
+    /* A wash that reaches a shell the crab has already left takes it back
+       out. One that still has something in it is spared, which is not
+       oceanography: a wave that swallowed a shell two seconds before it
+       opened would read as a bug every time it happened. */
+    if (top) {
+      for (const sh of shells) {
+        // Well past it, not merely level with it: a wash that stops at a
+        // shell's own line has not picked it up, it has lapped it.
+        if (sh.state === 'empty' && leadY(top.w, sh.x, top.r) > sh.y + 11 * S) {
+          sh.state = 'float';
+          sh.t = 0;
+        }
+      }
     }
 
-    stepShell(dt);
-    stepCrab(dt);
+    stepShells(dt);
+    stepCrabs(dt);
 
     for (let i = specks.length - 1; i >= 0; i--) {
       const s = specks[i];
@@ -1602,6 +1681,8 @@
       if (prints[i].a <= 0) prints.splice(i, 1);
     }
     if (specks.length > 170) specks.splice(0, specks.length - 170);
+    // Five crabs printing the sand twice a step fills this fast.
+    if (prints.length > 140) prints.splice(0, prints.length - 140);
   }
 
   /* ─── painting ─── */
@@ -1629,15 +1710,16 @@
        field read as a sea. Drawn far to near, so the near ones cover the
        far ones rather than the other way about. */
     const body = ctx.createLinearGradient(0, yc - a, 0, yShore);
-    body.addColorStop(0,    rgba(SEA,  0.1 + 0.2 * u));
-    body.addColorStop(0.16, rgba(DEEP, 0.16 + 0.34 * u));
+    body.addColorStop(0,    rgba(w.tone.lit,  0.08 + 0.17 * u));
+    body.addColorStop(0.1,  rgba(w.tone.body, 0.2 + 0.38 * u));
+    body.addColorStop(0.46, rgba(w.tone.body, 0.09 + 0.19 * u));
     body.addColorStop(1,    rgba(DEEP, 0));
     ctx.fillStyle = body;
     wavePath(w, yOf, 0, yShore + 2);
     ctx.fill();
 
     // The crest, with the light coming through the back of it.
-    ctx.strokeStyle = rgba(LIT, 0.14 + 0.6 * u * u);
+    ctx.strokeStyle = rgba(w.tone.lit, 0.16 + 0.64 * u * u);
     ctx.lineWidth = (1 + 2.1 * u) * S;
     wavePath(w, yOf);
     ctx.stroke();
@@ -1711,9 +1793,8 @@
     }
   }
 
-  function paintShell() {
-    if (!shell) return;
-    const s = 13 * S;
+  function paintShell(shell) {
+    const s = 13 * S * (shell.scale || 1);
     ctx.save();
     ctx.translate(shell.x, shell.y);
     ctx.rotate(shell.turn * 0.25);
@@ -1755,8 +1836,7 @@
     ctx.restore();
   }
 
-  function paintCrab() {
-    if (!crab) return;
+  function paintCrab(crab) {
     const s = 9 * S * crab.scale;
     const g = crab.gait;
     ctx.save();
@@ -1884,8 +1964,9 @@
     }
 
     paintMarks();
-    paintShell();
-    paintCrab();
+    // Up the beach first, so a shell nearer the reader laps the one behind.
+    shells.slice().sort((a, b) => a.y - b.y).forEach(paintShell);
+    crabs.slice().sort((a, b) => a.y - b.y).forEach(paintCrab);
 
     for (const w of waves) if (w.t >= w.swell) paintWash(w);
 

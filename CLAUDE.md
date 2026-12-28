@@ -50,6 +50,13 @@ hero.
   stops with `getComputedStyle` and rebuilds the sky's gradient itself —
   **retune the night in `styles.css`; never hard-code a night colour in
   `main.js`.**
+- **The close is the Contact page, repeated.** Every page ends on the same
+  heading, the same name and the same four links, over the same shore: a
+  reader meets the index from any page and the way to reach him is always at
+  the foot of the one they are on. Only the Contact page carries the
+  `id="contact"` landmark, because only one page can. There is no colophon
+  under the links and no `--close-quiet` variant any more; `_close_sechead`
+  is unconditional in `render_close`.
 - The index (`nav.nav`) is a fixed vertical list on the right, becoming a top
   bar at ≤860px. The current page's entry is marked `aria-current="page"` at
   build time; `main.js`'s scroll-spy writes `true` within a page. CSS matches
@@ -71,14 +78,24 @@ hero.
 - The close ends in **the sea** (`src/_close_sea.html`, `.sea`): a canvas
   shore, run by the last module in `main.js`. A swell lifts out of the dark,
   steepens, breaks a little over a third of the way down and runs up the sand
-  as a film of foam that drains back and leaves the sand wet. Now and then a
-  wave carries a shell in and sets it above the waterline, it tips open, and
-  a crab comes out and walks off sideways into the dark at the left. None of
-  it is keyframed: a wave gets a speed, a reach and a shape at birth, and the
-  shell is left wherever that wash stopped. Four rules:
-  - **No colour in `main.js`.** The eight tones (`--sea-deep` … `--crab`) are
-    read from `styles.css` with `getComputedStyle`, like the starfield's four
-    night stops. Retune the sea there.
+  as a film of foam that drains back and leaves the sand wet. Every few
+  waves one carries a shell in and sets it above the waterline, it tips
+  open, and a crab comes out and walks off sideways into the dark at the
+  left. Both are plural and both are capped (`MAX_SHELLS`, `MAX_CRABS`): the
+  beach fills over the first half minute and then holds, the sea taking the
+  low shells back and `sendShell` retiring the oldest finished one to make
+  room. None of it is keyframed: a wave gets a speed, a reach, a shape and a
+  blue at birth, and the shell is left wherever that wash stopped. Five
+  rules:
+  - **No colour in `main.js`.** The thirteen tones (`--sea-deep` … `--crab`,
+    `--wave-1` … `--wave-5`) are read from `styles.css` with
+    `getComputedStyle`, like the starfield's four night stops. Retune the
+    sea there. The one thing computed is a wave's crest, its own blue mixed
+    toward `--sea-lit`.
+  - **The first shell lands inside two seconds and the crab is out by
+    three.** `sendShell` does not wait for the next wave, it sends one
+    already four fifths of the way through its run in. A foot-of-the-page
+    animation that takes ten seconds to do anything is watched by nobody.
   - **The figure dissolves at both ends.** The top is open water becoming
     night, the bottom is the close's own edge, which on a window taller than
     the page meets the root's flat night. One mask over the whole figure gets
@@ -97,8 +114,10 @@ hero.
   the still away: an attribute rather than a `scripting` query, because only
   the script knows the instant it started. The water half stretches and the
   shell and crab do not, which is why they are two elements.
-  `.contact`'s bottom padding is sized to clear the field, not to sit under
-  a last line: shrink it and the colophon lands in the surf.
+  `.contact`'s bottom padding is not air under a last line: every term of it
+  is a little over the matching term of `.sea`'s own height, so the links
+  clear the water at every window rather than only at the one it was
+  eyeballed at. Shrink it and the last link lands in the surf.
 - The sheet is still: the motion budget is spent in the sky. The one
   exception is the **deck** on the 2027 Calendar Painted in AI page
   (`src/painting.html`, `.deck`), which
