@@ -81,12 +81,13 @@ hero.
   as a film of foam that drains back and leaves the sand wet. Every few
   waves one carries a shell in and sets it above the waterline, it tips
   open, and a crab comes out and walks off sideways into the dark at the
-  left. Both are plural and both are capped (`MAX_SHELLS`, `MAX_CRABS`): the
-  beach fills over the first half minute and then holds, the sea taking the
-  low shells back and `sendShell` retiring the oldest finished one to make
-  room. None of it is keyframed: a wave gets a speed, a reach, a shape and a
-  blue at birth, and the shell is left wherever that wash stopped. Five
-  rules:
+  left; the sea takes the empty shell back, and a few seconds later it
+  happens again. **One shell and one crab at a time** — `sendShell` sends
+  nothing while either is still in play, and an empty shell whose crab has
+  gone floats off on its own if no wash reaches it first, because otherwise
+  the loop stalls on it. None of it is keyframed: a wave gets a speed, a
+  reach, a shape and a blue at birth, and the shell is left wherever that
+  wash stopped, which is somewhere new every turn. Five rules:
   - **No colour in `main.js`.** The thirteen tones (`--sea-deep` … `--crab`,
     `--wave-1` … `--wave-5`) are read from `styles.css` with
     `getComputedStyle`, like the starfield's four night stops. Retune the

@@ -1210,10 +1210,10 @@
    the dark, steepens, breaks, and runs up the sand as a film of
    foam that drains back and leaves the sand wet behind it. Then
    the next one. Every few waves one carries a shell in and leaves
-   it above the waterline, and what is in the shell walks away. The
-   beach fills: by half a minute in there are several of them at
-   different heights, each left by its own wave, with crabs going
-   off in their own time and the sea taking the low ones back.
+   it above the waterline; it tips open, a crab walks out and goes
+   off sideways into the dark, the sea takes the empty shell back,
+   and a few seconds later another wave brings another one. One at
+   a time, over and over.
 
    Nothing here is keyframed. Each wave is given a speed, a reach
    and a shape at birth and then integrated, so the wash stops
@@ -1287,12 +1287,13 @@
   let water = null, sandGrad = null, guardGrad = null, grain = null, glow = null;
 
   let waves = [], specks = [], marks = [], prints = [], glints = [];
-  /* Plural. One shell at a time made the foot of the page a story that
-     had to be caught from the beginning; a beach that fills up is a place
-     instead, and a reader arriving at any moment arrives in the middle of
-     it. Both are capped, because every one of them is drawn every frame. */
+  /* One shell and one crab, and then the same one again. They are held in
+     arrays because the sea hands them over one at a time and takes them
+     back the same way, and a list is what that is; the cap is one, and
+     `sendShell` is where it is enforced. A beach that filled up read as a
+     collection, and the thing being drawn is an arrival. */
   let shells = [], crabs = [];
-  const MAX_SHELLS = 7, MAX_CRABS = 5;
+  const MAX_CRABS = 1;
   let nextWave = 900, nextShell = 0, wantShell = false, wetTo = 0;
   let raf = null, last = 0, onScreen = true;
 
@@ -1435,7 +1436,7 @@
        after them get that far. */
     if (wantShell) {
       w.reach = rand(0.78, 1);
-      w.shell = { x: rand(0.08, 0.52) * W };
+      w.shell = { x: rand(0.16, 0.34) * W };
       wantShell = false;
     }
     waves.push(w);
@@ -1451,14 +1452,10 @@
      that it is just the next wave's turn, every few seconds, until the
      beach is full. */
   function sendShell() {
-    if (shells.length >= MAX_SHELLS) {
-      // Make room by giving the sea back the oldest one it has finished
-      // with. If none is finished, ask again shortly.
-      const old = shells.find((s) => s.state === 'empty');
-      if (!old) { nextShell = 1200; return; }
-      old.state = 'float';
-      old.t = 0;
-    }
+    // Strictly one at a time: nothing is sent while the last shell is still
+    // on the sand or its crab is still walking. The wait is short, because
+    // this is a loop and not a queue.
+    if (shells.length || crabs.length) { nextShell = 900; return; }
     wantShell = true;
     const w = spawnWave();
     w.t = w.swell * 0.8;
@@ -1517,12 +1514,12 @@
     }
   }
 
-  /* ─── the arrivals ───
+  /* ─── the arrival ───
      A shell is never placed. It rides its wave's swash line until the wash
      turns, and is left wherever the water left it; a beat later the crab
      comes out and goes its own way, and neither is tied to the other
-     again. Several of each are in play at once, so none of these beats is
-     the page's clock: they are each one shell's. */
+     again. The wave it rode in on is a different wave every time, so the
+     same loop lands somewhere new on every turn of it. */
   function stepShells(dt) {
     for (let i = shells.length - 1; i >= 0; i--) {
       const sh = shells[i];
@@ -1542,10 +1539,17 @@
         }
         if (sh.t > 800) { sh.state = 'empty'; sh.t = 0; }
       }
+      /* Once its crab has gone there is nothing left in it, and nothing
+         else happens until the sea has it back. A wash may reach it first;
+         if none does, it goes anyway, because the loop is the point. */
+      if (sh.state === 'empty' && !crabs.length && sh.t > 1600) {
+        sh.state = 'float';
+        sh.t = 0;
+      }
       if (sh.state === 'float') {
         sh.y -= dt * 0.028 * S;
         sh.a -= dt / 620;
-        if (sh.a <= 0) shells.splice(i, 1);
+        if (sh.a <= 0) { shells.splice(i, 1); nextShell = rand(2200, 3600); }
       }
     }
   }
